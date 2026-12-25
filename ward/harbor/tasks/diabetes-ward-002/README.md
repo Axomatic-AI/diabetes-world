@@ -40,10 +40,13 @@ harbor run -t axomatic/diabetes-ward-002 -a <agent> -m <model> -e docker -n 1
 
 ## Pilot results on this task
 
-| Model | Run 1 | Run 2 | Run 3 | Mean | Better glucose than no change | Type 1 cases missed at intake |
+| Model | Run 1 | Run 2 | Run 3 | Mean | Beat no change | Type 1 missed |
 |---|---|---|---|---|---|---|
 | Opus | 39.46 | 43.54 | 42.52 | **41.84** | 3 of 3 | 41 of 60 |
 | Sonnet | 20.64 | 18.86 | 24.63 | **21.38** | 2 of 3 | 46 of 60 |
+
+"Beat no change": runs with a better glucose result than changing nothing. "Type 1 missed": type 1 cases given another label at intake,
+20 per run.
 
 A small development pilot. The numbers do not rank models in general or show clinical competence. Method and every run:
 [evaluation report](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md).
