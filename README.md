@@ -1,0 +1,144 @@
+![Diabetes World by Axomatic AI: simulated diabetes patients for testing AI agents over time](docs/assets/banner.png)
+
+# Diabetes World
+
+Simulated diabetes patients for testing AI agents over time, by Axomatic AI.
+
+**Every patient is synthetic. Research use only. Not medical advice.** Not a general benchmark and not a clinical validation.
+
+| Product | What it is | Version |
+|---|---|---|
+| [Diabetes World](#diabetes-world-the-simulation-environment) | A Python package and browser playground: follow a simulated adult with type 1 diabetes for 14 days and change insulin settings every 12 hours | 0.1.0rc3 (release candidate) |
+| [Diabetes Ward](#diabetes-ward-agent-evaluation-environment) | A reproducible healthcare agent evaluation environment built on it, with three long tasks | 1.0.0rc1 (release candidate) |
+| [Diabetes Data](#diabetes-data-synthetic-patients-and-trajectories) | Two tables made with the simulator: 5,000 synthetic patient profiles and 14,000 counterfactual action branches | First release candidate |
+
+Everything runs on your own machine. There is no hosted service: the listings linked at the bottom describe or package these
+tools, and hosted runs have not been verified.
+
+![The treatment screen of the Diabetes World playground](environment/docs/screenshots/06-treatment.png)
+
+## Diabetes World: the simulation environment
+
+An open simulator: the Python source, including the simulation engine and its parameters, is in `environment/`. The tool that
+creates new patients is not part of it. Needs Python 3.11 or newer. Download the wheel from the [release page][world-release], then:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install "diabetesworld-0.1.0rc3-py3-none-any.whl[playground]"
+diabetesworld selfcheck     # plays all 50 stored cases twice, about a minute
+diabetesworld playground    # http://127.0.0.1:8000
+```
+
+From Python:
+
+```python
+from diabetesworld import DiabetesWorld
+
+env = DiabetesWorld()
+obs = env.reset("dw-t1d-001")
+while not env.done:
+    result = env.step("MAINTAIN")   # or BASAL_UP, BASAL_DOWN, MEAL_COVER_UP, MEAL_COVER_DOWN
+print(env.metrics()["observed_cgm"]["tir_70_180"])
+```
+
+Instead of the wheel you can install from this repository: `pip install "./environment[playground]"`.
+
+Docker, with the image archive from the same release page:
+
+```bash
+docker load -i diabetesworld-0.1.0rc3-image.tar.gz
+docker compose -f environment/compose.yaml up -d --wait     # http://127.0.0.1:8000
+```
+
+The container image is also published: `docker pull ghcr.io/axomatic-ai/diabetes-world:0.1.0rc3`.
+
+Read more: [Quickstart](environment/docs/QUICKSTART.md) · [Install](environment/docs/INSTALL.md) ·
+[SDK reference](environment/docs/SDK_REFERENCE.md) · [Limitations](environment/docs/LIMITATIONS.md) ·
+[Examples](environment/examples/README.md)
+
+## Diabetes Ward: agent evaluation environment
+
+A reproducible evaluation environment and task collection for healthcare AI agents.
+
+An agent takes over a simulated ward: 50 intake diagnoses, 28 rounds of care for 20 adults, notes and a handover. Chart reviews and
+dose changes are limited in every round, patients respond to each decision, and grading is deterministic. Agent, hospital and
+verifier run in separate containers. The same tasks run through Harbor, HUD and Prime Intellect.
+
+![Diagram of one episode: intake of 50 records, 28 ward rounds of 12 hours in which the agent reads the sheet of 20 people, reviews 8 or 10 charts and makes 4 or 5 dose changes, then a handover. Agent, hospital and verifier are separate containers.](docs/assets/ward_episode.png)
+
+Needs a Linux host with Docker 28 or later, Python 3.12 or later and Harbor. Docker pulls the three task images at the first run.
+
+```bash
+pip install harbor==0.31.0
+cd ward/harbor
+PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:HoldAgent -e docker   # example agent, no model
+harbor run -p tasks -i diabetes-ward-001 -a <agent> -m <model> -e docker                            # your agent and model
+```
+
+The example agent changes no setting and calls no model. Its observed score is 5.71 of 100 on each of the three tasks.
+How to write your own agent and read the result: [Diabetes Ward](ward/README.md).
+
+**Public evaluation tasks, not held-out instances.** The patients and answers of the three tasks are distributed inside the
+public hospital image, so anyone can read them. Grading is deterministic by default: `score = 100 × (20D + 50M) / 70`, where
+D is the share of correct intake labels and M the glucose result. An AI review of the written record is optional, off by
+default, and its live judge is unverified. **A score you produce locally is not independently authenticated.**
+
+### Results of a small pilot
+
+<img src="docs/assets/ward_scores.png" width="860" alt="Bar chart of the deterministic score out of 100, three runs per model per task. Opus and Sonnet means: task 001, 33.87 and 19.28; task 002, 41.84 and 21.38; task 003, 49.46 and 27.01; all three tasks, 41.73 and 22.56.">
+
+#### Where the agents struggled
+
+- **Active, but worse than no change.** Sonnet managed glucose worse than the no-change baseline in 3 of 9 runs, despite
+  making 110, 110 and 135 setting changes in them.
+- **Better care, missed diagnoses.** Opus beat that baseline in all 9 runs, yet missed 57.8% of type 1 cases at
+  intake. Sonnet missed 70.0%.
+- **The gap is in management.** It accounts for 18.09 of the 19.17 points between their averages (94.4%). Overall intake
+  accuracy was 71.6% for Opus and 67.8% for Sonnet.
+
+[Calculations and observed examples](ward/EVALUATION.md#where-the-agents-struggled)
+
+18 matched runs: two models, three tasks, three runs each, rescored with the default grading.
+
+**How to read this.** A small development pilot: 18 runs on three public tasks. The scripted baselines are strong, and even a
+simple one outscores most of these runs. The numbers do not rank models in general or show clinical competence. Every run, every
+baseline and the method: [methodology and evaluation report](ward/EVALUATION.md).
+
+The historical full evaluation of the same runs is shown separately on the [Ward page](ward/README.md#results-of-a-small-pilot).
+
+## Diabetes Data: synthetic patients and trajectories
+
+![Diabetes Data by Axomatic AI: synthetic diabetes patients and simulated trajectories](docs/assets/data_banner.png)
+
+- **5,000 synthetic patient profiles** of adults with type 1 diabetes, one row per person.
+- **14,000 counterfactual action branches** for 100 other synthetic people: the same patient at the same moment, under different
+  insulin decisions.
+
+The files, the column guide and the limits are on [Hugging Face][hf-data], not in this repository.
+
+## What is in this repository
+
+| Folder | Content |
+|---|---|
+| `environment/` | Diabetes World: the Python package with its engine, documents, examples and tests |
+| `ward/` | Diabetes Ward: the [evaluation report](ward/EVALUATION.md), task descriptions, Harbor task folders, hospital and verifier source, image build files, HUD and Prime Intellect adapters, an example agent |
+| `docs/assets/` | Pictures used on this page |
+| `MANIFEST.json` | Size and SHA-256 of every file here |
+
+No patient file, true label or grading value of the Ward tasks is in this repository (they are in the public images), and no
+scripted reference solver.
+
+## Links
+
+Related: [Hugging Face Space][hf-world],
+[Diabetes Ward on Hugging Face][hf-ward], [Diabetes Data][hf-data], [Harbor][harbor].
+
+Changes: [CHANGELOG.md](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+<!-- One block for every outside link. Fill at publication. -->
+[world-release]: https://github.com/Axomatic-AI/diabetes-world/releases/tag/world-v0.1.0rc3
+[hf-world]: https://huggingface.co/spaces/axomatic/diabetes-world
+[hf-ward]: https://huggingface.co/datasets/axomatic/diabetes-ward
+[hf-data]: https://huggingface.co/datasets/axomatic/diabetes-data
+[harbor]: https://hub.harborframework.com/datasets/axomatic/diabetes-ward-v1

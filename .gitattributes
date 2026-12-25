@@ -1,0 +1,7 @@
+# Some files are fingerprinted by their exact bytes (the simulator engine, stored cases, manifests).
+# Git must not convert line endings anywhere in this repository.
+* -text
+environment/src/diabetesworld/** -text
+*.png binary
+*.woff binary
+*.woff2 binary

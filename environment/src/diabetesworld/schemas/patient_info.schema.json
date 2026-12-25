@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Diabetes World patient_info",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "task": {
+   "type": "string",
+   "enum": [
+    "management_only",
+    "diagnosis_then_management"
+   ]
+  },
+  "summary": {
+   "type": "string"
+  },
+  "age_band": {
+   "type": "string",
+   "description": "Years"
+  },
+  "sex": {
+   "type": "string"
+  },
+  "bmi_band": {
+   "type": "string",
+   "description": "Body mass index band"
+  },
+  "scenario": {
+   "type": "string",
+   "description": "Public condition label: standard or a challenge label"
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "id",
+  "title",
+  "task",
+  "summary",
+  "age_band",
+  "sex",
+  "bmi_band",
+  "scenario",
+  "tags"
+ ],
+ "additionalProperties": false,
+ "description": "PatientInfo.to_dict(): public facts about a stored case"
+}

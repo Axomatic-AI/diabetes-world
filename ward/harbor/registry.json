@@ -1,0 +1,12 @@
+[
+  {
+    "name": "diabetes-ward-v1",
+    "version": "1.0.0rc1",
+    "description": "Diabetes Ward by Axomatic AI: a reproducible evaluation environment for healthcare AI agents. Three long tasks on a simulated diabetes ward, graded deterministically. Synthetic patients, research use, not medical advice.",
+    "tasks": [
+      { "name": "diabetes-ward-001", "path": "tasks/diabetes-ward-001" },
+      { "name": "diabetes-ward-002", "path": "tasks/diabetes-ward-002" },
+      { "name": "diabetes-ward-003", "path": "tasks/diabetes-ward-003" }
+    ]
+  }
+]

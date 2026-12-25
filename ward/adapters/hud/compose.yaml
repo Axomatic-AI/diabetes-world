@@ -1,0 +1,116 @@
+# One project for all three tasks; the task is chosen by the template argument.
+# Built inside a folder made by build.py. run.py moves what the verifier writes to `out/` out of the project.
+# Networks: the agent's workstation is on `agentnet` only, where it reaches the ward and nothing
+# that can grade or finalize. No privileged mode, no added capability, no host setting.
+services:
+  main:  # HUD control process; its channel is bound to the `default` network only
+    image: diabetes-ward-hud-control:1.0.0rc1
+    build:
+      context: .
+      dockerfile: main.Dockerfile
+    command: ["hud", "serve", "/opt/hud/env.py", "--host", "control", "--port", "8765"]
+    networks:
+      default:
+        aliases: [control]
+      agentnet:
+      gradenet:
+    volumes: ["keys:/keys"]
+    depends_on:
+      ward:
+        condition: service_healthy
+      verifier:
+        condition: service_healthy
+      agent:
+        condition: service_started
+    cpus: 1
+    mem_limit: 512m
+    cap_drop: [NET_RAW]
+    security_opt: ["no-new-privileges:true"]
+  agent:  # the agent's shell
+    image: diabetes-ward-hud-agent:1.0.0rc1
+    build:
+      context: .
+      dockerfile: agent.Dockerfile
+      args:
+        MAIN_IMAGE: ${MAIN_IMAGE:-diabetes-ward-main:1.0.0rc1}
+    networks: [agentnet]
+    volumes: ["keys:/keys"]
+    cpus: 1
+    mem_limit: 1024m
+    memswap_limit: 1024m
+    pids_limit: 128
+    cap_drop: [NET_RAW]
+    security_opt: ["no-new-privileges:true"]
+  ward:  # the release hospital image as it is; only the trigger script is mounted in
+    image: ${HOSPITAL_IMAGE:-diabetes-ward-hospital:1.0.0rc1}
+    pull_policy: ${PULL_POLICY:-never}
+    command: ["python", "-B", "/opt/hud/bridge.py"]
+    environment:
+      BRIDGE_ROLE: hospital
+      # Empty: the hospital makes a new secret for each episode on the `secret` volume.
+      WARD_TRIAL_SECRET: ${WARD_TRIAL_SECRET:-}
+      BRIDGE_BIND: ward-admin
+      BRIDGE_SERVE: '["ward-hospital","serve"]'
+      BRIDGE_FINALIZE: '["ward-hospital","finalize","--cause","closed_early"]'
+    networks:
+      agentnet:
+      gradenet:
+        aliases: [ward-admin]  # the trigger server listens here only
+    volumes:
+      - "evidence:/var/lib/ward/evidence"
+      - "secret:/var/lib/ward/secret"
+      - "./bridge.py:/opt/hud/bridge.py:ro"
+    cpus: 2
+    mem_limit: 4096m
+    memswap_limit: 4096m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request; urllib.request.urlopen('http://ward-admin:8090/healthz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  verifier:  # the release verifier image as it is
+    image: ${VERIFIER_IMAGE:-diabetes-ward-verifier:1.0.0rc1}
+    pull_policy: ${PULL_POLICY:-never}
+    command: ["python", "-B", "/opt/hud/bridge.py"]
+    environment:
+      BRIDGE_ROLE: verifier
+      # Empty: the hospital makes a new secret for each episode on the `secret` volume.
+      WARD_TRIAL_SECRET: ${WARD_TRIAL_SECRET:-}
+      BRIDGE_GRADE: '["ward-verify","--task","diabetes-ward-{task}","--evidence","/var/lib/ward/evidence","--out","{out}"]'
+      # Empty means deterministic grading. `ai_sme` needs a stored judge result; see README.md.
+      WARD_GRADING_MODE: ${WARD_GRADING_MODE:-}
+    # The image's own unprivileged user. It is added to the operator's group, only so it can write out/.
+    group_add: ["${OUT_GID:-10001}"]
+    networks: [gradenet]
+    volumes:
+      - "evidence:/var/lib/ward/evidence:ro"
+      - "secret:/var/lib/ward/secret:ro"
+      - "./out:/out"
+      - "./bridge.py:/opt/hud/bridge.py:ro"
+    cpus: 1
+    mem_limit: 2048m
+    memswap_limit: 2048m
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/healthz', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+volumes:
+  evidence: {}
+  keys: {}
+  secret: {}  # per-trial evidence secret: hospital and verifier only
+networks:
+  agentnet:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  gradenet:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated

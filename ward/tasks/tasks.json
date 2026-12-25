@@ -1,0 +1,16 @@
+{
+ "schema": "diabetes-ward.tasks.1",
+ "version": "1.0.0rc1",
+ "contract": "diabetes-ward.contract.1",
+ "instruction": "instruction.md",
+ "rounds": 28,
+ "hours_per_round": 12,
+ "intake_people": 50,
+ "ward_people": 20,
+ "instance_note": "name: public task id. instance: name of the stored instance inside the images (WARD_TASK_ID, ward-verify --task).",
+ "tasks": [
+  {"name": "diabetes-ward-001", "instance": "diabetes-ward-001", "reviews": 8, "changes": 4},
+  {"name": "diabetes-ward-002", "instance": "diabetes-ward-002", "reviews": 10, "changes": 5},
+  {"name": "diabetes-ward-003", "instance": "diabetes-ward-005", "reviews": 8, "changes": 4}
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "schema_version": "wm.b3.params.v1",
+ "lane": "B3",
+ "status": "DEVELOPMENT_ONLY",
+ "recommendation": "DO_NOT_ENABLE_BY_DEFAULT",
+ "verdict": "Action-invariant bounded correction passes the mechanical action-invariance and ordering guards, improves on uncorrected Candidate A by ~9.5% pooled OOF RMSE, but is ~34% WORSE than a past-only AR(1)/historical-mean baseline; most of the gain is a global level offset. Registered tests L1 and L2 did not meet their thresholds. Not evidence of physiological skill.",
+ "model_file": "B3_MODEL.pkl",
+ "model_sha256": "10357861dae31d86a4ca56e0f500cb483d6777ca7dd968680710df9e317a6dca",
+ "model": "HistGradientBoosting V0 (fit on all 88 train patients)",
+ "hook": "correct_interval",
+ "action_invariant": true,
+ "bound_mgdl": 60.0,
+ "inputs_used": [
+  "patient static (BW, ref_basal, bw_default)",
+  "time of day",
+  "session-start anchor history (G0, mu24, sd24, slope, coverage)",
+  "horizon since session start"
+ ],
+ "inputs_forbidden": [
+  "insulin",
+  "action",
+  "regimen level",
+  "mechanism state",
+  "post-start observed glucose"
+ ],
+ "support": {
+  "regimen_class": [
+   "AID"
+  ],
+  "population": "train-split T1D on closed-loop AID (88 patients: 83 Loop, 5 AZT1D)",
+  "horizon_max_hours": 36,
+  "anchor_coverage_min": 0.5,
+  "feature_ranges_1_99pct": {
+   "G0": [
+    60.0,
+    301.0
+   ],
+   "mu24": [
+    86.63541412353516,
+    225.28298950195312
+   ],
+   "sd24": [
+    11.928767204284668,
+    86.78457641601562
+   ],
+   "BW": [
+    36.74079132080078,
+    124.73725128173828
+   ],
+   "ref_basal": [
+    0.10336656868457794,
+    3.6793131828308105
+   ]
+  },
+  "outside_support": "correction = 0 (pure mechanism)",
+  "not_supported": "MDI, SAP, T2D, any non-AID controller, sessions with anchor required from simulated (action-dependent) history"
+ },
+ "measured": {
+  "n_rows": 274059,
+  "n_patients": 88,
+  "pooled_rmse": {
+   "A_uncorrected": 70.52192354240306,
+   "hist_mean": 48.1398201465077,
+   "persistence": 61.899017868684595,
+   "AR1": 47.57706686794271,
+   "G_V0": 63.79769744320519,
+   "R_V0": 64.11434119426053,
+   "S_V0": 65.50783416388308
+  },
+  "ratio_G_V0_vs_A": [
+   0.9046505574233991,
+   0.8794096865155655,
+   0.9288480051515147
+  ],
+  "ratio_G_V0_vs_best_simple": [
+   1.3409338078844848,
+   1.274943974172901,
+   1.4121232202429332
+  ],
+  "action_check": {
+   "G_V0": {
+    "bit_identical": true,
+    "order_unchanged": true
+   },
+   "R_V0": {
+    "bit_identical": true,
+    "order_unchanged": true
+   },
+   "S_V0": {
+    "bit_identical": true,
+    "order_unchanged": true
+   },
+   "R_V1_diag": {
+    "bit_identical": false,
+    "order_unchanged": null
+   }
+  }
+ },
+ "results_files": [
+  "results.json",
+  "extra_results.json",
+  "action_check.json",
+  "autocorr.json"
+ ]
+}

@@ -1,0 +1,15 @@
+# The source archive is the product tree without the frontend source; the wheel holds only the package under src/.
+include README.md CHANGELOG.md compose.yaml .dockerignore .gitattributes
+graft src
+graft tests
+graft docs
+graft examples
+graft docker
+graft scripts
+prune playground-ui
+prune src/diabetesworld.egg-info
+# compares with the research repository, which is not distributed
+exclude tests/sdk/test_parity.py tests/sdk/frozen_runner.py
+exclude CONTRACT.md
+global-exclude *.py[cod] *.tsbuildinfo
+prune **/__pycache__

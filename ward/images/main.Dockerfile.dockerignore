@@ -1,0 +1,4 @@
+# only the public client can reach this build
+*
+!runtime/ward_client
+**/__pycache__

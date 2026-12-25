@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "diabetes-ward.task.1",
+ "title": "task.json: the private input of the hospital for one Diabetes Ward task",
+ "description": "Lies beside patients/, a diabetesworld case folder (MANIFEST.json plus one diabetesworld.case.1 file per ward person, named by id). Contains the answer key of the intake: never show it to an agent and never commit a filled file.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "contract_version", "task", "instance_id", "engine_fingerprint", "rounds", "capacities", "order_ref", "intake", "managed", "patients_sha256"],
+ "properties": {
+  "schema": {"const": "diabetes-ward.task.1"},
+  "contract_version": {"const": "diabetes-ward.contract.1"},
+  "task": {"type": "string", "pattern": "^diabetes-ward-[0-9]{3}$"},
+  "instance_id": {"type": "string", "description": "Opaque public id shown in every view."},
+  "engine_fingerprint": {"$ref": "#/$defs/sha256", "description": "The simulator this task is calibrated for. Another one is refused."},
+  "rounds": {"const": 28},
+  "capacities": {
+   "type": "object", "additionalProperties": false, "required": ["reviews", "changes"],
+   "properties": {"reviews": {"type": "integer", "minimum": 1}, "changes": {"type": "integer", "minimum": 1}}
+  },
+  "order_ref": {"type": "string", "description": "Private key of the row order of the triage sheet."},
+  "intake": {
+   "type": "array", "minItems": 50, "maxItems": 50,
+   "items": {
+    "type": "object", "additionalProperties": false, "required": ["id", "public", "label"],
+    "properties": {
+     "id": {"$ref": "#/$defs/person"},
+     "label": {"enum": ["type_1", "type_2", "prediabetes", "no_diabetes"], "description": "True class. Private."},
+     "public": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+       "age_years": {"type": ["number", "null"]}, "sex": {"type": ["string", "null"]},
+       "bmi_kg_m2": {"type": ["number", "null"]}, "height_m": {"type": ["number", "null"]},
+       "weight_kg": {"type": ["number", "null"]}, "hba1c_percent": {"type": ["number", "null"]}
+      }
+     }
+    }
+   }
+  },
+  "managed": {
+   "type": "object", "minProperties": 20, "maxProperties": 20, "description": "The 20 ward people: id to patient fingerprint.",
+   "propertyNames": {"$ref": "#/$defs/person"}, "additionalProperties": {"type": "string"}
+  },
+  "patients_sha256": {"$ref": "#/$defs/sha256", "description": "SHA-256 of patients/MANIFEST.json, which holds the SHA-256 of every patient file."}
+ },
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "person": {"type": "string", "pattern": "^[A-Z]{2}[0-9]{3}$"}
+ }
+}

@@ -1,0 +1,18 @@
+[dataset]
+name = "axomatic/diabetes-ward-v1"
+version = "1.0.0rc1"
+description = "Diabetes Ward by Axomatic AI: a reproducible evaluation environment for healthcare AI agents. Three long tasks on a simulated diabetes ward, graded deterministically. Synthetic patients, research use, not medical advice."
+authors = [{ name = "Axomatic AI" }]
+keywords = ["healthcare", "diabetes", "synthetic-patients"]
+
+[[tasks]]
+name = "axomatic/diabetes-ward-001"
+digest = "sha256:3119cbe705aff961abdfd56c331fe0e90841303d989550b86464f41ca5ef7ec0"
+
+[[tasks]]
+name = "axomatic/diabetes-ward-002"
+digest = "sha256:959caa88ef0afbde3d87310e133f9a64c277e6c89517eb1a83a22ed8bff1e683"
+
+[[tasks]]
+name = "axomatic/diabetes-ward-003"
+digest = "sha256:ad7e9116d398f2d9213e9a40874e6c41dfe111ece0562c6163fda4f4057806b9"

@@ -1,0 +1,306 @@
+{
+ "cases": [
+  {
+   "bytes": 33497,
+   "file": "dw-dx-001.json",
+   "id": "dw-dx-001",
+   "sha256": "97a2b9b61a7f65959b247342266aa681de2cd8c1bead2a94267345966cbb5a53"
+  },
+  {
+   "bytes": 34617,
+   "file": "dw-dx-002.json",
+   "id": "dw-dx-002",
+   "sha256": "3782317a48bba7bd169cd40c7bd2c3d6c44b0023fb9d67476c35f8c627303431"
+  },
+  {
+   "bytes": 37767,
+   "file": "dw-dx-003.json",
+   "id": "dw-dx-003",
+   "sha256": "2d57a0441066ffac4b4bb33712855d03484120f4a67698de15d4ce51ef42e103"
+  },
+  {
+   "bytes": 32738,
+   "file": "dw-dx-004.json",
+   "id": "dw-dx-004",
+   "sha256": "0800d6a7efd83d5cdcdc19302ee700b6eea6d052be1a8eb7ca0eba2ce4739d03"
+  },
+  {
+   "bytes": 32708,
+   "file": "dw-dx-005.json",
+   "id": "dw-dx-005",
+   "sha256": "83978f738bb9aeba059b9b9eb9942769273376540552d7ce974ebb551a781131"
+  },
+  {
+   "bytes": 33652,
+   "file": "dw-dx-006.json",
+   "id": "dw-dx-006",
+   "sha256": "161c22ca14b56b1fb00f290d4aaef4935e47aeeb9a5d3a01122a0b303bc11cc6"
+  },
+  {
+   "bytes": 32841,
+   "file": "dw-dx-007.json",
+   "id": "dw-dx-007",
+   "sha256": "11baff73441161fe00e18f31273f0c06cc883198dd814b4dfeca4510b8430bab"
+  },
+  {
+   "bytes": 32847,
+   "file": "dw-dx-008.json",
+   "id": "dw-dx-008",
+   "sha256": "9b889aac9c8087488cbe8bbad80b87dacdba58eb2d92b513ce3318726cef04e6"
+  },
+  {
+   "bytes": 35877,
+   "file": "dw-t1d-001.json",
+   "id": "dw-t1d-001",
+   "sha256": "0b6fc811d4f4c61043c29ab6846ff42f68deaccb3b770b2b15089e59f586ab08"
+  },
+  {
+   "bytes": 35854,
+   "file": "dw-t1d-002.json",
+   "id": "dw-t1d-002",
+   "sha256": "01e8a73995c72193255e0f3e60f85dcb7fe9e514c7c6d1db6424878553ead67c"
+  },
+  {
+   "bytes": 35265,
+   "file": "dw-t1d-003.json",
+   "id": "dw-t1d-003",
+   "sha256": "a4b4d1a4007686d1894c6a1364c1f5e0bd6d09de0be31fa95ba63e70af697803"
+  },
+  {
+   "bytes": 35889,
+   "file": "dw-t1d-004.json",
+   "id": "dw-t1d-004",
+   "sha256": "3e84c9e2fd720f2e9a385c263a9571b82beb08e038c0f442f443c2b4aca193be"
+  },
+  {
+   "bytes": 35873,
+   "file": "dw-t1d-005.json",
+   "id": "dw-t1d-005",
+   "sha256": "ca93bd584874b8c28d149fd1e3289e351ee345628292de7ae52f04e1eb42feaa"
+  },
+  {
+   "bytes": 35245,
+   "file": "dw-t1d-006.json",
+   "id": "dw-t1d-006",
+   "sha256": "6095d5c61b287947cbb2fc7d8b35e65342307ac087d4ccbf21482ce0a49cb4be"
+  },
+  {
+   "bytes": 35266,
+   "file": "dw-t1d-007.json",
+   "id": "dw-t1d-007",
+   "sha256": "36abdbbc5116340c48e05ea27f3c8511ebec4d55be63f84c29d26639d1e63aa1"
+  },
+  {
+   "bytes": 35255,
+   "file": "dw-t1d-008.json",
+   "id": "dw-t1d-008",
+   "sha256": "1dc31068476a8324ca4ecbb657e57353a65e6efc883515a9ce2b3012723e000c"
+  },
+  {
+   "bytes": 35258,
+   "file": "dw-t1d-009.json",
+   "id": "dw-t1d-009",
+   "sha256": "a274c07908c3841dac4c78cd8adee96c9a74775061d1fcb7989e4fa5467491bb"
+  },
+  {
+   "bytes": 35233,
+   "file": "dw-t1d-010.json",
+   "id": "dw-t1d-010",
+   "sha256": "202ed8e899b629f71eeb034db21b858798320321f114ba158afafad33b7b49b6"
+  },
+  {
+   "bytes": 35253,
+   "file": "dw-t1d-011.json",
+   "id": "dw-t1d-011",
+   "sha256": "e71a2b4591ffd75cb1fc59d708981efd961f52f7e8c067fdef786b38b2a930ac"
+  },
+  {
+   "bytes": 35270,
+   "file": "dw-t1d-012.json",
+   "id": "dw-t1d-012",
+   "sha256": "111fda19d974ff47e51106b44ab716ed4e48fa9b254764f6ae0f6c20fe5cf22f"
+  },
+  {
+   "bytes": 35261,
+   "file": "dw-t1d-013.json",
+   "id": "dw-t1d-013",
+   "sha256": "08611498a1d8dee6a5d86e1829cdc4df6e6a0d8fdf10704719bef15ae9935251"
+  },
+  {
+   "bytes": 35895,
+   "file": "dw-t1d-014.json",
+   "id": "dw-t1d-014",
+   "sha256": "3b64dc6e93ac35b0a038e9e5036369603bf395e97cc2e51ebfb533e440ee455b"
+  },
+  {
+   "bytes": 35255,
+   "file": "dw-t1d-015.json",
+   "id": "dw-t1d-015",
+   "sha256": "c33ed8ccdd668bfdc4b2e5c8a80c6e06184aaed58bbacaea00f99d2b766f35e0"
+  },
+  {
+   "bytes": 35857,
+   "file": "dw-t1d-016.json",
+   "id": "dw-t1d-016",
+   "sha256": "1906da16ffa23f938948c906b4553c67619802bf06c19209c2946998a1e33980"
+  },
+  {
+   "bytes": 35252,
+   "file": "dw-t1d-017.json",
+   "id": "dw-t1d-017",
+   "sha256": "f7a1ecd10a5e23e10c9323025148b50b2efeb2298d0321b6d2b6f14cb8596f4b"
+  },
+  {
+   "bytes": 35266,
+   "file": "dw-t1d-018.json",
+   "id": "dw-t1d-018",
+   "sha256": "4461ba3f2c4cdc0bf73451b56e7512652c941db28b6097b649eb6a1b3bc5670d"
+  },
+  {
+   "bytes": 35268,
+   "file": "dw-t1d-019.json",
+   "id": "dw-t1d-019",
+   "sha256": "b46a4821471e224a714ac43e91af7310003928c38d845e8a12557778955b20ea"
+  },
+  {
+   "bytes": 35230,
+   "file": "dw-t1d-020.json",
+   "id": "dw-t1d-020",
+   "sha256": "1d3a1ca56bc7902b883c84a0b51aed6d7113819328beea2eda3948fcea81ca54"
+  },
+  {
+   "bytes": 35222,
+   "file": "dw-t1d-021.json",
+   "id": "dw-t1d-021",
+   "sha256": "a14fd5107185efb5ce7e59bc8ef2c0b77b16e2f8cd4fd061871a46d72c995c27"
+  },
+  {
+   "bytes": 35261,
+   "file": "dw-t1d-022.json",
+   "id": "dw-t1d-022",
+   "sha256": "57b6336ee1520fdcd2c5d958b8e6c40b352ebce52f9c9f5e02ff5e35666b1ba9"
+  },
+  {
+   "bytes": 35244,
+   "file": "dw-t1d-023.json",
+   "id": "dw-t1d-023",
+   "sha256": "342eb700c199a4d851a9068403459c559aabb47a652d820a9afbbce9e26f8261"
+  },
+  {
+   "bytes": 35268,
+   "file": "dw-t1d-024.json",
+   "id": "dw-t1d-024",
+   "sha256": "c9c7cf56ec52f00f333501cd93ab8e1fd4435fee4c22287c21d374347b087751"
+  },
+  {
+   "bytes": 35249,
+   "file": "dw-t1d-025.json",
+   "id": "dw-t1d-025",
+   "sha256": "6afcef70140cfc7bfc64c501b542776b0e54a53fb7c41edb339e891027b26e14"
+  },
+  {
+   "bytes": 35254,
+   "file": "dw-t1d-026.json",
+   "id": "dw-t1d-026",
+   "sha256": "ada3a9f120a49888c143f8a6d7a18c5c5e615e7086b4a0a006f9e57ef7d47cee"
+  },
+  {
+   "bytes": 35345,
+   "file": "dw-t1d-027.json",
+   "id": "dw-t1d-027",
+   "sha256": "3aad58e8f74d582e3f209f0be08b2f99eb0339851718886b83b0c098cc1ada30"
+  },
+  {
+   "bytes": 35351,
+   "file": "dw-t1d-028.json",
+   "id": "dw-t1d-028",
+   "sha256": "cb3176edd4df5b2a35d5ea03591bb997e7e3c99965d16845b056710501edcadd"
+  },
+  {
+   "bytes": 35338,
+   "file": "dw-t1d-029.json",
+   "id": "dw-t1d-029",
+   "sha256": "f10b12bcfb06182521083551de8d19a4395053f6818cc46e5405c85ce7a1a370"
+  },
+  {
+   "bytes": 35351,
+   "file": "dw-t1d-030.json",
+   "id": "dw-t1d-030",
+   "sha256": "4ef8d0f0a3b07229129de82716a8cdd2bd15c7c69f9c5ea27d55ba00d0571986"
+  },
+  {
+   "bytes": 35347,
+   "file": "dw-t1d-031.json",
+   "id": "dw-t1d-031",
+   "sha256": "3a2ee3a744dd2bf08632896b9ad4a7b40fef44a6474ecf11c4ceacb6aaed5155"
+  },
+  {
+   "bytes": 35350,
+   "file": "dw-t1d-032.json",
+   "id": "dw-t1d-032",
+   "sha256": "15559874563e7025781d9269b3c9be3a62a100e1e7b636307f6ab7c993dd8c3d"
+  },
+  {
+   "bytes": 35344,
+   "file": "dw-t1d-033.json",
+   "id": "dw-t1d-033",
+   "sha256": "a6b77e98d3ed29ddbe1109374d2b45f46e300e1383e5ea9efe5ee3a9b721cc9f"
+  },
+  {
+   "bytes": 35330,
+   "file": "dw-t1d-034.json",
+   "id": "dw-t1d-034",
+   "sha256": "17358f2d0831c0ebbf9dddb10bd52e0e3d3c36177f91687d94189c113140acb4"
+  },
+  {
+   "bytes": 35951,
+   "file": "dw-t1d-035.json",
+   "id": "dw-t1d-035",
+   "sha256": "c0ba1cf25e13d115c733fad2882bf0077a92d97a4c4f0dfa8e394f03b964ea6c"
+  },
+  {
+   "bytes": 35354,
+   "file": "dw-t1d-036.json",
+   "id": "dw-t1d-036",
+   "sha256": "cd13efaa137fed9553f99a8dca2590e2d4ffc0ba32043b72145a5f65d5dbee99"
+  },
+  {
+   "bytes": 35340,
+   "file": "dw-t1d-037.json",
+   "id": "dw-t1d-037",
+   "sha256": "9a93230ddea4d87820fb8cb000d5860d088144d06a46e4a953b7282e3b88f854"
+  },
+  {
+   "bytes": 35318,
+   "file": "dw-t1d-038.json",
+   "id": "dw-t1d-038",
+   "sha256": "6bad8cf8727d55c36c21fa2bf3a06b1b9d31c983eefd763341a00291a0eaf80e"
+  },
+  {
+   "bytes": 35321,
+   "file": "dw-t1d-039.json",
+   "id": "dw-t1d-039",
+   "sha256": "930cf295ad4d00967506132ab84ed591593ae2b56772d713ce54efbf2f4829f6"
+  },
+  {
+   "bytes": 35327,
+   "file": "dw-t1d-040.json",
+   "id": "dw-t1d-040",
+   "sha256": "c892686b179ff12585c6fa137ed513b589b5245d4d56a629a6322b24576b52d3"
+  },
+  {
+   "bytes": 35347,
+   "file": "dw-t1d-041.json",
+   "id": "dw-t1d-041",
+   "sha256": "fc94a653260929e56668bc5bf0eaa5b4f9a663f04101a3cf769eaf8496bdf0f3"
+  },
+  {
+   "bytes": 35972,
+   "file": "dw-t1d-042.json",
+   "id": "dw-t1d-042",
+   "sha256": "c9fb24df0d0cae87b0ca46391de972da0da4aead84da4a80fbec3ed4881081e0"
+  }
+ ],
+ "schema": "diabetesworld.cases.1",
+ "version": "1"
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "diabetes-ward"
+version = "1.0.0rc1"
+description = "Diabetes Ward by Axomatic AI: a reproducible evaluation environment for healthcare AI agents. Synthetic patients, research use, not medical advice."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = ["verifiers==0.5.2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diabetes_ward"]
+# Copied from ward/tasks by build.py: ignored by Git, but part of the package.
+artifacts = ["src/diabetes_ward/data"]
+
+[tool.hatch.build.targets.sdist]
+# A fixed list: nothing else that happens to lie in this folder can be published.
+only-include = ["src/diabetes_ward", "examples/scripted_model.py", "tests/test_package.py", "tests/test_trial_secret.py", "build.py",
+                "README.md", "DESIGN.md", "pyproject.toml"]
+artifacts = ["src/diabetes_ward/data"]

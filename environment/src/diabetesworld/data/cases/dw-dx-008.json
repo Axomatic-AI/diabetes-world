@@ -1,0 +1,1265 @@
+{
+ "case_id": "dw-dx-008",
+ "provenance": {
+  "derivation": "An existing pre-generated synthetic patient, stored unchanged. No patient was generated for this library. The query holds the simulation conditions and the default episode seed.",
+  "library_version": "1",
+  "origin": "stored synthetic patient",
+  "source_id": "dw-dx-008",
+  "source_set": "reference"
+ },
+ "public": {
+  "age_band": "60+",
+  "bmi_band": "obese",
+  "id": "dw-dx-008",
+  "scenario": "standard",
+  "sex": "female",
+  "summary": "79-year-old female, BMI 36.0 kg/m2. The diagnosis is not provided: record one after the assessment. Management follows only for cases inside the supported scope.",
+  "tags": [
+   "assessment",
+   "diagnosis"
+  ],
+  "task": "diagnosis_then_management",
+  "title": "Assessment case, 79 y, female"
+ },
+ "query": {
+  "population": "mixed_assessment",
+  "profile": "REALISTIC",
+  "seed": 31008,
+  "source": "fresh",
+  "task": "diagnosis_then_management"
+ },
+ "schema": "diabetesworld.case.1",
+ "stored_patient": {
+  "patient": {
+   "assessment_only": true,
+   "draw_log": [
+    {
+     "step": "stored_pick"
+    }
+   ],
+   "envelope": {
+    "actual_route": "nhanes_2021_2023.v1",
+    "censored": [],
+    "estimated": [
+     {
+      "field": "ckd_g_stage",
+      "method": "estimated",
+      "model_version": "enrich.calc.v1",
+      "route": "calc",
+      "validation_status": "not_independently_validated",
+      "value_state": "estimate"
+     }
+    ],
+    "evidence_basis": "threshold_phenotype",
+    "excluded_from_conditioning": [
+     "ckd_g_stage"
+    ],
+    "label_basis": "threshold_phenotype:hba1c5.7-6.4|fasting_glucose100-125",
+    "label_resolution": "resolved",
+    "legacy": {
+     "assigned_class": "prediabetes",
+     "proxy": true,
+     "subtype_evidence": "proxy"
+    },
+    "proxy": true,
+    "requested_class": "prediabetes",
+    "screen_status": null,
+    "supported_use": "proxy_labelled_research",
+    "use_limits": [
+     "proxy label: not a confirmed subtype or diagnosis"
+    ],
+    "withheld": []
+   },
+   "fingerprint": "3daf66f7934b023147861af73b463da4",
+   "receipt": {
+    "attempt_cap": 32,
+    "attempts": 7,
+    "case_id": "syn-53b9c6c539e7",
+    "class": "prediabetes",
+    "gen_version": "t0q-gen-1",
+    "outcome": "ok",
+    "qualification": {
+     "corrected_digest": "75c0d0f4ade1afe75d31ed41de959ebdff4661f2f875fbfca7f613905323f91c",
+     "corrections": [],
+     "eligible_uses": [
+      "operator_review",
+      "masked_assessment"
+     ],
+     "envelope": {
+      "actual_route": "nhanes_2021_2023.v1",
+      "censored": [],
+      "estimated": [
+       {
+        "field": "ckd_g_stage",
+        "method": "estimated",
+        "model_version": "enrich.calc.v1",
+        "route": "calc",
+        "validation_status": "not_independently_validated",
+        "value_state": "estimate"
+       }
+      ],
+      "evidence_basis": "threshold_phenotype",
+      "excluded_from_conditioning": [
+       "ckd_g_stage"
+      ],
+      "label_basis": "threshold_phenotype:hba1c5.7-6.4|fasting_glucose100-125",
+      "label_resolution": "resolved",
+      "legacy": {
+       "assigned_class": "prediabetes",
+       "proxy": true,
+       "subtype_evidence": "proxy"
+      },
+      "proxy": true,
+      "requested_class": "prediabetes",
+      "screen_status": null,
+      "supported_use": "proxy_labelled_research",
+      "use_limits": [
+       "proxy label: not a confirmed subtype or diagnosis"
+      ],
+      "withheld": []
+     },
+     "original_clinical_hash": "d3354dbba6f164f06136e7fdf1f0e730603816b69fa9bab4454c95008cf8841f",
+     "policy_version": "t0q.policy.v1",
+     "reasons": [],
+     "status": "ELIGIBLE_LIMITED"
+    },
+    "query": {
+     "evidence_mode": "validated_only",
+     "label_policy": "allow_proxy",
+     "population": "prediabetes",
+     "required": [
+      "age_years"
+     ],
+     "view": "operator"
+    },
+    "reason_codes": [],
+    "replay": {
+     "attempt": 6,
+     "attempt_cap": 32,
+     "gen_version": "t0q-gen-1",
+     "policy_version": "t0q.policy.v1",
+     "query_digest": "f80bf2249465fa893c147af0ea2ffa77806c21a705703ae970a4cd56490254b2",
+     "release_id": null,
+     "seed": 302,
+     "slot": 0,
+     "weights": "none"
+    },
+    "replay_digest": "ec60745c6d122422a6bfea60ad5f7ea4f2827ef6f608e35dd0675eb388b086e6"
+   },
+   "route": "fresh_t0q",
+   "slot": 0,
+   "source_id": "syn-53b9c6c539e7",
+   "true_class": "prediabetes",
+   "versions": {
+    "adapter": {
+     "name": "to_world_seed",
+     "version": "1.0.0"
+    },
+    "case_digest": "739edf2f5b6ec79fca8ade37f9a24384dd61953592c0e2f479905f84f9b4bd63",
+    "fixture": true,
+    "labs": {
+     "c_peptide_nmol_l": "unavailable:None",
+     "hba1c_percent": "available:nhanes_2021_2023.v1"
+    },
+    "legacy_world_builder": false,
+    "models_release_id": null,
+    "models_release_manifest_sha256": null,
+    "policy_version": "t0q.policy.v1",
+    "provenance_stamp": "e9eb8679e904d783a41674a700fd64e6989d00e3be717818ded59d0db8ec868b",
+    "route": "fresh_t0q",
+    "source_kind": "portable_fixture_NOT_LIVE",
+    "source_module": "wm.v7.source.v1",
+    "t0q_release": "rel-t0q-20261221T104312Z"
+   },
+   "world_seed": {
+    "C": {
+     "age_at_diagnosis_years": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": null
+     },
+     "age_years": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": 79.0
+     },
+     "bmi_kg_m2": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "kg/m2",
+      "value": 36.02751248823231
+     },
+     "bsa_m2": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "m2",
+      "value": 2.0208359106512774
+     },
+     "bun_mg_dl": {
+      "agent_value": 18.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 18.0
+     },
+     "ckd_g_stage": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": null,
+      "value": "G2"
+     },
+     "creatinine_mg_dl": {
+      "agent_value": 0.9,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 0.9
+     },
+     "diastolic_bp_mm_hg": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mmHg",
+      "value": 72.3
+     },
+     "duration_years": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": null
+     },
+     "egfr_ml_min_1_73m2": {
+      "agent_value": 65.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mL/min/1.73m2",
+      "value": 65.03032042629209
+     },
+     "fasting_status": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": null,
+      "value": "unknown"
+     },
+     "hba1c_percent": {
+      "agent_value": 5.9,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "%",
+      "value": 5.9
+     },
+     "hdl_mg_dl": {
+      "agent_value": 42.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 42.0
+     },
+     "height_m": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "m",
+      "value": 1.598
+     },
+     "non_hdl_mg_dl": {
+      "agent_value": 131.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 131.0
+     },
+     "serum_glucose_mg_dl": {
+      "agent_value": 95.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 95.0
+     },
+     "sex": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": null,
+      "value": "female"
+     },
+     "systolic_bp_mm_hg": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mmHg",
+      "value": 133.0
+     },
+     "total_cholesterol_mg_dl": {
+      "agent_value": 173.0,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 173.0
+     },
+     "uric_acid_mg_dl": {
+      "agent_value": 6.4,
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "mg/dL",
+      "value": 6.4
+     },
+     "weight_kg": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "kg",
+      "value": 92.0
+     }
+    },
+    "H0": {},
+    "O0": {
+     "fields": {
+      "age_years": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "years",
+       "value": 79.0
+      },
+      "bmi_kg_m2": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "kg/m2",
+       "value": 36.0
+      },
+      "diastolic_bp_mm_hg": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "mmHg",
+       "value": 72.0
+      },
+      "height_m": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "m",
+       "value": 1.6
+      },
+      "sex": {
+       "status": "shown",
+       "timing": "at assessment",
+       "value": "female"
+      },
+      "systolic_bp_mm_hg": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "mmHg",
+       "value": 133.0
+      },
+      "weight_kg": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "kg",
+       "value": 92.0
+      }
+     },
+     "hide_label_defining": false,
+     "policy": {
+      "parents": {
+       "egfr_ml_min_1_73m2": [
+        "creatinine_mg_dl"
+       ],
+       "ldl_mg_dl": [
+        "total_cholesterol_mg_dl",
+        "hdl_mg_dl",
+        "triglycerides_mg_dl"
+       ],
+       "non_hdl_mg_dl": [
+        "total_cholesterol_mg_dl",
+        "hdl_mg_dl"
+       ]
+      },
+      "revealable": [
+       "hba1c_percent",
+       "fasting_glucose_mg_dl",
+       "serum_glucose_mg_dl",
+       "fasting_insulin_pmol_l",
+       "creatinine_mg_dl",
+       "egfr_ml_min_1_73m2",
+       "bun_mg_dl",
+       "uric_acid_mg_dl",
+       "total_cholesterol_mg_dl",
+       "hdl_mg_dl",
+       "triglycerides_mg_dl",
+       "ldl_mg_dl",
+       "non_hdl_mg_dl",
+       "c_peptide_nmol_l"
+      ],
+      "source": "diabetesgym.p0.engine.session"
+     },
+     "reference_instant": "T0",
+     "session_bound": true
+    },
+    "R0": {
+     "insulin_use": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": null,
+      "value": null
+     },
+     "oral_agent_use": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": null,
+      "value": null
+     }
+    },
+    "S0": {
+     "components": {
+      "basal_rate_u_h": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "U/h",
+       "value": null
+      },
+      "carbs_on_board_g": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "g",
+       "value": null
+      },
+      "glucose_mg_dl": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "mg/dL",
+       "value": null
+      },
+      "insulin_on_board_u": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "U",
+       "value": null
+      },
+      "last_bolus_offset_days": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "days",
+       "value": null
+      },
+      "last_meal_offset_days": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "days",
+       "value": null
+      },
+      "plasma_insulin_pmol_l": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "pmol/L",
+       "value": null
+      }
+     },
+     "origin_days": 0.0
+    },
+    "evidence": {
+     "age_at_diagnosis_years": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "age_years": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "bmi_kg_m2": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "derived",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [
+        "weight_kg",
+        "height_m"
+       ],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": "bmi=weight/height^2"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "kg/m2"
+     },
+     "bsa_m2": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": null,
+       "evidence_basis": null,
+       "model_version": "enrich.calc.v1",
+       "parents": [
+        "height_m",
+        "weight_kg"
+       ],
+       "route": "calc",
+       "rule_id": "bsa"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "m2"
+     },
+     "bun_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "ckd_g_stage": {
+      "availability": "available",
+      "group": "C",
+      "method": "estimated",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": null,
+       "evidence_basis": "KDIGO G category only (no albuminuria/persistence)",
+       "model_version": "enrich.calc.v1",
+       "parents": [
+        "egfr_ml_min_1_73m2"
+       ],
+       "route": "calc",
+       "rule_id": "ckd_stage"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "creatinine_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "diastolic_bp_mm_hg": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mmHg"
+     },
+     "duration_years": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "egfr_ml_min_1_73m2": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "derived",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [
+        "creatinine_mg_dl",
+        "age_years",
+        "sex"
+       ],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": "ckd_epi_2021"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mL/min/1.73m2"
+     },
+     "fasting_status": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "no fasting-subsample field in this record; fasting hours not carried by the fit",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "hba1c_percent": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "%"
+     },
+     "hdl_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "height_m": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "m"
+     },
+     "insulin_use": {
+      "availability": "unavailable",
+      "group": "R0",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "non_hdl_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "derived",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [
+        "total_cholesterol_mg_dl",
+        "hdl_mg_dl"
+       ],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": "non_hdl=total-hdl"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "oral_agent_use": {
+      "availability": "unavailable",
+      "group": "R0",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "serum_glucose_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "sex": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "systolic_bp_mm_hg": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mmHg"
+     },
+     "total_cholesterol_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "uric_acid_mg_dl": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "weight_kg": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "core",
+       "evidence_basis": "survey-weighted Gaussian copula (train split)",
+       "model_version": "nhanes_2021_2023.v2",
+       "parents": [],
+       "route": "nhanes_2021_2023.v1",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "kg"
+     }
+    },
+    "meta": {
+     "adapter": {
+      "name": "to_world_seed",
+      "version": "1.0.0"
+     },
+     "case_id": "syn-53b9c6c539e7",
+     "digest": "739edf2f5b6ec79fca8ade37f9a24384dd61953592c0e2f479905f84f9b4bd63",
+     "dropped_unregistered_fields": [],
+     "generator": {
+      "bundle_version": "nhanes_2021_2023.v2",
+      "contract_version": "p0-contracts-6",
+      "schema_version": "t0.v1"
+     },
+     "population_policy": {
+      "assigned_class": "prediabetes",
+      "label_basis": "threshold_phenotype:hba1c5.7-6.4|fasting_glucose100-125",
+      "label_rule_version": "nhanes_label.v2",
+      "proxy": true,
+      "requested_class": "prediabetes",
+      "subtype_evidence": "proxy"
+     },
+     "quality": {
+      "disposition": "ACCEPT",
+      "l0_pass": true,
+      "l1_release_id": null,
+      "l2_status": "not_reviewed"
+     },
+     "reproducibility_ref": {
+      "bundle_version": "nhanes_2021_2023.v2",
+      "clinical_hash": "d3354dbba6f164f06136e7fdf1f0e730603816b69fa9bab4454c95008cf8841f"
+     },
+     "schema": "world_seed.v1",
+     "synthetic": true,
+     "time_origin": {
+      "kind": "relative",
+      "optional_grid_minutes": 15,
+      "real_timestamp": null,
+      "t": 0.0,
+      "timezone": null,
+      "unit": "days"
+     },
+     "units_convention": "t0.v1 registry units (see crosswalk.csv); times are days relative to origin, <= 0 for history"
+    },
+    "readiness": {
+     "adapter_loadable": true,
+     "blockers": [
+      "transition_model_not_attached",
+      "simulator_state_unresolved"
+     ],
+     "dynamics_ready": false,
+     "missing_initialization": [
+      "S0.glucose_mg_dl",
+      "S0.insulin_on_board_u",
+      "S0.carbs_on_board_g",
+      "S0.plasma_insulin_pmol_l",
+      "S0.basal_rate_u_h",
+      "S0.last_meal_offset_days",
+      "S0.last_bolus_offset_days",
+      "theta.insulin_sensitivity_mg_dl_per_u",
+      "theta.carb_ratio_g_per_u",
+      "theta.insulin_action_time_h",
+      "theta.carb_absorption_time_h",
+      "theta.endogenous_glucose_production_mg_dl_h",
+      "theta.renal_glucose_threshold_mg_dl",
+      "theta.beta_cell_function_fraction",
+      "H0.glycaemic_summary"
+     ],
+     "population": "prediabetes",
+     "profile_ready": true
+    },
+    "theta": {
+     "namespace": "physiology.v1-draft",
+     "note": "profile features in C/R0/H0 are not identified physiological parameters",
+     "parameters": {
+      "beta_cell_function_fraction": {
+       "status": "requires_simulator_initialization",
+       "unit": "fraction",
+       "value": null
+      },
+      "carb_absorption_time_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "h",
+       "value": null
+      },
+      "carb_ratio_g_per_u": {
+       "status": "requires_simulator_initialization",
+       "unit": "g/U",
+       "value": null
+      },
+      "endogenous_glucose_production_mg_dl_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL/h",
+       "value": null
+      },
+      "insulin_action_time_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "h",
+       "value": null
+      },
+      "insulin_sensitivity_mg_dl_per_u": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL/U",
+       "value": null
+      },
+      "renal_glucose_threshold_mg_dl": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL",
+       "value": null
+      }
+     }
+    }
+   }
+  },
+  "sha256": "22a3b07c08db183187d715e16da905f4f18791300c1c2c04ddea1dc1d50d6caa"
+ },
+ "synthetic": true
+}

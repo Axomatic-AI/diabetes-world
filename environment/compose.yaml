@@ -1,0 +1,22 @@
+# Diabetes World playground on http://127.0.0.1:8000 (this computer only). Run: docker compose up
+# Another port: DW_PORT=8080 docker compose up
+name: diabetesworld
+services:
+  playground:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: diabetesworld:0.1.0rc3
+    pull_policy: never        # use the loaded image, else build it here; never pull from a registry
+    ports:
+      - "127.0.0.1:${DW_PORT:-8000}:8000"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  data:

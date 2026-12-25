@@ -1,0 +1,267 @@
+{
+ "schema": "diabetesworld.vendor.2",
+ "count": 52,
+ "bytes": 464000,
+ "files": [
+  {
+   "path": "assets/t0_v1_package/world/consumer.py",
+   "bytes": 5583,
+   "sha256": "df54dc161499bd0fd1db721fb9420bdfdb1e3af4559393bc4a00d750b8e5773a"
+  },
+  {
+   "path": "assets/t0_v1_package/world/loader.py",
+   "bytes": 5849,
+   "sha256": "cbf7c9d4e2586aacae9d6aabf959e055c1bf9f3f4b3c1861d9b5a15902b2b080"
+  },
+  {
+   "path": "assets/t0_v1_package/world/schema.json",
+   "bytes": 7090,
+   "sha256": "9fee6c36af51f4b83d0b2c1b39b6067c68d18b49fcc1a6f4a7739aa35c0235ba"
+  },
+  {
+   "path": "assets/t0q_package/generator/POLICY.json",
+   "bytes": 1980,
+   "sha256": "2fa5a3177705a7b9a719f8d67750a1bf7cbf7fd296cd0164a118a7437e88b3e8"
+  },
+  {
+   "path": "assets/t0q_package/generator/RELEASE_SHA256SUMS",
+   "bytes": 479,
+   "sha256": "c429245af636869763e9e060d25340933d63cf4a47d8ea7a8912d11d7d3a5c24"
+  },
+  {
+   "path": "assets/t0q_package/generator/release.env",
+   "bytes": 412,
+   "sha256": "1b8a8b6cdca7f70a6b5b46c16845e8e32d364e0e8488681e4b66825bf2cfc360"
+  },
+  {
+   "path": "world_model/wm/behaviour_b/B5_PARAMS.json",
+   "bytes": 22529,
+   "sha256": "0843058073a26c54a0e7c4e321f601e0067f0f50e300bc59431c86e2cf5e0e29"
+  },
+  {
+   "path": "world_model/wm/candidate_b/__init__.py",
+   "bytes": 148,
+   "sha256": "87554ee91530031cf67cec8572543c2c94faaab24dd065ec4e9e30a83976364e"
+  },
+  {
+   "path": "world_model/wm/candidate_b/components.py",
+   "bytes": 9764,
+   "sha256": "13c2207b5f46a2be5442bbdb8b4cbbef645687483884debd1cc1e12f10327435"
+  },
+  {
+   "path": "world_model/wm/candidate_b/drive.py",
+   "bytes": 15010,
+   "sha256": "81d772027e76a9c85d76b0840974f9c8fe1896d4ccc8b26992303b0b5c1a5077"
+  },
+  {
+   "path": "world_model/wm/candidate_b/flux/FLUX_PARAMS.json",
+   "bytes": 4478,
+   "sha256": "4e5c5a7bbcc860996b9b06a5362aaaa1a171e69dcf1f88d9c3e4d3a270e3900d"
+  },
+  {
+   "path": "world_model/wm/candidate_b/flux/FLUX_PARAMS_v6_integrated.json",
+   "bytes": 4260,
+   "sha256": "6e7bf0cf7011b8661d549ad5bdca7b3ce2b2503447cd9f46107f8e0f17ab8be6"
+  },
+  {
+   "path": "world_model/wm/candidate_b/meal.py",
+   "bytes": 7041,
+   "sha256": "88ff6ad7b2107b810d25169d9aa51c006837d6596f9671a068d8655a192d78e0"
+  },
+  {
+   "path": "world_model/wm/candidate_b/unified.py",
+   "bytes": 16831,
+   "sha256": "90dccbd11b9ce7107553679d80167d046b1422885c50e73123e8da421016436d"
+  },
+  {
+   "path": "world_model/wm/env/__init__.py",
+   "bytes": 647,
+   "sha256": "569e4601f6caebd4a0ba2cd842dc31a38ab9ee1d36faac68c6d0d6945bbd98c4"
+  },
+  {
+   "path": "world_model/wm/env/_stub_physio.py",
+   "bytes": 2855,
+   "sha256": "3571227563b03500055817cd86e6448416565d6fd1ab265b9daee9e892c41a12"
+  },
+  {
+   "path": "world_model/wm/env/controller.py",
+   "bytes": 1166,
+   "sha256": "11f7f25bc42fbb357bf3f6c02e5bf605bad63d0fc54e818f02fe2dc790caa7e7"
+  },
+  {
+   "path": "world_model/wm/env/env.py",
+   "bytes": 31482,
+   "sha256": "bb6185aacba353f0a334bb21c517da7f83b6e797860dd63fb06163d119213d41"
+  },
+  {
+   "path": "world_model/wm/env/patient.py",
+   "bytes": 4620,
+   "sha256": "4842229487b94a588e704f9c81e25b08e5cacece1c8e472672b6aed1135f8ebc"
+  },
+  {
+   "path": "world_model/wm/env/profiles.py",
+   "bytes": 6508,
+   "sha256": "ff94d5e2087012cb5ef469e651274b7759790aa34cfa1d375af513898ccd856e"
+  },
+  {
+   "path": "world_model/wm/env/reward.py",
+   "bytes": 2913,
+   "sha256": "852f2442ea038636334f62bbf11517be492914bb440b987b51eb6e8f186f319a"
+  },
+  {
+   "path": "world_model/wm/env/rng.py",
+   "bytes": 2998,
+   "sha256": "305e224713c296b0c5f26d0dafb717e8d4b70567d0e5edd5d633e1d005b71f9d"
+  },
+  {
+   "path": "world_model/wm/env/sensor.py",
+   "bytes": 2334,
+   "sha256": "997b309fcb22593c45c651ba977a37ba5444e5b92aac55f18e1cb09c38c9a72f"
+  },
+  {
+   "path": "world_model/wm/paths.py",
+   "bytes": 1013,
+   "sha256": "838a4c2dab4f5f2c6e04817ba79be16c164fc16b888ede43f46cbdeee1dd57a4"
+  },
+  {
+   "path": "world_model/wm/personalise/B1_PARAMS.json",
+   "bytes": 5312,
+   "sha256": "4d1c1da94952a89c54e7e467958f437bd961bd7e0ff65cf08c2e1b1c4a3fd129"
+  },
+  {
+   "path": "world_model/wm/physiology/__init__.py",
+   "bytes": 738,
+   "sha256": "5212e2a219d54b3eb9d46d58cdb91c3460789b01eb658b38a469546c404f6851"
+  },
+  {
+   "path": "world_model/wm/physiology/engine.py",
+   "bytes": 6754,
+   "sha256": "be687344c183feb6dd71cef8d49ec03ba51b54fe3c4e7d652fbab9abecfa4c4e"
+  },
+  {
+   "path": "world_model/wm/physiology/params.py",
+   "bytes": 2580,
+   "sha256": "871294a66714a0333384ff832602ba7ea1265bd0fed03e222a8cce6c34f6e051"
+  },
+  {
+   "path": "world_model/wm/physiology/state.py",
+   "bytes": 1672,
+   "sha256": "ce100222df277b18b58942a34444eca524a3455f084ccb0f53b623d8073b6280"
+  },
+  {
+   "path": "world_model/wm/residual/B3_PARAMS.json",
+   "bytes": 2853,
+   "sha256": "0962d0643da438bffffc0b36dc78728cf7ecb87d7316764f98fdf587a28dcde8"
+  },
+  {
+   "path": "world_model/wm/sensor_b/B6_PARAMS.json",
+   "bytes": 6752,
+   "sha256": "c0f77bc01085844fc34a8feaa58156e4ee31c148ee9130ba0a1035184c0c9dfc"
+  },
+  {
+   "path": "world_model/wm/sensor_b/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "world_model/wm/sensor_b/artifacts/sensor_b_v1.json",
+   "bytes": 45402,
+   "sha256": "dc92389cf7a6921be75ab9a5ec6f6463b1e71c3181ee5ea9b5251ead7f82bebe"
+  },
+  {
+   "path": "world_model/wm/sensor_b/model.py",
+   "bytes": 5246,
+   "sha256": "47b3b89ca60bd6b6b38cbb4bc6743bc28d9bb099fe3255ae136c0bde038508b7"
+  },
+  {
+   "path": "world_model/wm/t0_adapter/adapter.py",
+   "bytes": 20414,
+   "sha256": "b367e6914a61aba0c9ebc8db9a9097974acb03692b9d187192df27c6b9f7fd34"
+  },
+  {
+   "path": "world_model/wm/t0_adapter/t0q.py",
+   "bytes": 22622,
+   "sha256": "a1d0f835549798f3be05d3cbbcf4d124493d3be2f1e3a301837c6b8002518a26"
+  },
+  {
+   "path": "world_model/wm/t0q_init/__init__.py",
+   "bytes": 172,
+   "sha256": "e710e6cc5952a5146655eb2ea54e3bb94c87ff94b19c6c2a446731fdb0ff4339"
+  },
+  {
+   "path": "world_model/wm/t0q_init/audit.py",
+   "bytes": 9132,
+   "sha256": "8b596b6e9bdf0b6ec01dad9128b85e60a21b34237980218260edbe5065c545e1"
+  },
+  {
+   "path": "world_model/wm/t0q_init/experiments.py",
+   "bytes": 23414,
+   "sha256": "370e3bffc6cd3d4d3f389ab998cf0953e1b61b178dc91774835681023012ca3b"
+  },
+  {
+   "path": "world_model/wm/t0q_init/init.py",
+   "bytes": 6979,
+   "sha256": "587d9f58b31903721f7229e9bff09280861d304643b36f1f7dc29a64bef773fd"
+  },
+  {
+   "path": "world_model/wm/t0q_init/sim.py",
+   "bytes": 2423,
+   "sha256": "334320f514f2a707f372f2d20317b8794f833ddcd58a7b682b4691e4413fb5dc"
+  },
+  {
+   "path": "world_model/wm/v7/SCENARIOS.json",
+   "bytes": 41776,
+   "sha256": "e6f597d421557737340d0d343105d1abe73d8b30f066a7df6074f18484339cc6"
+  },
+  {
+   "path": "world_model/wm/v7/__init__.py",
+   "bytes": 31,
+   "sha256": "98399c6716bfb0a2d70fd209c010cd281542a7366d66e2c105f3024e29f12585"
+  },
+  {
+   "path": "world_model/wm/v7/action_audit.py",
+   "bytes": 3652,
+   "sha256": "ab6ec593ef1b7758c6ae91b8a36dcc4b1f580bf27917c1dfe3f19cc9ecbb4a32"
+  },
+  {
+   "path": "world_model/wm/v7/api.py",
+   "bytes": 20831,
+   "sha256": "620d040ac0404defd40fec941c326032f902299b009ae12c8c4439da6f42a594"
+  },
+  {
+   "path": "world_model/wm/v7/builder.py",
+   "bytes": 20742,
+   "sha256": "62377e2aa052ba2bde16e4300afc1d9cd6206bbfa0962af6f78f8a816a1193b4"
+  },
+  {
+   "path": "world_model/wm/v7/dynamics.py",
+   "bytes": 6413,
+   "sha256": "2f7f39c82395c59a92bfe1443b354eda01c546d18768815dbf74c060f0192d19"
+  },
+  {
+   "path": "world_model/wm/v7/personalise.py",
+   "bytes": 6538,
+   "sha256": "83332c55704fc0b5cec99234e784086b9b5b8f1aa80db5f34e5ebb3999970203"
+  },
+  {
+   "path": "world_model/wm/v7/query.py",
+   "bytes": 7596,
+   "sha256": "370724e1e7227cf9583debf5b9d01bb787ef274a75c388aba7e4fba4944da9e2"
+  },
+  {
+   "path": "world_model/wm/v7/report.py",
+   "bytes": 2254,
+   "sha256": "1e26991426b53b41e7d90ea2bc9706bf11d9396a00324e622969b4dd516c65bb"
+  },
+  {
+   "path": "world_model/wm/v7/scenarios.py",
+   "bytes": 12932,
+   "sha256": "7b28e1ccc0ea537fc0d737a1d1f8897eed94dba6673ca4402aceff9d7feb4274"
+  },
+  {
+   "path": "world_model/wm/v7/source.py",
+   "bytes": 20780,
+   "sha256": "54b802c0c977592e9e7b66c3b433b269cf86a57f55119ac2276af07a16728a5c"
+  }
+ ]
+}

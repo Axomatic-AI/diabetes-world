@@ -1,0 +1,23 @@
+# The image needs only pyproject.toml, MANIFEST.in, the metadata files beside them, src/ and docker/*.lock.
+playground-ui
+tests
+examples
+docs
+scripts
+compose.yaml
+dist
+build
+**/node_modules
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.venv
+**/venv
+**/.env*
+**/*.log
+**/*.sqlite*
+**/*.tar.gz
+**/*.whl

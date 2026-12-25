@@ -1,0 +1,54 @@
+{
+ "schema": "wm.candidate_b.dose_range.v1",
+ "name": "D1b",
+ "status": "ACTIVE_EXPERIMENTAL",
+ "description": "Opt-in wide-dose-range benchmark profile: 9 basal x 9 meal-cover levels instead of 5 x 5. The same five named actions keep their meaning (one step up/down one axis on a longer ladder). Level 2 on both axes is the product default (multiplier 1.0); levels 0-4 are exactly the product multipliers.",
+ "start_levels": {
+  "basal": 2,
+  "meal_cover": 2
+ },
+ "basal_multipliers": [
+  0.7,
+  0.85,
+  1.0,
+  1.15,
+  1.3,
+  1.45,
+  1.6,
+  1.75,
+  1.9
+ ],
+ "icr_multipliers": [
+  1.3,
+  1.15,
+  1.0,
+  0.87,
+  0.77,
+  0.689655,
+  0.625,
+  0.571429,
+  0.526316
+ ],
+ "cover_factor": [
+  0.77,
+  0.87,
+  1.0,
+  1.15,
+  1.3,
+  1.45,
+  1.6,
+  1.75,
+  1.9
+ ],
+ "cover_factor_note": "nominal insulin-per-gram factor c; levels 0-4 are the product ICR multipliers (kept exactly, c shown rounded); levels 5-8 have c = 1.30+0.15(k-4) and ICR multiplier = round(1/c, 6).",
+ "caps": {
+  "basal_top_multiplier": 1.9,
+  "cover_top_factor": 1.9
+ },
+ "known_limitations": [
+  "The range was set on the same 72 patients on which it was confirmed; no new-patient test.",
+  "Weak signal: one dose step is about 0.14 of per-decision noise (per-decision SNR 0.14 basal / 0.15 meal).",
+  "Same five relative actions; the wide ladder does not change what an action means, only how far repeated actions can go.",
+  "Synthetic patients only; simulation engineering values, not clinical dosing guidance."
+ ]
+}

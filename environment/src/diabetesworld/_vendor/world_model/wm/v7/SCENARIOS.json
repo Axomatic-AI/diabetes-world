@@ -1,0 +1,1462 @@
+{
+ "registry_version": "wm.v7.scenario.v1",
+ "difficulty_levels": {
+  "easy": 0.25,
+  "moderate": 0.5,
+  "hard": 0.75,
+  "very_hard": 1.0
+ },
+ "note": "Scenario frequency in an enriched bank is never real-world prevalence. TRAINING 15/40/30/15 mix is a curriculum proposal only.",
+ "scenarios": [
+  {
+   "id": "S01",
+   "name": "Stable maintenance",
+   "kind": "control",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "observationally supported",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "No modification: plain engine, REALISTIC mix. Serves as neutral control.",
+   "prerequisites": [
+    "any T1D patient"
+   ],
+   "parameter_support": {},
+   "onset_distribution": {
+    "type": "none"
+   },
+   "duration": {
+    "type": "none"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, plain engine (identical by construction)",
+   "observable_outcome": "within-person variation and drift",
+   "primary_measurement": "within-person SD of daily mean; drift (slope of daily mean)",
+   "severity_ranges": {},
+   "eligibility": null,
+   "pilot_evidence": "neutral invariance digest test (test_scenarios.py)",
+   "status_reason": "Neutral control: needs no opt-in (resolve never gates S01). Digest-identical to the plain engine (test_scenarios.py, patient 39). Locked S1 check NOT MEASURED in protocol-2 (no no-scenario arm)."
+  },
+  {
+   "id": "S02",
+   "name": "Sustained elevation",
+   "kind": "event",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "designed stress",
+   "status": "CONFIRMED",
+   "missing_mechanism": "",
+   "mechanism": "Timed bounded positive glucose-appearance window (additive to OU flux, linear ramps) with its own RNG stream for onset/amplitude/duration.",
+   "prerequisites": [
+    "engine v6 nonlinear",
+    "drive.py scenario window hook"
+   ],
+   "parameter_support": {
+    "amplitude_mgdl_min": {
+     "support": "0.5..1.4 (hook hard bound 2.0)",
+     "source": "designed stress, not fitted"
+    }
+   },
+   "onset_distribution": {
+    "type": "uniform_hours_from_start",
+    "lo": 24,
+    "hi": 144
+   },
+   "duration": {
+    "type": "uniform_hours",
+    "lo_by_severity": [
+     18,
+     18
+    ],
+    "hi_by_severity": [
+     30,
+     60
+    ]
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, no window",
+   "observable_outcome": "longest above-range interval and high exposure",
+   "primary_measurement": "longest run G>180 (min); fraction time >180; fraction >250",
+   "severity_ranges": {
+    "amplitude_mgdl_min": [
+     0.5,
+     1.4
+    ],
+    "duration_h": [
+     24,
+     96
+    ],
+    "onset_h": [
+     24,
+     144
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear); round 2: reports/E_ROUND2.txt",
+   "recipes": {
+    "v2": {
+     "severity_ranges": {
+      "amplitude_mgdl_min": [
+       0.5,
+       1.4
+      ],
+      "duration_h": [
+       48,
+       168
+      ],
+      "onset_h": [
+       24,
+       144
+      ]
+     },
+     "note": "round-2 repair: duration only (hard 138 h)"
+    }
+   },
+   "status_reason": "Locked check S2 PASSED on unseen fresh patients (protocol-2, lane F): dTAR180 +7.28 pp [6.91,7.60] incumbent v6_nonlinear, +8.98 pp [8.57,9.38] nominee v7_c5_d3 (n=100 patients x 2 seeds). Verified description: a 2-6 day positive glucose-appearance disturbance window (recipe v2, designed stress) raising time above 180; time below 70 falls (-1.5 / -1.1 pp). Latent minimum <40 not increased.",
+   "default_recipe": "v2",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0728,
+       0.0691,
+       0.076
+      ],
+      "TBR70": [
+       -0.0151,
+       -0.0172,
+       -0.013
+      ],
+      "TAR250": [
+       0.0144,
+       0.012,
+       0.017
+      ],
+      "TBR54": [
+       -0.003,
+       -0.004,
+       -0.0021
+      ],
+      "latent_min_lt40": [
+       -0.02,
+       -0.04,
+       -0.005
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.11,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0898,
+       0.0857,
+       0.0938
+      ],
+      "TBR70": [
+       -0.0106,
+       -0.0127,
+       -0.0084
+      ],
+      "TAR250": [
+       0.0198,
+       0.0173,
+       0.0225
+      ],
+      "TBR54": [
+       -0.0021,
+       -0.003,
+       -0.0014
+      ],
+      "latent_min_lt40": [
+       -0.01,
+       -0.025,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.05,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "name": "Repeated meal elevation",
+   "kind": "trait+schedule",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Slower absorption (kabs_scale below default 0.45) plus larger actual meals (cho x up to 1.4, cap 150 g) while the patient's announced carbohydrate stays at the base value (under-counting).",
+   "prerequisites": [
+    "v6 builder kabs_scale override",
+    "env scenario meals option"
+   ],
+   "parameter_support": {
+    "kabs_scale": {
+     "support": "0.30..0.45, per-patient range check 0.003..0.05 1/min",
+     "source": "PARAMETERS.csv documented range"
+    },
+    "meal_cho_multiplier": {
+     "support": "1.0..1.4, cap 150 g",
+     "source": "env meal cap"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, default kabs_scale and base schedule",
+   "observable_outcome": "frequency and area of prolonged meal excursions",
+   "primary_measurement": "per meal: minutes G>180 in 4 h post-meal; count of meals with >=120 min; area above 180",
+   "severity_ranges": {
+    "kabs_scale": [
+     0.45,
+     0.3
+    ],
+    "meal_cho_multiplier": [
+     1.0,
+     1.4
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Dev pilot only (prolonged meal-excursion fraction +6.8 pp [4.0,10.0]); not a locked check; unconfirmed.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0354,
+       0.0322,
+       0.0388
+      ],
+      "TBR70": [
+       -0.0151,
+       -0.0166,
+       -0.0136
+      ],
+      "TAR250": [
+       0.0057,
+       0.0047,
+       0.007
+      ],
+      "TBR54": [
+       -0.003,
+       -0.0038,
+       -0.0023
+      ],
+      "latent_min_lt40": [
+       -0.02,
+       -0.04,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.11,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0445,
+       0.0405,
+       0.0485
+      ],
+      "TBR70": [
+       -0.0107,
+       -0.0122,
+       -0.009
+      ],
+      "TAR250": [
+       0.0079,
+       0.0065,
+       0.0095
+      ],
+      "TBR54": [
+       -0.002,
+       -0.0027,
+       -0.0014
+      ],
+      "latent_min_lt40": [
+       -0.01,
+       -0.025,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.05,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "name": "Low tendency (also raises highs and deep latent lows)",
+   "kind": "trait",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "CONFIRMED",
+   "missing_mechanism": "",
+   "mechanism": "Persistent susceptibility multiplier and weaker counter-regulation gain on insulin-sensitive patients.",
+   "prerequisites": [
+    "engine v6 nonlinear",
+    "patient SI at or above reference median"
+   ],
+   "parameter_support": {
+    "susceptibility_multiplier": {
+     "support": "1.0..1.6 of the patient's own draw",
+     "source": "artifact lognormal spread 0.3 (tail ~2 sd)"
+    },
+    "counter_regulation_gain": {
+     "support": "0.05..0.03",
+     "source": "designed; artifact 0.05"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, default parameters",
+   "observable_outcome": "overnight low-event rate and depth",
+   "primary_measurement": "per night 00:00-06:00: any G<70; min G; low events/night",
+   "severity_ranges": {
+    "susceptibility_multiplier": [
+     1.0,
+     1.6
+    ],
+    "counter_regulation_gain": [
+     0.05,
+     0.03
+    ]
+   },
+   "eligibility": {
+    "trait": "SI",
+    "quantile_range": [
+     0.5,
+     1.0
+    ]
+   },
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Locked check S3 PASSED on unseen fresh patients (protocol-2, lane F): dTBR70 +5.56 pp [4.72,6.48] incumbent, +4.35 pp [3.52,5.27] nominee. Verified description (side effects included): the recipe widens variability and weakens counter-regulation, so besides more lows it raises time above 180 (+4.0 / +3.4 pp), time below 54 (+2.5 / +2.1 pp) and deep latent lows (latent minimum <40 mg/dL in 41% / 37% of episodes vs 13% / 6% neutral). It is a variability-plus-low-tendency stress, not a pure low-only scenario.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0401,
+       0.0245,
+       0.0585
+      ],
+      "TBR70": [
+       0.0556,
+       0.0472,
+       0.0648
+      ],
+      "TAR250": [
+       0.0205,
+       0.0134,
+       0.0289
+      ],
+      "TBR54": [
+       0.0254,
+       0.02,
+       0.0314
+      ],
+      "latent_min_lt40": [
+       0.28,
+       0.1724,
+       0.37
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.41,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0344,
+       0.0186,
+       0.0518
+      ],
+      "TBR70": [
+       0.0435,
+       0.0352,
+       0.0527
+      ],
+      "TAR250": [
+       0.0245,
+       0.0166,
+       0.0322
+      ],
+      "TBR54": [
+       0.0209,
+       0.0155,
+       0.0272
+      ],
+      "latent_min_lt40": [
+       0.305,
+       0.2224,
+       0.405
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.365,
+      "neutral": 0.06
+     }
+    }
+   ],
+   "severity_properties": "Documented severity: drives deep hidden lows (latent minimum <40 mg/dL in 37-65% of episodes vs 6-13% neutral; completion 1.000; protocol-2 lane F, F-D2). Designed stress; nothing clipped or softened.",
+   "severity_properties_values": {
+    "latent_min_lt40_rate": {
+     "incumbent": 0.41,
+     "nominee": 0.365,
+     "neutral_incumbent": 0.13,
+     "neutral_nominee": 0.06
+    }
+   }
+  },
+  {
+   "id": "S05",
+   "name": "Variable glucose (designed stress)",
+   "kind": "trait",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Higher fluctuation amplitude: fast and slow flux sd and susceptibility multiplier within supported range.",
+   "prerequisites": [
+    "engine v6 nonlinear"
+   ],
+   "parameter_support": {
+    "susceptibility_multiplier": {
+     "support": "1.0..1.6",
+     "source": "artifact spread"
+    },
+    "sd_mgdl_min": {
+     "support": "1.2..1.6",
+     "source": "calibration range, flux v6 known_limitations"
+    },
+    "slow_sd_mgdl_min": {
+     "support": "1.2..1.5",
+     "source": "same"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, default parameters",
+   "observable_outcome": "daily variation and excursion frequency",
+   "primary_measurement": "SD of G; SD of daily mean; count of excursions crossing 180 up",
+   "severity_ranges": {
+    "susceptibility_multiplier": [
+     1.0,
+     1.6
+    ],
+    "sd_mgdl_min": [
+     1.2,
+     1.6
+    ],
+    "slow_sd_mgdl_min": [
+     1.2,
+     1.5
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Designed stress: dTAR180 +6.8 pp, dTBR70 +7.7 pp (latent). Excluded from ordinary fidelity estimates. Latent minimum <40 in 65% (incumbent) / 59.5% (nominee) of episodes.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.086,
+       0.0817,
+       0.0895
+      ],
+      "TBR70": [
+       0.0922,
+       0.0869,
+       0.0967
+      ],
+      "TAR250": [
+       0.0518,
+       0.045,
+       0.059
+      ],
+      "TBR54": [
+       0.0467,
+       0.0404,
+       0.0528
+      ],
+      "latent_min_lt40": [
+       0.52,
+       0.4324,
+       0.615
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.65,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.082,
+       0.0773,
+       0.0861
+      ],
+      "TBR70": [
+       0.0785,
+       0.0712,
+       0.085
+      ],
+      "TAR250": [
+       0.0555,
+       0.0491,
+       0.0624
+      ],
+      "TBR54": [
+       0.0366,
+       0.0303,
+       0.0426
+      ],
+      "latent_min_lt40": [
+       0.535,
+       0.445,
+       0.6276
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.595,
+      "neutral": 0.06
+     }
+    }
+   ],
+   "severity_properties": "Documented severity: drives deep hidden lows (latent minimum <40 mg/dL in 37-65% of episodes vs 6-13% neutral; completion 1.000; protocol-2 lane F, F-D2). Designed stress; nothing clipped or softened.",
+   "severity_properties_values": {
+    "latent_min_lt40_rate": {
+     "incumbent": 0.65,
+     "nominee": 0.595,
+     "neutral_incumbent": 0.13,
+     "neutral_nominee": 0.06
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "name": "Irregular meals",
+   "kind": "event",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "observationally supported",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Sampled meal schedule is jittered: meal time shifts (sd up to 2 h), size log-sd up to 0.4, optional skipped meals, own RNG stream.",
+   "prerequisites": [
+    "env scenario meals option"
+   ],
+   "parameter_support": {
+    "timing_sd_h": {
+     "support": "0.5..2.0",
+     "source": "base env meal sd 0.5-1.0 h (designed widening)"
+    },
+    "size_logsd": {
+     "support": "0.15..0.4",
+     "source": "base env size sd ~25%"
+    },
+    "skip_prob": {
+     "support": "0..0.25",
+     "source": "designed"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, base schedule",
+   "observable_outcome": "timing dispersion and response timing",
+   "primary_measurement": "SD of meal clock time (h) per meal type; SD of time-to-peak after meal",
+   "severity_ranges": {
+    "timing_sd_h": [
+     0.5,
+     2.0
+    ],
+    "size_logsd": [
+     0.15,
+     0.4
+    ],
+    "skip_prob": [
+     0.0,
+     0.25
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Dev pilot only (meal clock SD +39.5 min [37.7,41.4]); schedule-level cause, outcome effect not measured; unconfirmed.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0073,
+       0.0055,
+       0.0091
+      ],
+      "TBR70": [
+       0.0029,
+       0.0022,
+       0.0039
+      ],
+      "TAR250": [
+       0.0033,
+       0.0024,
+       0.0044
+      ],
+      "TBR54": [
+       0.0007,
+       0.0004,
+       0.001
+      ],
+      "latent_min_lt40": [
+       0.0,
+       -0.0126,
+       0.0126
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.13,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0104,
+       0.0084,
+       0.0123
+      ],
+      "TBR70": [
+       0.0017,
+       0.001,
+       0.0026
+      ],
+      "TAR250": [
+       0.0044,
+       0.0033,
+       0.0054
+      ],
+      "TBR54": [
+       0.0006,
+       0.0003,
+       0.0011
+      ],
+      "latent_min_lt40": [
+       0.01,
+       0.0,
+       0.025
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.07,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "name": "Slower meal absorption (modest glucose-peak delay)",
+   "kind": "trait",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Bounded slower gastric chain: kgri = kempt scaled by stomach_rate_scale (1.0..0.5), refused by the builder outside 0.05..0.5 1/min. (kabs-only slowing was tested in rounds 1-2 and did not delay the peak.)",
+   "prerequisites": [
+    "v6 builder stomach_rate_scale override"
+   ],
+   "parameter_support": {
+    "stomach_rate_scale": {
+     "support": "1.0..0.5 with builder range check 0.05..0.5 1/min",
+     "source": "physiology/PARAMETERS.csv; wm.candidate_b.meal.MealAbsorptionScale"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, default kabs_scale",
+   "observable_outcome": "time to peak and delayed area",
+   "primary_measurement": "mean minutes meal->peak within 4 h; area above 180 in hours 2-4 post-meal",
+   "severity_ranges": {
+    "stomach_rate_scale": [
+     1.0,
+     0.5
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Mechanism works but cannot deliver the locked >=60 min glucose-peak shift within supported bounds. Round-2 diagnostic (36 pool patients x 2 seeds): kgri 0.18->0.1125 (hard) verified active; time-to-peak +5.1 min latent / +3.6 sensor; at the supported floors (kgri 0.05, kabs scale 0.262 so kabs 0.00302) gut half-life +92 min but peak shift only +14.7 min latent / +5.5 sensor (insulin bolus and flux shape the glucose peak). Absorption (kabs 0.0052/min), not gastric emptying, is the bottleneck. Locked S4 check expected to FAIL; kept PROVISIONAL as 'slower meal absorption', not as a 'delayed peak' scenario. Lane F protocol-2 (n=100 x 2): dTAR180 -0.3 pp; its locked S4 60-min peak-shift check was NOT MEASURED there. The 60-min criterion is not attainable within supported bounds (parameters deliberately unchanged).",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       -0.0029,
+       -0.0033,
+       -0.0026
+      ],
+      "TBR70": [
+       -0.0009,
+       -0.001,
+       -0.0008
+      ],
+      "TAR250": [
+       -0.0007,
+       -0.0009,
+       -0.0006
+      ],
+      "TBR54": [
+       -0.0002,
+       -0.0002,
+       -0.0001
+      ],
+      "latent_min_lt40": [
+       0.0,
+       -0.01,
+       0.015
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.13,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       -0.0034,
+       -0.0038,
+       -0.0031
+      ],
+      "TBR70": [
+       -0.0006,
+       -0.0007,
+       -0.0005
+      ],
+      "TAR250": [
+       -0.0009,
+       -0.0011,
+       -0.0008
+      ],
+      "TBR54": [
+       -0.0001,
+       -0.0002,
+       -0.0001
+      ],
+      "latent_min_lt40": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.06,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "name": "Routine disruption",
+   "kind": "event",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "designed stress",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Temporary shift (+3..+8 h) of the whole meal schedule for 48-96 h together with a bounded latent-context disturbance window (0.2..0.5 mg/dL/min, stress/travel) over the same window; own RNG stream for onset.",
+   "prerequisites": [
+    "env scenario meals option"
+   ],
+   "parameter_support": {
+    "shift_h": {
+     "support": "3..8",
+     "source": "designed (shift-work/travel)"
+    },
+    "window_h": {
+     "support": "48..96",
+     "source": "designed"
+    },
+    "amplitude_mgdl_min": {
+     "support": "0.2..0.5",
+     "source": "designed stress"
+    }
+   },
+   "onset_distribution": {
+    "type": "uniform_hours_from_start",
+    "lo": 48,
+    "hi": 192
+   },
+   "duration": {
+    "type": "uniform_hours",
+    "lo": 48,
+    "hi": 96
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, base schedule",
+   "observable_outcome": "before/after change and recovery",
+   "primary_measurement": "difference-in-differences of mean G and fraction>180 (window and post-window 48h vs pre) against comparator",
+   "severity_ranges": {
+    "shift_h": [
+     3.0,
+     8.0
+    ],
+    "window_h": [
+     48,
+     96
+    ],
+    "onset_h": [
+     48,
+     192
+    ],
+    "amplitude_mgdl_min": [
+     0.2,
+     0.5
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Dev pilot only (window-minus-pre mean G +10.5 mg/dL [9.8,11.2]); schedule shift plus latent disturbance window; unconfirmed.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0124,
+       0.0112,
+       0.0139
+      ],
+      "TBR70": [
+       -0.0052,
+       -0.0058,
+       -0.0044
+      ],
+      "TAR250": [
+       0.0025,
+       0.0018,
+       0.0034
+      ],
+      "TBR54": [
+       -0.0011,
+       -0.0014,
+       -0.0008
+      ],
+      "latent_min_lt40": [
+       -0.015,
+       -0.03,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.115,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.017,
+       0.0157,
+       0.0185
+      ],
+      "TBR70": [
+       -0.0037,
+       -0.0045,
+       -0.003
+      ],
+      "TAR250": [
+       0.0037,
+       0.0028,
+       0.0047
+      ],
+      "TBR54": [
+       -0.0008,
+       -0.0011,
+       -0.0005
+      ],
+      "latent_min_lt40": [
+       -0.005,
+       -0.015,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.055,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "name": "Lighter body weight (larger per-unit action response)",
+   "kind": "trait-selection",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Selects patients in the bottom BW quartile of a named reference: the same named action moves glucose further per unit (dose per body mass). SI alone was tested and does not order action response (regimen is scaled to the patient); no parameter edit.",
+   "prerequisites": [
+    "reference theta distribution"
+   ],
+   "parameter_support": {
+    "BW_threshold": {
+     "support": "<= 50.318 kg",
+     "source": "evidence/a/scan_t1d_v3_aggregates.json quantiles.weight_kg (40,000 real type_1 cohort rows, ALL ages 1-83 y, p25=50.318 kg, p75=81.06 kg); adult-only quartiles were not on disk"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "other patients (SI below top quartile), same action, same seeds",
+   "observable_outcome": "matched action response vs comparable patients",
+   "primary_measurement": "change in mean G for BASAL_UP vs MAINTAIN (paired by patient)",
+   "severity_ranges": {},
+   "eligibility": {
+    "trait": "BW",
+    "max": 50.318,
+    "threshold_version": "wm.v7.elig.bw_cohort40k.v1",
+    "source": "evidence/a/scan_t1d_v3_aggregates.json quantiles.weight_kg (40,000 real type_1 cohort rows, ALL ages 1-83 y, p25=50.318 kg, p75=81.06 kg); adult-only quartiles were not on disk"
+   },
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Renamed to the actual selection rule: bottom body-weight quartile of a named reference (larger per-unit BASAL_UP response, dev diff -4.2 mg/dL [-5.2,-3.3]). Body weight is a proxy, NOT verified insulin sensitivity (SI ordered response the wrong way); selection trait found on the same dev pool. Round 3 (F-D1): eligibility was 'bottom/top quartile of the 72 stored seeds', which no fresh draw met (S09: no eligible patient in 25 draws). Now fixed kg thresholds (BW<=50.318 / >=81.06 kg, real-cohort quartiles, all ages; version wm.v7.elig.bw_cohort40k.v1). Reachability depends on the query age range: an adult S09 query may legitimately end in an explicit 'no_eligible_patient' refusal (never silent).",
+   "evidence_protocol2": [
+    {
+     "file": "F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "status": "NOT MEASURED",
+     "reason": "no episodes returned"
+    },
+    {
+     "file": "F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "status": "NOT MEASURED",
+     "reason": "no episodes returned"
+    }
+   ],
+   "reachability_note": "Likely unreachable for adult-only queries (adult weight <= 50 kg is rare); reachable for paediatric/mixed-age queries and the stored pool. Not re-run on the fresh route in this round."
+  },
+  {
+   "id": "S10",
+   "name": "Heavier body weight (smaller per-unit action response)",
+   "kind": "trait-selection",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "model-derived",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Selects patients in the top BW quartile of a named reference: the same named action moves glucose less per unit. No parameter edit.",
+   "prerequisites": [
+    "reference theta distribution"
+   ],
+   "parameter_support": {
+    "BW_threshold": {
+     "support": ">= 81.06 kg",
+     "source": "evidence/a/scan_t1d_v3_aggregates.json quantiles.weight_kg (40,000 real type_1 cohort rows, ALL ages 1-83 y, p25=50.318 kg, p75=81.06 kg); adult-only quartiles were not on disk"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "other patients (SI above bottom quartile)",
+   "observable_outcome": "matched action response vs comparable patients",
+   "primary_measurement": "change in mean G for BASAL_UP vs MAINTAIN (paired by patient)",
+   "severity_ranges": {},
+   "eligibility": {
+    "trait": "BW",
+    "min": 81.06,
+    "threshold_version": "wm.v7.elig.bw_cohort40k.v1",
+    "source": "evidence/a/scan_t1d_v3_aggregates.json quantiles.weight_kg (40,000 real type_1 cohort rows, ALL ages 1-83 y, p25=50.318 kg, p75=81.06 kg); adult-only quartiles were not on disk"
+   },
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Renamed to the actual selection rule: top body-weight quartile of a named reference (smaller per-unit BASAL_UP response, dev diff +1.8 mg/dL [1.1,2.6]). Proxy, not verified insulin sensitivity. Round 3 (F-D1): eligibility was 'bottom/top quartile of the 72 stored seeds', which no fresh draw met (S09: no eligible patient in 25 draws). Now fixed kg thresholds (BW<=50.318 / >=81.06 kg, real-cohort quartiles, all ages; version wm.v7.elig.bw_cohort40k.v1). Reachability depends on the query age range: an adult S09 query may legitimately end in an explicit 'no_eligible_patient' refusal (never silent).",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       -0.0268,
+       -0.0444,
+       -0.008
+      ],
+      "TBR70": [
+       0.0008,
+       -0.0099,
+       0.0101
+      ],
+      "TAR250": [
+       -0.0079,
+       -0.0145,
+       -0.0013
+      ],
+      "TBR54": [
+       -0.0021,
+       -0.0064,
+       0.0014
+      ],
+      "latent_min_lt40": [
+       -0.045,
+       -0.12,
+       0.03
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.085,
+      "neutral": 0.13
+     },
+     "note": "dTBR70 CI includes 0; dTAR180 -2.7 pp: does not demonstrate the intended action-response difference (not measured by F)"
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       -0.0236,
+       -0.0406,
+       -0.0036
+      ],
+      "TBR70": [
+       0.0062,
+       -0.0019,
+       0.0157
+      ],
+      "TAR250": [
+       -0.0051,
+       -0.0121,
+       0.0024
+      ],
+      "TBR54": [
+       0.0013,
+       -0.0022,
+       0.0047
+      ],
+      "latent_min_lt40": [
+       0.01,
+       -0.04,
+       0.07
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.07,
+      "neutral": 0.06
+     }
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "name": "Alternating excursions",
+   "kind": "trait",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "designed stress",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "Jointly raised instability and low susceptibility: susceptibility multiplier, slow sd, weaker counter-regulation, on insulin-sensitive patients.",
+   "prerequisites": [
+    "engine v6 nonlinear",
+    "patient SI at or above median"
+   ],
+   "parameter_support": {
+    "susceptibility_multiplier": {
+     "support": "1.0..1.6",
+     "source": "artifact spread"
+    },
+    "slow_sd_mgdl_min": {
+     "support": "1.2..1.8",
+     "source": "designed"
+    },
+    "counter_regulation_gain": {
+     "support": "0.05..0.03",
+     "source": "designed"
+    }
+   },
+   "onset_distribution": {
+    "type": "whole_episode"
+   },
+   "duration": {
+    "type": "whole_episode"
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, default parameters",
+   "observable_outcome": "both high and low exposure on the same trajectory",
+   "primary_measurement": "fraction of days with both G>180 and G<70; both-exposure patient fraction",
+   "severity_ranges": {
+    "susceptibility_multiplier": [
+     1.0,
+     1.6
+    ],
+    "slow_sd_mgdl_min": [
+     1.2,
+     1.8
+    ],
+    "counter_regulation_gain": [
+     0.05,
+     0.03
+    ]
+   },
+   "eligibility": {
+    "trait": "SI",
+    "quantile_range": [
+     0.5,
+     1.0
+    ]
+   },
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Dev pilot only (days with both >180 and <70 +28 pp); designed stress; unconfirmed.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0554,
+       0.0407,
+       0.0738
+      ],
+      "TBR70": [
+       0.0791,
+       0.0696,
+       0.0901
+      ],
+      "TAR250": [
+       0.0388,
+       0.0304,
+       0.0487
+      ],
+      "TBR54": [
+       0.0365,
+       0.0298,
+       0.0439
+      ],
+      "latent_min_lt40": [
+       0.33,
+       0.2124,
+       0.415
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.46,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0487,
+       0.0323,
+       0.0658
+      ],
+      "TBR70": [
+       0.0635,
+       0.0535,
+       0.074
+      ],
+      "TAR250": [
+       0.0428,
+       0.0341,
+       0.0514
+      ],
+      "TBR54": [
+       0.0296,
+       0.0226,
+       0.0373
+      ],
+      "latent_min_lt40": [
+       0.34,
+       0.2574,
+       0.435
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.4,
+      "neutral": 0.06
+     }
+    }
+   ],
+   "severity_properties": "Documented severity: drives deep hidden lows (latent minimum <40 mg/dL in 37-65% of episodes vs 6-13% neutral; completion 1.000; protocol-2 lane F, F-D2). Designed stress; nothing clipped or softened.",
+   "severity_properties_values": {
+    "latent_min_lt40_rate": {
+     "incumbent": 0.46,
+     "nominee": 0.4,
+     "neutral_incumbent": 0.13,
+     "neutral_nominee": 0.06
+    }
+   }
+  },
+  {
+   "id": "S12",
+   "name": "Stable start, later disruption",
+   "kind": "event",
+   "version": "wm.v7.scenario.v1",
+   "evidence_tier": "designed stress",
+   "status": "PROVISIONAL",
+   "missing_mechanism": "",
+   "mechanism": "A sampled future positive disturbance window after >= 5 stable days; no outcome override.",
+   "prerequisites": [
+    "drive.py scenario window hook"
+   ],
+   "parameter_support": {
+    "amplitude_mgdl_min": {
+     "support": "0.3..0.9",
+     "source": "designed stress"
+    }
+   },
+   "onset_distribution": {
+    "type": "uniform_hours_from_start",
+    "lo": 120,
+    "hi": 240
+   },
+   "duration": {
+    "type": "uniform_hours",
+    "lo": 24,
+    "hi": 72
+   },
+   "visible_information": "Only the ordinary doctor report (history, CGM summaries, regimen). No scenario label, difficulty, or future event is exposed.",
+   "comparator": "same patient, same seed, no window (paired undisturbed schedule)",
+   "observable_outcome": "change after onset versus paired undisturbed schedule",
+   "primary_measurement": "mean G and fraction>180 in 48h after onset minus 48h before, scenario vs comparator",
+   "severity_ranges": {
+    "amplitude_mgdl_min": [
+     0.3,
+     0.9
+    ],
+    "duration_h": [
+     24,
+     72
+    ],
+    "onset_h": [
+     120,
+     240
+    ]
+   },
+   "eligibility": null,
+   "pilot_evidence": "reports/E_SCENARIO_PILOT.csv (development pilot, hard, 36 patients x 2 seeds, MAINTAIN, V6 nonlinear)",
+   "status_reason": "Reconciled: paired window mean +19.3 mg/dL (latent and sensor) over the 60 h window = +3.4 mg/dL over the whole 14-day episode (window is 17.9% of it), matching lane G's +3 mg/dL CGM result. Pre-onset series identical (latent and sensor, 72 episodes); pre-window paired difference exactly 0. Unconfirmed on unseen cases.",
+   "evidence_protocol2": [
+    {
+     "file": "reports/F_P2_CHECKS.json",
+     "engine": "v6_nonlinear",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0179,
+       0.0167,
+       0.0189
+      ],
+      "TBR70": [
+       -0.005,
+       -0.0058,
+       -0.0042
+      ],
+      "TAR250": [
+       0.003,
+       0.0024,
+       0.0037
+      ],
+      "TBR54": [
+       -0.001,
+       -0.0013,
+       -0.0007
+      ],
+      "latent_min_lt40": [
+       -0.01,
+       -0.025,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.12,
+      "neutral": 0.13
+     }
+    },
+    {
+     "file": "reports/F_P2_CHECKS_NOM.json",
+     "engine": "v7_c5_d3",
+     "date": "2026-12-22",
+     "n_patients": 100,
+     "n_episodes": 200,
+     "completion": 1.0,
+     "effects_paired_vs_S01": {
+      "TAR180": [
+       0.0221,
+       0.0207,
+       0.0235
+      ],
+      "TBR70": [
+       -0.0037,
+       -0.0046,
+       -0.0029
+      ],
+      "TAR250": [
+       0.0041,
+       0.0033,
+       0.0049
+      ],
+      "TBR54": [
+       -0.0007,
+       -0.001,
+       -0.0004
+      ],
+      "latent_min_lt40": [
+       -0.01,
+       -0.025,
+       0.0
+      ]
+     },
+     "latent_min_lt40_rate": {
+      "scenario": 0.05,
+      "neutral": 0.06
+     }
+    }
+   ]
+  }
+ ],
+ "pilot_note": "Round-1 'active' = mechanism executes on the real engine AND the pre-specified primary paired effect has the expected sign with a patient-cluster 95% interval excluding 0 on development seeds. Effect sizes can be small (S07). S09/S10 selection trait (BW) was identified on the same development pool; confirmed on fresh seeds only. Round-2 statuses use CONFIRMED/PROVISIONAL/DISABLED; none CONFIRMED by lane E.",
+ "status_vocabulary": {
+  "CONFIRMED": "passed prespecified checks on unseen cases (lane F protocol-2 only)",
+  "PROVISIONAL": "functional, weak or unconfirmed; resolve() needs allow_provisional=True (experimental opt-in in the query path)",
+  "DISABLED": "rejected with status_reason"
+ },
+ "registry_revision": "round3-2026-12-22"
+}

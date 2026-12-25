@@ -1,0 +1,92 @@
+{
+  "version": "wm.candidate_b.flux.v2",
+  "status": "ACTIVE_EXPERIMENTAL",
+  "provenance": "calibrated on T0Q patients 0-35 + fresh 0-119 (lane L2); setting frozen 2026-12-21T18:26:03Z BEFORE validation; validated on T0Q patients 36-71 + fresh 120-239 (never used in calibration). Selection rule: min sum of squared relative errors of TBR70, TBR54, TIR, CV per calibration population plus between-patient SD of TBR70, subject to <=1% refused episodes per population (constraint added post hoc after seeing stage 2).",
+  "history": {
+    "previous": "wm.candidate_b.flux.v1 (absolute scaling, sd 1.6, FAILED held-out validation: TBR70 8.0% on fresh patients vs real 2.9%)",
+    "previous_file": "FLUX_PARAMS_v1_absolute.json",
+    "frozen_setting_source": "runs/wm2-20261221T1622Z/lanes/l2/FROZEN_SETTING.json",
+    "frozen_utc": "2026-12-21T18:26:03.746479Z",
+    "calibration_loss": 0.45536291764531056
+  },
+  "validation": {
+    "report": "lanes/L2_REPORT.md; reports/L2_VALIDATION.csv",
+    "real_reference": {
+      "tbr70": 0.029,
+      "tbr54": 0.0062,
+      "tir": 0.75,
+      "cv": 0.327,
+      "between_patient_sd_tbr70": 0.032
+    },
+    "t0q_val_36_71_on_n72_refused0": {
+      "tbr70": 0.0225,
+      "tbr54": 0.0044,
+      "tir": 0.757,
+      "cv": 0.337,
+      "between_patient_sd_tbr70": 0.024
+    },
+    "fresh_val_120_239_on_n117_of_120": {
+      "tbr70": 0.0343,
+      "tbr54": 0.004,
+      "tir": 0.814,
+      "cv": 0.323,
+      "between_patient_sd_tbr70": 0.036
+    },
+    "channels_off": {
+      "t0q": {
+        "tbr70": 0.0,
+        "tbr54": 0.0,
+        "tir": 0.84,
+        "cv": 0.278
+      },
+      "fresh": {
+        "tbr70": 0.0016,
+        "tbr54": 5e-05,
+        "tir": 0.871,
+        "cv": 0.268
+      }
+    },
+    "known_failures": [
+      "Transport failed: one setting gives fresh/T0Q TBR70 ratio 1.5x on validation (2.5x at calibration); populations are not equalised.",
+      "Depth: 25-31% of patients have a latent minimum glucose <40 mg/dL (28% T0Q val, 17% fresh val, 31% at calibration); cutting this below 10% pushes TBR54 to 0.2-0.3x real, a single tradeoff in this channel.",
+      "3/120 fresh validation episodes truncated (2.5%), above the 1% bar used in calibration; high-susceptibility patients are the fragile ones, and population statistics on fresh exclude them.",
+      "Fresh TIR 81.4% is 6 points above real; post-meal rise is ~3x the only real figure (separate known defect).",
+      "Persistent per-patient susceptibility is an assumption of the model, not shown from real data."
+    ],
+    "warmup_note": "The L2 lane installed its engine wrapper after reset(), so the 24 h warm-up ran undisturbed and without counter-regulation, while the OU flux state kept advancing; the episode starts from that OU state. apply_in_warmup=false reproduces this."
+  },
+  "support": {
+    "population": "T1D, T0Q-initialised synthetic patients and fresh synthetic patients",
+    "engine_channels": [
+      "glucose_disturbance",
+      "counter_regulation"
+    ]
+  },
+  "flux": {
+    "sd_mgdl_min": 1.1,
+    "tau_min": 30.0,
+    "scaling": "headroom",
+    "ref_gb_mgdl": 119.13,
+    "floor_mgdl": 70.0,
+    "ref_headroom_mgdl": 49.129999999999995,
+    "min_headroom_mgdl": 5.0,
+    "apply_in_warmup": false
+  },
+  "susceptibility": {
+    "distribution": "lognormal_mean1",
+    "spread": 0.3,
+    "rng_stream": "patient",
+    "rng_day": 0,
+    "rng_event_index": 500,
+    "rng_run_seed": 0,
+    "rng_patient_key_prefix": "trait:"
+  },
+  "known_limitations": {
+    "numerical_order_at_counter_regulation_kink": "The counter-regulation term gain*max(0, threshold-G) is continuous but not differentiable at G == threshold, so RK4 is only ~first order on a trajectory that crosses the threshold. The engine's I5 claims (halving n_substeps changes G by < 1e-3 mg/dL; fourth-order error ratio 8..32) hold only with this channel off (gain 0). With it active the error is small, bounded and still convergent but not fourth order: measured max|G(n_substeps=5) - G(n_substeps=80)| = 0.0023 mg/dL on a 4-decision episode at the shipped setting, error ratios ~1.2-2.7. Practical impact at this amplitude is nil (TBR70/TIR/minG identical to 5 dp). Pinned by physiology test test_I5_scope_counter_regulation_kink_is_a_bounded_first_order_region."
+  },
+  "counter_regulation": {
+    "gain": 0.05,
+    "threshold_mgdl": 75.0,
+    "apply_in_warmup": false
+  }
+}

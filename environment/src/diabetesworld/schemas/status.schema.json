@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Diabetes World status",
+ "type": "object",
+ "properties": {
+  "phase": {
+   "type": "string",
+   "enum": [
+    "assessment",
+    "management",
+    "finished"
+   ]
+  },
+  "turn": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 28,
+   "description": "Decisions made"
+  },
+  "turns_remaining": {
+   "type": "integer",
+   "minimum": 0,
+   "maximum": 28,
+   "description": "Decisions left (28 per episode, 12 hours each)"
+  },
+  "terminated": {
+   "type": "boolean",
+   "description": "Ended normally"
+  },
+  "truncated": {
+   "type": "boolean",
+   "description": "Ended by numerical failure"
+  },
+  "terminal_reason": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "completed_14_days",
+    "truncated_numerical",
+    "assessment_complete_out_of_scope",
+    null
+   ],
+   "description": "Why the episode ended; null while it runs"
+  },
+  "requested_action": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "MAINTAIN",
+    "BASAL_UP",
+    "BASAL_DOWN",
+    "MEAL_COVER_UP",
+    "MEAL_COVER_DOWN",
+    null
+   ],
+   "description": "Action of the latest step; null before the first"
+  },
+  "applied_status": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "enum": [
+    "APPLIED",
+    "MAINTAINED",
+    "NO_EFFECT",
+    null
+   ],
+   "description": "Outcome of the latest action"
+  },
+  "cap_hit": {
+   "type": "boolean",
+   "description": "The latest action was at a level limit (NO_EFFECT)"
+  },
+  "action_note": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Explanation of the latest outcome"
+  }
+ },
+ "required": [
+  "phase",
+  "turn",
+  "turns_remaining",
+  "terminated",
+  "truncated",
+  "terminal_reason",
+  "requested_action",
+  "applied_status",
+  "cap_hit",
+  "action_note"
+ ],
+ "additionalProperties": false,
+ "description": "Where the episode stands (dataclasses.asdict of EpisodeStatus)"
+}

@@ -1,0 +1,197 @@
+{
+ "attribute_model": {
+  "coef": [
+   -0.0472562641302324
+  ],
+  "intercept": 4.900184920407563,
+  "kept": [
+   "age_years"
+  ],
+  "means": {
+   "age_years": 30.257425742574256
+  },
+  "n_fit": 101,
+  "resid_tau2": 0.022974904638705832,
+  "sds": {
+   "age_years": 18.048076609626044
+  },
+  "tau2_marginal": 0.024312689413710453
+ },
+ "attributes_tested": {
+  "age_years": {
+   "corr": -0.2956482854753839,
+   "coverage": 0.9099099099099099,
+   "gain": 0.07009672226926644,
+   "keep": true,
+   "loo_mse_intercept": 0.025805220619658592,
+   "loo_mse_with": 0.023996359236785236,
+   "n": 101
+  },
+  "bmi": {
+   "coverage": 0.0,
+   "keep": false
+  },
+  "diabetes_duration_years": {
+   "coverage": 0.0,
+   "keep": false
+  },
+  "log_BW": {
+   "corr": -0.15134188589214395,
+   "coverage": 0.7567567567567568,
+   "gain": 0.007242835875670428,
+   "keep": false,
+   "loo_mse_intercept": 0.025040746972809214,
+   "loo_mse_with": 0.024859380952280966,
+   "n": 84
+  },
+  "log_TDD": {
+   "corr": -0.11604945016577407,
+   "coverage": 0.9099099099099099,
+   "gain": 0.003076907054767819,
+   "keep": false,
+   "loo_mse_intercept": 0.024914071675084363,
+   "loo_mse_with": 0.024837413392184305,
+   "n": 101
+  },
+  "sex_male": {
+   "corr": -0.02309476968347623,
+   "coverage": 0.9099099099099099,
+   "gain": -0.020078545141639426,
+   "keep": false,
+   "loo_mse_intercept": 0.025805220619658592,
+   "loo_mse_with": 0.026323351906760373,
+   "n": 101
+  }
+ },
+ "built_utc": "2026-12-21T15:32:11.412613+00:00",
+ "code_digest": "ad71caa122c8d00019c5a60ef97deec2c317136060e8a41b59dc212291330ec0",
+ "fit_data_end_note": "Timestamps in the source tables are naive and treated as UTC (the data layer's convention); per-patient ends are in the private posteriors file.",
+ "fit_data_end_utc": "2024-04-05T00:00:00+00:00",
+ "frozen_at_population": [
+  "SI",
+  "kabs",
+  "SG",
+  "variability",
+  "persistence",
+  "circadian"
+ ],
+ "identifiability": {
+  "circ": {
+   "icc1": 0.10260030916831372,
+   "n_patients": 111,
+   "sd_between": 0.08424085616097675,
+   "sd_within": 0.24913881537933677,
+   "split_half_r": 0.8078022667903778,
+   "var_between_patient": 0.007096521846734375,
+   "var_within_patient_day": 0.06207014932861925,
+   "verdict": "FROZEN_AT_POPULATION"
+  },
+  "level": {
+   "icc1": 0.5572444940215466,
+   "n_patients": 111,
+   "sd_between": 0.15409098521133327,
+   "sd_within": 0.1373524227243004,
+   "split_half_r": 0.936004084489545,
+   "var_between_patient": 0.02374403172339933,
+   "var_within_patient_day": 0.018865688028234916,
+   "verdict": "SUPPORTED"
+  },
+  "pers": {
+   "icc1": 0.21962787173162693,
+   "n_patients": 111,
+   "sd_between": 0.10413952792752519,
+   "sd_within": 0.19630110891885913,
+   "split_half_r": 0.8857910031688914,
+   "var_between_patient": 0.010845041276967799,
+   "var_within_patient_day": 0.0385341253627738,
+   "verdict": "FROZEN_AT_POPULATION"
+  },
+  "var": {
+   "icc1": 0.4779522048771577,
+   "n_patients": 111,
+   "sd_between": 0.2935608164866912,
+   "sd_within": 0.3068039771585223,
+   "split_half_r": 0.9172140168348123,
+   "var_between_patient": 0.08617795297633277,
+   "var_within_patient_day": 0.09412868040028709,
+   "verdict": "FROZEN_AT_POPULATION"
+  }
+ },
+ "identifiability_thresholds": {
+  "icc_min": 0.5,
+  "n_min": 50,
+  "split_half_r_min": 0.6
+ },
+ "lane": "B1",
+ "patient_posteriors": {
+  "n": 111,
+  "note": "patient-level; never published",
+  "path": "private/personalise/B1_PATIENT_POSTERIORS.json",
+  "sha256": "2da3216ab8d96e4b7239bf9be2bb3a2075c8efd67adcd2a746877cb6df2822a9"
+ },
+ "personalised_parameters": [
+  "Gb"
+ ],
+ "population": {
+  "circadian_offsets_log": [
+   {
+    "mu": -0.046853995267091525,
+    "sigma_w2": 0.03439414500279557,
+    "tau2": 0.0038647635394249073
+   },
+   {
+    "mu": -0.04244671632774901,
+    "sigma_w2": 0.023035570267345373,
+    "tau2": 0.002716547173916815
+   },
+   {
+    "mu": 0.03697082293392198,
+    "sigma_w2": 0.027392247849465447,
+    "tau2": 0.00203713217827851
+   },
+   {
+    "mu": 0.05228234562720906,
+    "sigma_w2": 0.03281694322720449,
+    "tau2": 0.0017740836383843028
+   }
+  ],
+  "engine_gb_mean_mg_dl": 118.86341288364953,
+  "engine_gb_offset_log": {
+   "n": 32,
+   "sd": 0.1292488573337603,
+   "se": 0.022848185870328632,
+   "value": -0.1287216434580152
+  },
+  "level": {
+   "exp_mu_mg_dl": 135.19209412055125,
+   "icc1": 0.5572444940215466,
+   "mu": 4.906696686459399,
+   "se_mu": 0.014824117249491188,
+   "sigma_w2": 0.018865688028234916,
+   "tau2": 0.024312689413710453,
+   "units": "log(mg/dL), mean of daily log-mean CGM"
+  },
+  "phi_lag1_pop": 0.9936169731896223
+ },
+ "population_vs_individual": {
+  "individually_identifiable": [
+   "level (Gb)"
+  ],
+  "not_identifiable_on_AID_data": [
+   "SI",
+   "kabs",
+   "SG"
+  ],
+  "population_distribution_only": [
+   "variability (borderline: ICC just below 0.5, see identifiability)",
+   "persistence",
+   "circadian pattern"
+  ]
+ },
+ "precommit_sha256": "cd96c114f05ac20ca445a6071fdf16d22bd8149f3af667fcc8fbd06b134cdb5d",
+ "schema_version": "wm.b1.params.v1",
+ "training_pool": {
+  "filter": "train, type_1, passes_primary_cgm_screen, pool_overlap empty",
+  "n_patients": 111
+ }
+}

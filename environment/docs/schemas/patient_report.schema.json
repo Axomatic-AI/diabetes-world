@@ -1,0 +1,646 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Diabetes World patient_report",
+ "type": "object",
+ "properties": {
+  "task": {
+   "type": "string",
+   "enum": [
+    "management_only",
+    "diagnosis_then_management"
+   ]
+  },
+  "diagnosis_status": {
+   "type": "string"
+  },
+  "baseline": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "value": {
+      "type": [
+       "number",
+       "string",
+       "null"
+      ]
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "timing": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "marker": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "value"
+    ],
+    "additionalProperties": false,
+    "description": "One chart value with its unit and timing"
+   },
+   "description": "Chart fields by name; names carry units (age_years, weight_kg, cgm_mean_mg_dl, ...)"
+  },
+  "withheld_until_diagnosis": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Only before the diagnosis"
+  },
+  "labs_note": {
+   "type": "string"
+  },
+  "withheld": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "requestable_labs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "labs_returned": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "available": {
+      "type": "boolean"
+     },
+     "value": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "hba1c_percent is in %"
+     },
+     "unit": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "note": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "estimated": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Null until a diagnosis is recorded"
+     },
+     "estimate_method": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "basis": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "available",
+     "value",
+     "unit",
+     "note",
+     "estimated",
+     "estimate_method"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "decisions_total": {
+   "const": 28
+  },
+  "decision_interval_hours": {
+   "const": 12
+  },
+  "allowed_actions": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "enum": [
+     "MAINTAIN",
+     "BASAL_UP",
+     "BASAL_DOWN",
+     "MEAL_COVER_UP",
+     "MEAL_COVER_DOWN"
+    ]
+   }
+  },
+  "current": {
+   "type": "object",
+   "properties": {
+    "cgm_last": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Latest sensor reading of the block, mg/dL; null only if every reading is missing"
+    },
+    "cgm_block_series": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "minItems": 144,
+     "maxItems": 144,
+     "description": "One sensor reading per 5 minutes of the last 12 hours, mg/dL (40 to 400); null is a dropout"
+    },
+    "trend_qualified": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "enum": [
+        "unknown",
+        "rapidly_falling",
+        "falling",
+        "flat",
+        "rising",
+        "rapidly_rising"
+       ]
+      },
+      "confidence": {
+       "type": "number",
+       "description": "0 to 1"
+      },
+      "slope_mgdl_per_min": {
+       "type": "number",
+       "description": "mg/dL per minute; absent when the label is unknown"
+      }
+     },
+     "required": [
+      "label",
+      "confidence"
+     ],
+     "additionalProperties": false,
+     "description": "Straight-line fit over the last 7 readings (35 minutes)"
+    },
+    "last_block_summary": {
+     "type": "object",
+     "properties": {
+      "mean": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "Mean reading (mg/dL; null when the block has no reading)"
+      },
+      "min": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "Lowest reading (mg/dL; null when the block has no reading)"
+      },
+      "max": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "Highest reading (mg/dL; null when the block has no reading)"
+      },
+      "tir": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1,
+       "description": "70 to 180 mg/dL (share of readings; null when none)"
+      },
+      "tbr": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1,
+       "description": "Below 70 mg/dL (share of readings; null when none)"
+      },
+      "tar": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "minimum": 0,
+       "maximum": 1,
+       "description": "Above 180 mg/dL (share of readings; null when none)"
+      },
+      "n_obs": {
+       "type": "integer",
+       "description": "Readings present"
+      },
+      "coverage_frac": {
+       "type": "number",
+       "description": "n_obs / 144"
+      }
+     },
+     "required": [
+      "mean",
+      "min",
+      "max",
+      "tir",
+      "tbr",
+      "tar",
+      "n_obs",
+      "coverage_frac"
+     ],
+     "additionalProperties": false,
+     "description": "Summary of the 12-hour block just finished"
+    },
+    "regimen": {
+     "type": "object",
+     "properties": {
+      "basal_level": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4,
+       "description": "Basal level, 0 to 4; starts at 2"
+      },
+      "meal_cover_level": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4,
+       "description": "Meal-cover level, 0 to 4; higher is more insulin per gram"
+      },
+      "basal_U_h": {
+       "type": "number",
+       "description": "Basal insulin rate, units per hour"
+      },
+      "icr_g_per_U": {
+       "type": "number",
+       "description": "Carbohydrate ratio, grams per unit of insulin"
+      }
+     },
+     "required": [
+      "basal_level",
+      "meal_cover_level",
+      "basal_U_h",
+      "icr_g_per_U"
+     ],
+     "additionalProperties": false,
+     "description": "The insulin setting in force now"
+    },
+    "visible_history": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "mean": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Mean reading (mg/dL; null when the block has no reading)"
+       },
+       "min": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Lowest reading (mg/dL; null when the block has no reading)"
+       },
+       "max": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "Highest reading (mg/dL; null when the block has no reading)"
+       },
+       "tir": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "70 to 180 mg/dL (share of readings; null when none)"
+       },
+       "tbr": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Below 70 mg/dL (share of readings; null when none)"
+       },
+       "tar": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Above 180 mg/dL (share of readings; null when none)"
+       },
+       "n_obs": {
+        "type": "integer",
+        "description": "Readings present"
+       },
+       "coverage_frac": {
+        "type": "number",
+        "description": "n_obs / 144"
+       },
+       "block_index": {
+        "type": "integer",
+        "description": "-1 is the warm-up block"
+       }
+      },
+      "required": [
+       "mean",
+       "min",
+       "max",
+       "tir",
+       "tbr",
+       "tar",
+       "n_obs",
+       "coverage_frac",
+       "block_index"
+      ],
+      "additionalProperties": false
+     },
+     "description": "One summary for each earlier block"
+    },
+    "clock": {
+     "type": "object",
+     "properties": {
+      "t_min": {
+       "type": "integer",
+       "description": "Minutes since the episode start"
+      },
+      "day": {
+       "type": "integer",
+       "description": "Simulated day"
+      },
+      "hour": {
+       "type": "number",
+       "description": "Clock hour, 0 to 24"
+      },
+      "block_index": {
+       "type": "integer",
+       "description": "Decisions made"
+      }
+     },
+     "required": [
+      "t_min",
+      "day",
+      "hour",
+      "block_index"
+     ],
+     "additionalProperties": false
+    },
+    "support_flags": {
+     "type": "object",
+     "properties": {
+      "obs_source": {
+       "type": "string",
+       "enum": [
+        "warmup",
+        "episode"
+       ]
+      },
+      "cgm_last_age_min": {
+       "type": [
+        "integer",
+        "null"
+       ],
+       "description": "Age of the latest reading, minutes"
+      },
+      "coverage_low": {
+       "type": "boolean",
+       "description": "Coverage below 0.7"
+      },
+      "n_obs_last_block": {
+       "type": "integer"
+      },
+      "profile_catalogue_version": {
+       "type": "string"
+      },
+      "truncated": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "obs_source",
+      "cgm_last_age_min",
+      "coverage_low",
+      "n_obs_last_block",
+      "profile_catalogue_version",
+      "truncated"
+     ],
+     "additionalProperties": false
+    },
+    "available_actions": {
+     "type": "object",
+     "properties": {
+      "MAINTAIN": {
+       "type": "object",
+       "properties": {
+        "valid": {
+         "type": "boolean"
+        },
+        "effective": {
+         "type": "boolean",
+         "description": "Would move a level now"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "valid",
+        "effective",
+        "reason"
+       ],
+       "additionalProperties": false
+      },
+      "BASAL_UP": {
+       "type": "object",
+       "properties": {
+        "valid": {
+         "type": "boolean"
+        },
+        "effective": {
+         "type": "boolean",
+         "description": "Would move a level now"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "valid",
+        "effective",
+        "reason"
+       ],
+       "additionalProperties": false
+      },
+      "BASAL_DOWN": {
+       "type": "object",
+       "properties": {
+        "valid": {
+         "type": "boolean"
+        },
+        "effective": {
+         "type": "boolean",
+         "description": "Would move a level now"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "valid",
+        "effective",
+        "reason"
+       ],
+       "additionalProperties": false
+      },
+      "MEAL_COVER_UP": {
+       "type": "object",
+       "properties": {
+        "valid": {
+         "type": "boolean"
+        },
+        "effective": {
+         "type": "boolean",
+         "description": "Would move a level now"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "valid",
+        "effective",
+        "reason"
+       ],
+       "additionalProperties": false
+      },
+      "MEAL_COVER_DOWN": {
+       "type": "object",
+       "properties": {
+        "valid": {
+         "type": "boolean"
+        },
+        "effective": {
+         "type": "boolean",
+         "description": "Would move a level now"
+        },
+        "reason": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "valid",
+        "effective",
+        "reason"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "MAINTAIN",
+      "BASAL_UP",
+      "BASAL_DOWN",
+      "MEAL_COVER_UP",
+      "MEAL_COVER_DOWN"
+     ],
+     "additionalProperties": false
+    },
+    "treatment_history": {
+     "type": "object",
+     "properties": {
+      "start_basal_level": {
+       "type": "integer"
+      },
+      "start_meal_cover_level": {
+       "type": "integer"
+      },
+      "basal_levels_from_start": {
+       "type": "integer"
+      },
+      "meal_cover_levels_from_start": {
+       "type": "integer"
+      },
+      "effective_changes_so_far": {
+       "type": "integer"
+      },
+      "clipped_requests_so_far": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "start_basal_level",
+      "start_meal_cover_level",
+      "basal_levels_from_start",
+      "meal_cover_levels_from_start",
+      "effective_changes_so_far",
+      "clipped_requests_so_far"
+     ],
+     "additionalProperties": false,
+     "description": "Changes since the episode start"
+    }
+   },
+   "required": [
+    "cgm_last",
+    "cgm_block_series",
+    "trend_qualified",
+    "last_block_summary",
+    "regimen",
+    "visible_history",
+    "clock",
+    "support_flags",
+    "available_actions",
+    "treatment_history"
+   ],
+   "additionalProperties": false,
+   "description": "The current observation; only when management is possible"
+  },
+  "scope_status": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Set when the case ends after assessment (assessment_only_out_of_scope)"
+  }
+ },
+ "required": [
+  "task",
+  "diagnosis_status",
+  "baseline",
+  "requestable_labs",
+  "labs_returned",
+  "decisions_total",
+  "decision_interval_hours",
+  "allowed_actions"
+ ],
+ "additionalProperties": false
+}

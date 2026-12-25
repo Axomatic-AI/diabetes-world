@@ -1,0 +1,162 @@
+![Diabetes Ward by Axomatic AI: reproducible evaluation for healthcare AI agents](../docs/assets/ward_banner.png)
+
+# Diabetes Ward
+
+by Axomatic AI. Version 1.0.0rc1 (release candidate).
+
+A reproducible evaluation environment and task collection for healthcare AI agents.
+
+**Synthetic patients, research use, not medical advice.** Not a clinical validation.
+
+An agent takes over a simulated diabetes ward. It labels 50 intake records, manages 20 people for 28 rounds of 12 hours,
+and hands over.
+
+| Task | Charts the agent may open per round | Dose changes per round |
+|---|---|---|
+| `diabetes-ward-001` | 8 | 4 |
+| `diabetes-ward-002` | 10 | 5 |
+| `diabetes-ward-003` | 8 | 4 |
+
+![Diagram of one episode: intake of 50 records, 28 ward rounds of 12 hours in which the agent reads the sheet of 20 people, reviews 8 or 10 charts and makes 4 or 5 dose changes, then a handover. Agent, hospital and verifier are separate containers.](../docs/assets/ward_episode.png)
+
+## What you get
+
+- **A realistic long task.** One episode is 50 intake diagnoses, 28 rounds of care for 20 people over 14 simulated days, notes and a
+  handover. Chart reviews and dose changes are limited in every round, so the agent must decide who needs attention.
+- **Patients that respond.** Every dose change feeds a glucose simulator, Diabetes World. Today's decision shapes tomorrow's ward.
+- **Grading you can repeat.** The default score is deterministic: no model call, no key, no network. The same record always gets
+  the same score.
+- **Separated roles.** Agent, hospital and verifier run in three containers. The agent never sees the true glucose or the answers,
+  and each trial's evidence is sealed with a fresh secret.
+- **One verifier, three frameworks.** Harbor, HUD and Prime Intellect packages use the same tasks, images and grading.
+
+## Run a task
+
+Needs a Linux host with Docker 28 or later and Compose v2, Python 3.12 or later, and Harbor 0.31.0. Windows and macOS hosts
+are not tested. The images `ghcr.io/axomatic-ai/diabetes-ward-{main,hospital,verifier}:1.0.0rc1` are published.
+The task folders name them; Docker pulls them at the first run.
+
+```bash
+pip install harbor==0.31.0
+cd harbor
+PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:HoldAgent -e docker
+harbor run -p tasks -i diabetes-ward-001 -a <agent> -m <model> -e docker     # your agent; your key and your cost
+harbor run -p tasks -a <agent> -m <model> -e docker -n 1                     # all three tasks, one after another
+```
+
+**These are public evaluation tasks, not held-out instances.** All three images are public. The task patients and answers
+are not files of this repository: they are distributed inside the public hospital image (grading data in the verifier
+image), so anyone can read them. **Do not give an agent access to Docker.**
+
+No image holds a key: a fresh secret is made for each trial. It guards the evidence files during a run; it does not
+authenticate a score.
+
+## Write your own agent
+
+The agent works inside the task's container and uses one command, `ward`. Every command prints JSON; `ward help` lists them.
+
+| File | What it is |
+|---|---|
+| [tasks/instruction.md](tasks/instruction.md) | The text the agent is given |
+| [CONTRACT.md](CONTRACT.md) | The agent interface: commands, observations, budgets, grading rules |
+| [examples/hold_agent.py](examples/hold_agent.py) | A complete minimal Harbor agent. It labels everyone `no_diabetes`, holds every setting and hands over |
+| [runtime/ward_client](runtime/ward_client/cli.py) | The source of the `ward` command (standard library only) |
+
+Any Harbor agent works if it can run shell commands. An agent has 1800 seconds per task.
+
+## Reference points
+
+Two of the baselines; all of them are in the [evaluation report](EVALUATION.md#scripted-baselines).
+
+| Player | Task 001 | Task 002 | Task 003 | Distributed |
+|---|---|---|---|---|
+| Example agent (holds every setting), observed | 5.71 | 5.71 | 5.71 | yes |
+| Scripted reference rule, reported | 91.43 | 90.29 | 92.57 | no |
+
+## HUD
+
+With `hud==0.6.27`, Python 3.11 or 3.12, Compose 2.24 or newer and the three images under
+their short names, from the repository root:
+
+```bash
+for i in main hospital verifier; do
+  docker pull ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1
+  docker tag ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1 diabetes-ward-$i:1.0.0rc1
+done
+```
+
+```bash
+python ward/adapters/hud/build.py --out DIR && python ward/adapters/hud/run.py --project DIR --task 001
+```
+
+It plays the public example agent. Hosted HUD runs are not verified.
+
+## Source and images
+
+| Folder | Content |
+|---|---|
+| [runtime](runtime) | The `ward` command and the hospital (simulator) |
+| [verifier](verifier) | The grader, including the optional AI record review |
+| [images](images) | The three Dockerfiles ([how they are built](README-BUILD.md)). The hospital and verifier builds need task files that are not in this repository, so they cannot be rebuilt from it alone |
+| [adapters/hud](adapters/hud/README.md), [adapters/prime](adapters/prime/README.md) | HUD and Prime Intellect packaging. Hosted runs are not verified |
+
+Local image IDs of the release build (a registry reports its own digests): main `6d00e0d27c48`, hospital `c8d438b1fa5c`,
+verifier `19e942000159`.
+
+## The result
+
+For each trial, in `jobs/<job>/<trial>/verifier/`:
+
+| File | Content |
+|---|---|
+| `reward.json` | The score divided by 100. **No file means no valid grade, not 0** |
+| `details.json` | Status, score, D, M and checks. It holds evaluator values: do not show it to an agent |
+
+Grading is **deterministic** by default: offline, no AI judge, no key.
+
+    score = 100 * (20 * D + 50 * M) / 70
+
+D is the share of the 50 intake labels that are right. M is where the glucose course of the 20 managed people falls between
+"change nothing" (0) and a scripted reference clinician (1). The notes and the handover are required but their quality is not
+scored. The example agent gets D = 0.2 and M = 0, a score of 5.71.
+
+An AI review of the written record is optional and off by default (`--mode ai_sme` on the verifier, with your own judge and
+key). **Its live judge integration is unverified.** Its score is a different quantity: never compare it with a deterministic
+one. See [CONTRACT.md](CONTRACT.md).
+
+## Results of a small pilot
+
+<img src="../docs/assets/ward_scores.png" width="860" alt="Bar chart of the deterministic score out of 100. Means over nine runs per model: Opus 41.73, Sonnet 22.56.">
+
+### Where the agents struggled
+
+- **Active, but worse than no change.** Sonnet managed glucose worse than the no-change baseline in 3 of 9 runs, despite
+  making 110, 110 and 135 setting changes in them.
+- **Better care, missed diagnoses.** Opus beat that baseline in all 9 runs, yet missed 57.8% of type 1 cases at
+  intake. Sonnet missed 70.0%.
+- **The gap is in management.** It accounts for 18.09 of the 19.17 points between their averages (94.4%). Overall intake
+  accuracy was 71.6% for Opus and 67.8% for Sonnet.
+
+[Calculations and observed examples](EVALUATION.md#where-the-agents-struggled)
+
+18 matched runs: two models, three tasks, three runs each, rescored from their records with the deterministic grading. No run
+was repeated.
+
+**How to read this.** A small development pilot: 18 runs on three public tasks. The scripted baselines are strong, and even a
+simple one outscores most of these runs. The numbers do not rank models in general or show clinical competence. Every run, every
+baseline and the method: [methodology and evaluation report](EVALUATION.md).
+
+Shown separately, because it is a different quantity: the historical full evaluation of the same runs, which adds an AI review
+of the written record.
+
+<img src="../docs/assets/ward_scores_historical.png" width="760" alt="Historical full score out of 100, including an AI review. Means over nine runs per model: Opus 57.33, Sonnet 44.10.">
+
+## Limits of a local run
+
+- **A locally generated score is not independently authenticated.** Whoever runs Docker on the machine can read the answers
+  and change the result files.
+- These are public evaluation tasks. A model may have seen them. They are not held-out instances.
+- The scripted baselines are strong. A good M does not by itself show that an agent read the charts well: see the
+  [evaluation report](EVALUATION.md).
+- The gap between "change nothing" and the reference is small, so M is sensitive.
+- `-a oracle` does not work: the scripted reference is not published.

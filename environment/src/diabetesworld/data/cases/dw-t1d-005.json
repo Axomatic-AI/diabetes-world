@@ -1,0 +1,1347 @@
+{
+ "case_id": "dw-t1d-005",
+ "provenance": {
+  "derivation": "An existing pre-generated synthetic patient, stored unchanged. No patient was generated for this library. The query holds the simulation conditions and the default episode seed.",
+  "library_version": "1",
+  "origin": "stored synthetic patient",
+  "source_id": "ref-112",
+  "source_set": "reference"
+ },
+ "public": {
+  "age_band": "45-59",
+  "bmi_band": "normal",
+  "id": "dw-t1d-005",
+  "scenario": "standard",
+  "sex": "male",
+  "summary": "54-year-old male, BMI 22.9 kg/m2, automated insulin delivery, total daily dose 44 U. CGM in the 14 days before assessment: mean 131 mg/dL, 81% in range 70-180, 9% below 70, 10% above 180.",
+  "tags": [
+   "aid",
+   "low-glucose-history",
+   "type-1"
+  ],
+  "task": "management_only",
+  "title": "Adult with type 1 diabetes, 54 y, male, automated insulin delivery"
+ },
+ "query": {
+  "population": "type_1",
+  "profile": "REALISTIC",
+  "seed": 21005,
+  "source": "fresh",
+  "task": "management_only"
+ },
+ "schema": "diabetesworld.case.1",
+ "stored_patient": {
+  "patient": {
+   "assessment_only": false,
+   "draw_log": [
+    {
+     "step": "stored_pick"
+    }
+   ],
+   "envelope": {
+    "actual_route": "t1d.v6",
+    "censored": [],
+    "estimated": [
+     {
+      "field": "gmi_percent",
+      "method": "estimated",
+      "model_version": "enrich.calc.v1",
+      "route": "calc",
+      "validation_status": "not_independently_validated",
+      "value_state": "estimate"
+     }
+    ],
+    "evidence_basis": "source_supported_subtype",
+    "excluded_from_conditioning": [
+     "gmi_percent"
+    ],
+    "label_basis": "source_reported_subtype",
+    "label_resolution": "resolved",
+    "legacy": {
+     "assigned_class": "type_1",
+     "proxy": false,
+     "subtype_evidence": "confirmed_source"
+    },
+    "proxy": false,
+    "requested_class": "type_1",
+    "screen_status": null,
+    "supported_use": "subtype_source_supported",
+    "use_limits": [],
+    "withheld": []
+   },
+   "fingerprint": "721413ea378fba6b6e5bcf6d477bc8e2",
+   "receipt": {
+    "attempt_cap": 32,
+    "attempts": 1,
+    "case_id": "syn-4b94fd2a1572",
+    "class": "type_1",
+    "gen_version": "t0q-gen-1",
+    "outcome": "ok",
+    "qualification": {
+     "corrected_digest": "bc37af4a0d4c982ea5dc4b0154a387f8e4a53d76a4622245870a96b4e7563d79",
+     "corrections": [],
+     "eligible_uses": [
+      "operator_review",
+      "masked_assessment",
+      "subtype_benchmark_candidate",
+      "population_research"
+     ],
+     "envelope": {
+      "actual_route": "t1d.v6",
+      "censored": [],
+      "estimated": [
+       {
+        "field": "gmi_percent",
+        "method": "estimated",
+        "model_version": "enrich.calc.v1",
+        "route": "calc",
+        "validation_status": "not_independently_validated",
+        "value_state": "estimate"
+       }
+      ],
+      "evidence_basis": "source_supported_subtype",
+      "excluded_from_conditioning": [
+       "gmi_percent"
+      ],
+      "label_basis": "source_reported_subtype",
+      "label_resolution": "resolved",
+      "legacy": {
+       "assigned_class": "type_1",
+       "proxy": false,
+       "subtype_evidence": "confirmed_source"
+      },
+      "proxy": false,
+      "requested_class": "type_1",
+      "screen_status": null,
+      "supported_use": "subtype_source_supported",
+      "use_limits": [],
+      "withheld": []
+     },
+     "original_clinical_hash": "d1b00ebe7147957b5e330e028c3874ccd92f5a83152fea670901de12a2d3a05f",
+     "policy_version": "t0q.policy.v1",
+     "reasons": [],
+     "status": "ELIGIBLE"
+    },
+    "query": {
+     "evidence_mode": "validated_only",
+     "label_policy": "source_supported",
+     "population": "type_1",
+     "required": [
+      "age_years"
+     ],
+     "view": "operator"
+    },
+    "reason_codes": [],
+    "replay": {
+     "attempt": 0,
+     "attempt_cap": 32,
+     "gen_version": "t0q-gen-1",
+     "policy_version": "t0q.policy.v1",
+     "query_digest": "f1946aedb0b01f666cc0bc628d882b240a3ebb997d6d5d18580907c36f25e533",
+     "release_id": null,
+     "seed": 112,
+     "slot": 0,
+     "weights": "none"
+    },
+    "replay_digest": "c9e01e1166a5d556421e46d23b29ec57e7054477b05ae5926a46c926491ab524"
+   },
+   "route": "fresh_t0q",
+   "slot": 0,
+   "source_id": "syn-4b94fd2a1572",
+   "true_class": "type_1",
+   "versions": {
+    "adapter": {
+     "name": "to_world_seed",
+     "version": "1.0.0"
+    },
+    "case_digest": "2a5a1fb60e771fcd71286fe8bdee77ef0e761affa5a8495be289894e9506ac4a",
+    "fixture": true,
+    "labs": {
+     "c_peptide_nmol_l": "unavailable:failed_validation",
+     "hba1c_percent": "unavailable:failed_validation"
+    },
+    "legacy_world_builder": false,
+    "models_release_id": null,
+    "models_release_manifest_sha256": null,
+    "policy_version": "t0q.policy.v1",
+    "provenance_stamp": "fb8f3c74846367b65a0389c3d4b1c1043803339a039dad747f3c7c3371ca49a8",
+    "route": "fresh_t0q",
+    "source_kind": "portable_fixture_NOT_LIVE",
+    "source_module": "wm.v7.source.v1",
+    "t0q_release": "rel-t0q-20261221T104312Z"
+   },
+   "world_seed": {
+    "C": {
+     "age_at_diagnosis_years": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": null
+     },
+     "age_years": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": 54.431692910694224
+     },
+     "bmi_kg_m2": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "kg/m2",
+      "value": 22.854212620763043
+     },
+     "bsa_m2": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "m2",
+      "value": 1.8867853141554174
+     },
+     "c_peptide_nmol_l": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "nmol/L",
+      "value": null
+     },
+     "duration_years": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "years",
+      "value": null
+     },
+     "hba1c_percent": {
+      "availability": "unavailable",
+      "missing_reason": "failed_validation",
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "%",
+      "value": null
+     },
+     "height_m": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "m",
+      "value": 1.7766166883568348
+     },
+     "sex": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": null,
+      "value": "male"
+     },
+     "weight_kg": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "kg",
+      "value": 72.136279266961
+     }
+    },
+    "H0": {
+     "cgm_active_fraction": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.9700352459512296
+     },
+     "cgm_cv": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.4273337160125211
+     },
+     "cgm_mean_mg_dl": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "mg/dL",
+      "value": 130.75275817861404
+     },
+     "cgm_sd_mg_dl": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "mg/dL",
+      "value": 55.8750620313537
+     },
+     "cgm_tar_180": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.10000073990962499
+     },
+     "cgm_tar_250": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.02274184678354395
+     },
+     "cgm_tbr_54": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.013753578756346077
+     },
+     "cgm_tbr_70": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.0916129330521423
+     },
+     "cgm_tir_70_180": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "fraction",
+      "value": 0.8083863270382328
+     },
+     "gmi_percent": {
+      "availability": "available",
+      "kind": "generated_summary",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "trace": null,
+      "unit": "%",
+      "value": 6.437605975632448
+     }
+    },
+    "O0": {
+     "fields": {
+      "age_years": {
+       "status": "shown",
+       "timing": "at assessment",
+       "unit": "years",
+       "value": 54.0
+      },
+      "bmi_kg_m2": {
+       "status": "shown",
+       "timing": "baseline",
+       "unit": "kg/m2",
+       "value": 22.9
+      },
+      "cgm_active_fraction": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.97
+      },
+      "cgm_cv": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.43
+      },
+      "cgm_mean_mg_dl": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "mg/dL",
+       "value": 131.0
+      },
+      "cgm_sd_mg_dl": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "mg/dL",
+       "value": 56.0
+      },
+      "cgm_tar_180": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.1
+      },
+      "cgm_tar_250": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.02
+      },
+      "cgm_tbr_54": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.01
+      },
+      "cgm_tbr_70": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.09
+      },
+      "cgm_tir_70_180": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "fraction",
+       "value": 0.81
+      },
+      "delivery_modality": {
+       "status": "shown",
+       "timing": "baseline",
+       "value": "aid"
+      },
+      "gmi_percent": {
+       "status": "shown",
+       "timing": "14-day window ending at assessment",
+       "unit": "%",
+       "value": 6.4
+      },
+      "height_m": {
+       "status": "shown",
+       "timing": "baseline",
+       "unit": "m",
+       "value": 1.78
+      },
+      "sex": {
+       "status": "shown",
+       "timing": "baseline",
+       "value": "male"
+      },
+      "tdd_u": {
+       "status": "shown",
+       "timing": "baseline",
+       "unit": "U/day",
+       "value": 44.0
+      },
+      "tdd_u_per_kg": {
+       "status": "shown",
+       "timing": "baseline",
+       "unit": "U/kg/day",
+       "value": 0.61
+      },
+      "weight_kg": {
+       "status": "shown",
+       "timing": "baseline",
+       "unit": "kg",
+       "value": 72.1
+      }
+     },
+     "hide_label_defining": false,
+     "policy": {
+      "parents": {
+       "egfr_ml_min_1_73m2": [
+        "creatinine_mg_dl"
+       ],
+       "ldl_mg_dl": [
+        "total_cholesterol_mg_dl",
+        "hdl_mg_dl",
+        "triglycerides_mg_dl"
+       ],
+       "non_hdl_mg_dl": [
+        "total_cholesterol_mg_dl",
+        "hdl_mg_dl"
+       ]
+      },
+      "revealable": [
+       "hba1c_percent",
+       "fasting_glucose_mg_dl",
+       "serum_glucose_mg_dl",
+       "fasting_insulin_pmol_l",
+       "creatinine_mg_dl",
+       "egfr_ml_min_1_73m2",
+       "bun_mg_dl",
+       "uric_acid_mg_dl",
+       "total_cholesterol_mg_dl",
+       "hdl_mg_dl",
+       "triglycerides_mg_dl",
+       "ldl_mg_dl",
+       "non_hdl_mg_dl",
+       "c_peptide_nmol_l"
+      ],
+      "source": "diabetesgym.p0.engine.session"
+     },
+     "reference_instant": "T0",
+     "session_bound": true
+    },
+    "R0": {
+     "delivery_modality": {
+      "availability": "available",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": null,
+      "value": "aid"
+     },
+     "tdd_u": {
+      "availability": "available",
+      "instantaneous_event": false,
+      "kind": "historical_windowed_quantity",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "U/day",
+      "value": 44.32438197569902
+     },
+     "tdd_u_per_kg": {
+      "availability": "available",
+      "instantaneous_event": false,
+      "kind": "historical_windowed_quantity",
+      "missing_reason": null,
+      "qualifier": {},
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "unit": "U/kg/day",
+      "value": 0.6144533988461468
+     }
+    },
+    "S0": {
+     "components": {
+      "basal_rate_u_h": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "U/h",
+       "value": null
+      },
+      "carbs_on_board_g": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "g",
+       "value": null
+      },
+      "glucose_mg_dl": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "mg/dL",
+       "value": null
+      },
+      "insulin_on_board_u": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "U",
+       "value": null
+      },
+      "last_bolus_offset_days": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "days",
+       "value": null
+      },
+      "last_meal_offset_days": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "days",
+       "value": null
+      },
+      "plasma_insulin_pmol_l": {
+       "reason": "requires_simulator_initialization",
+       "support": null,
+       "timestamp_days": null,
+       "unit": "pmol/L",
+       "value": null
+      }
+     },
+     "origin_days": 0.0
+    },
+    "evidence": {
+     "age_at_diagnosis_years": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "age_years": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "demographics",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "at_index",
+       "offset_days": 0.0,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "bmi_kg_m2": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "demographics",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [
+        "weight_kg",
+        "height_m"
+       ],
+       "route": "t1d.v6",
+       "rule_id": "bmi.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "kg/m2"
+     },
+     "bsa_m2": {
+      "availability": "available",
+      "group": "C",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": null,
+       "evidence_basis": null,
+       "model_version": "enrich.calc.v1",
+       "parents": [
+        "height_m",
+        "weight_kg"
+       ],
+       "route": "calc",
+       "rule_id": "bsa"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "m2"
+     },
+     "c_peptide_nmol_l": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "nmol/L"
+     },
+     "cgm_active_fraction": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_cv": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_mean_mg_dl": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "cgm_sd_mg_dl": {
+      "availability": "available",
+      "group": "H0",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [
+        "cgm_mean_mg_dl",
+        "cgm_cv"
+       ],
+       "route": "t1d.v6",
+       "rule_id": "sd_from_cv.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "mg/dL"
+     },
+     "cgm_tar_180": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": "band_composition.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_tar_250": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": "band_composition.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_tbr_54": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": "band_composition.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_tbr_70": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": "band_composition.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "cgm_tir_70_180": {
+      "availability": "available",
+      "group": "H0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "cgm_core",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": "band_composition.v1"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "fraction"
+     },
+     "delivery_modality": {
+      "availability": "available",
+      "group": "R0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "modality",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "duration_years": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "years"
+     },
+     "gmi_percent": {
+      "availability": "available",
+      "group": "H0",
+      "method": "estimated",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": null,
+       "evidence_basis": "GMI is not HbA1c; never compared for equality",
+       "model_version": "enrich.calc.v1",
+       "parents": [
+        "cgm_mean_mg_dl"
+       ],
+       "route": "calc",
+       "rule_id": "gmi"
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "window_ending_at_index",
+       "offset_days": 0.0,
+       "window_days": 14.0
+      },
+      "uncertainty": null,
+      "unit": "%"
+     },
+     "hba1c_percent": {
+      "availability": "unavailable",
+      "group": "C",
+      "method": null,
+      "missing_reason": "failed_validation",
+      "probabilities": null,
+      "provenance": null,
+      "quality_flags": [
+       "timing_absent"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "%"
+     },
+     "height_m": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "demographics",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "m"
+     },
+     "sex": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "demographics",
+       "evidence_basis": "source-observed joint block; sex_coding_basis=inferred_from_skip_logic(pregnancy item) (Loop study contribution)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": null
+     },
+     "tdd_u": {
+      "availability": "available",
+      "group": "R0",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "tdd",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [
+       "window_unspecified"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "U/day"
+     },
+     "tdd_u_per_kg": {
+      "availability": "available",
+      "group": "R0",
+      "method": "derived",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "tdd",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [
+        "tdd_u",
+        "weight_kg"
+       ],
+       "route": "t1d.v6",
+       "rule_id": "tdd_per_kg.v1"
+      },
+      "quality_flags": [
+       "window_unspecified"
+      ],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "U/kg/day"
+     },
+     "weight_kg": {
+      "availability": "available",
+      "group": "C",
+      "method": "sampled",
+      "missing_reason": null,
+      "probabilities": null,
+      "provenance": {
+       "block": "demographics",
+       "evidence_basis": "source-observed joint block (open sources + Jaeb-linked MetaboNet, source-reported T1D)",
+       "model_version": "t1d.v6",
+       "parents": [],
+       "route": "t1d.v6",
+       "rule_id": null
+      },
+      "quality_flags": [],
+      "scope": "private",
+      "time": {
+       "basis": "undated_baseline",
+       "offset_days": null,
+       "window_days": null
+      },
+      "uncertainty": null,
+      "unit": "kg"
+     }
+    },
+    "meta": {
+     "adapter": {
+      "name": "to_world_seed",
+      "version": "1.0.0"
+     },
+     "case_id": "syn-4b94fd2a1572",
+     "digest": "2a5a1fb60e771fcd71286fe8bdee77ef0e761affa5a8495be289894e9506ac4a",
+     "dropped_unregistered_fields": [],
+     "generator": {
+      "bundle_version": "t1d.v6",
+      "contract_version": "p0-contracts-6",
+      "schema_version": "t0.v1"
+     },
+     "population_policy": {
+      "assigned_class": "type_1",
+      "label_basis": "source_reported_subtype",
+      "label_rule_version": "t1d_source_label.v2",
+      "proxy": false,
+      "requested_class": "type_1",
+      "subtype_evidence": "confirmed_source"
+     },
+     "quality": {
+      "disposition": "ACCEPT",
+      "l0_pass": true,
+      "l1_release_id": null,
+      "l2_status": "not_reviewed"
+     },
+     "reproducibility_ref": {
+      "bundle_version": "t1d.v6",
+      "clinical_hash": "d1b00ebe7147957b5e330e028c3874ccd92f5a83152fea670901de12a2d3a05f"
+     },
+     "schema": "world_seed.v1",
+     "synthetic": true,
+     "time_origin": {
+      "kind": "relative",
+      "optional_grid_minutes": 15,
+      "real_timestamp": null,
+      "t": 0.0,
+      "timezone": null,
+      "unit": "days"
+     },
+     "units_convention": "t0.v1 registry units (see crosswalk.csv); times are days relative to origin, <= 0 for history"
+    },
+    "readiness": {
+     "adapter_loadable": true,
+     "blockers": [
+      "transition_model_not_attached",
+      "simulator_state_unresolved"
+     ],
+     "dynamics_ready": false,
+     "missing_initialization": [
+      "S0.glucose_mg_dl",
+      "S0.insulin_on_board_u",
+      "S0.carbs_on_board_g",
+      "S0.plasma_insulin_pmol_l",
+      "S0.basal_rate_u_h",
+      "S0.last_meal_offset_days",
+      "S0.last_bolus_offset_days",
+      "theta.insulin_sensitivity_mg_dl_per_u",
+      "theta.carb_ratio_g_per_u",
+      "theta.insulin_action_time_h",
+      "theta.carb_absorption_time_h",
+      "theta.endogenous_glucose_production_mg_dl_h",
+      "theta.renal_glucose_threshold_mg_dl",
+      "theta.beta_cell_function_fraction"
+     ],
+     "population": "type_1",
+     "profile_ready": true
+    },
+    "theta": {
+     "namespace": "physiology.v1-draft",
+     "note": "profile features in C/R0/H0 are not identified physiological parameters",
+     "parameters": {
+      "beta_cell_function_fraction": {
+       "status": "requires_simulator_initialization",
+       "unit": "fraction",
+       "value": null
+      },
+      "carb_absorption_time_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "h",
+       "value": null
+      },
+      "carb_ratio_g_per_u": {
+       "status": "requires_simulator_initialization",
+       "unit": "g/U",
+       "value": null
+      },
+      "endogenous_glucose_production_mg_dl_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL/h",
+       "value": null
+      },
+      "insulin_action_time_h": {
+       "status": "requires_simulator_initialization",
+       "unit": "h",
+       "value": null
+      },
+      "insulin_sensitivity_mg_dl_per_u": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL/U",
+       "value": null
+      },
+      "renal_glucose_threshold_mg_dl": {
+       "status": "requires_simulator_initialization",
+       "unit": "mg/dL",
+       "value": null
+      }
+     }
+    }
+   }
+  },
+  "sha256": "7eb4f5052a79f88177fea9265d4c5e8e3d0fa62c19fb93d83f00e336d17be698"
+ },
+ "synthetic": true
+}

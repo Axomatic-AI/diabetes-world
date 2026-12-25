@@ -1,0 +1,376 @@
+{
+ "$defs": {
+  "entry": {
+   "properties": {
+    "agent_censoring": {
+     "type": "object"
+    },
+    "agent_value": {},
+    "availability": {
+     "enum": [
+      "available",
+      "unavailable",
+      "inapplicable"
+     ]
+    },
+    "instantaneous_event": {
+     "const": false
+    },
+    "kind": {
+     "type": "string"
+    },
+    "missing_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "qualifier": {
+     "type": "object"
+    },
+    "time": {
+     "properties": {
+      "basis": {
+       "enum": [
+        "at_index",
+        "window_ending_at_index",
+        "prior_to_index",
+        "undated_whole_record",
+        "undated_baseline"
+       ]
+      },
+      "offset_days": {
+       "maximum": 0,
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "window_days": {
+       "exclusiveMinimum": 0,
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "basis",
+      "window_days",
+      "offset_days"
+     ],
+     "type": "object"
+    },
+    "trace": {
+     "type": "null"
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "string",
+      "boolean",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "value",
+    "unit",
+    "availability",
+    "time",
+    "qualifier"
+   ],
+   "type": "object"
+  }
+ },
+ "$id": "world_seed.v1",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "properties": {
+  "C": {
+   "additionalProperties": {
+    "$ref": "#/$defs/entry"
+   },
+   "description": "static context, demographics, background and baseline labs",
+   "type": "object"
+  },
+  "H0": {
+   "additionalProperties": {
+    "$ref": "#/$defs/entry"
+   },
+   "description": "pre-origin summaries (no trace, no future trajectory)",
+   "type": "object"
+  },
+  "O0": {
+   "properties": {
+    "policy": {
+     "required": [
+      "revealable",
+      "parents"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "fields",
+    "policy"
+   ],
+   "type": "object"
+  },
+  "R0": {
+   "additionalProperties": {
+    "$ref": "#/$defs/entry"
+   },
+   "description": "regimen context; TDD is a historical windowed quantity",
+   "type": "object"
+  },
+  "S0": {
+   "properties": {
+    "components": {
+     "additionalProperties": {
+      "required": [
+       "value",
+       "unit",
+       "timestamp_days",
+       "support",
+       "reason"
+      ],
+      "type": "object"
+     },
+     "type": "object"
+    }
+   },
+   "required": [
+    "origin_days",
+    "components"
+   ],
+   "type": "object"
+  },
+  "evidence": {
+   "additionalProperties": {
+    "required": [
+     "group",
+     "method",
+     "unit",
+     "time",
+     "scope",
+     "quality_flags"
+    ],
+    "type": "object"
+   },
+   "description": "private by default; per-field method, unit, time basis, uncertainty, provenance",
+   "type": "object"
+  },
+  "meta": {
+   "properties": {
+    "digest": {
+     "pattern": "^[0-9a-f]{64}$",
+     "type": "string"
+    },
+    "schema": {
+     "const": "world_seed.v1"
+    },
+    "synthetic": {
+     "const": true
+    },
+    "time_origin": {
+     "properties": {
+      "kind": {
+       "const": "relative"
+      },
+      "real_timestamp": {
+       "type": "null"
+      },
+      "t": {
+       "const": 0
+      },
+      "timezone": {
+       "type": "null"
+      }
+     },
+     "required": [
+      "t",
+      "unit",
+      "kind",
+      "timezone",
+      "real_timestamp"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "case_id",
+    "synthetic",
+    "schema",
+    "adapter",
+    "generator",
+    "population_policy",
+    "time_origin",
+    "units_convention",
+    "reproducibility_ref",
+    "digest"
+   ],
+   "type": "object"
+  },
+  "readiness": {
+   "properties": {
+    "adapter_loadable": {
+     "type": "boolean"
+    },
+    "dynamics_ready": {
+     "type": "boolean"
+    },
+    "profile_ready": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "profile_ready",
+    "adapter_loadable",
+    "dynamics_ready",
+    "missing_initialization",
+    "blockers"
+   ],
+   "type": "object"
+  },
+  "theta": {
+   "properties": {
+    "parameters": {
+     "additionalProperties": {
+      "required": [
+       "value",
+       "unit",
+       "status"
+      ],
+      "type": "object"
+     },
+     "type": "object"
+    }
+   },
+   "required": [
+    "namespace",
+    "parameters"
+   ],
+   "type": "object"
+  }
+ },
+ "required": [
+  "meta",
+  "C",
+  "R0",
+  "H0",
+  "S0",
+  "theta",
+  "O0",
+  "readiness",
+  "evidence"
+ ],
+ "title": "DiabetesGym world seed (private, synthetic)",
+ "type": "object",
+ "x-field-units": {
+  "age_at_diagnosis_years": "years",
+  "age_years": "years",
+  "bmi_kg_m2": "kg/m2",
+  "bsa_m2": "m2",
+  "bun_mg_dl": "mg/dL",
+  "c_peptide_nmol_l": "nmol/L",
+  "cgm_active_fraction": "fraction",
+  "cgm_cv": "fraction",
+  "cgm_mean_mg_dl": "mg/dL",
+  "cgm_sd_mg_dl": "mg/dL",
+  "cgm_tar_180": "fraction",
+  "cgm_tar_250": "fraction",
+  "cgm_tbr_54": "fraction",
+  "cgm_tbr_70": "fraction",
+  "cgm_tir_70_180": "fraction",
+  "ckd_g_stage": null,
+  "creatinine_mg_dl": "mg/dL",
+  "delivery_modality": null,
+  "diastolic_bp_mm_hg": "mmHg",
+  "duration_years": "years",
+  "egfr_ml_min_1_73m2": "mL/min/1.73m2",
+  "fasting_glucose_mg_dl": "mg/dL",
+  "fasting_insulin_pmol_l": "pmol/L",
+  "fasting_status": null,
+  "gmi_percent": "%",
+  "hba1c_percent": "%",
+  "hdl_mg_dl": "mg/dL",
+  "height_m": "m",
+  "homa_b": "%",
+  "homa_ir": null,
+  "insulin_use": null,
+  "ldl_mg_dl": "mg/dL",
+  "non_hdl_mg_dl": "mg/dL",
+  "oral_agent_use": null,
+  "serum_glucose_mg_dl": "mg/dL",
+  "sex": null,
+  "systolic_bp_mm_hg": "mmHg",
+  "tdd_u": "U/day",
+  "tdd_u_per_kg": "U/kg/day",
+  "total_cholesterol_mg_dl": "mg/dL",
+  "triglycerides_mg_dl": "mg/dL",
+  "tyg_index": null,
+  "uric_acid_mg_dl": "mg/dL",
+  "weight_kg": "kg"
+ },
+ "x-groups": {
+  "age_at_diagnosis_years": "C",
+  "age_years": "C",
+  "bmi_kg_m2": "C",
+  "bsa_m2": "C",
+  "bun_mg_dl": "C",
+  "c_peptide_nmol_l": "C",
+  "cgm_active_fraction": "H0",
+  "cgm_cv": "H0",
+  "cgm_mean_mg_dl": "H0",
+  "cgm_sd_mg_dl": "H0",
+  "cgm_tar_180": "H0",
+  "cgm_tar_250": "H0",
+  "cgm_tbr_54": "H0",
+  "cgm_tbr_70": "H0",
+  "cgm_tir_70_180": "H0",
+  "ckd_g_stage": "C",
+  "creatinine_mg_dl": "C",
+  "delivery_modality": "R0",
+  "diastolic_bp_mm_hg": "C",
+  "duration_years": "C",
+  "egfr_ml_min_1_73m2": "C",
+  "fasting_glucose_mg_dl": "C",
+  "fasting_insulin_pmol_l": "C",
+  "fasting_status": "C",
+  "future_glucose_mg_dl": "none",
+  "gmi_percent": "H0",
+  "hba1c_percent": "C",
+  "hdl_mg_dl": "C",
+  "height_m": "C",
+  "homa_b": "C",
+  "homa_ir": "C",
+  "insulin_use": "R0",
+  "ldl_mg_dl": "C",
+  "non_hdl_mg_dl": "C",
+  "oral_agent_use": "R0",
+  "serum_glucose_mg_dl": "C",
+  "sex": "C",
+  "systolic_bp_mm_hg": "C",
+  "tdd_u": "R0",
+  "tdd_u_per_kg": "R0",
+  "total_cholesterol_mg_dl": "C",
+  "triglycerides_mg_dl": "C",
+  "tyg_index": "C",
+  "uric_acid_mg_dl": "C",
+  "weight_kg": "C"
+ },
+ "x-time-bases": [
+  "at_index",
+  "window_ending_at_index",
+  "prior_to_index",
+  "undated_whole_record",
+  "undated_baseline"
+ ]
+}

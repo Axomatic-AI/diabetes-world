@@ -1,0 +1,97 @@
+{
+  "version": "wm.candidate_b.flux.v6",
+  "status": "ACTIVE_EXPERIMENTAL",
+  "provenance": "v5 structure (fast OU tau 30 min; one-sided slow OU tau 12 h, sd 1.2, negative_gain 0) PLUS a population-level revision of the T0Q-stamped meal-absorption rate kabs (x0.45, applied after initialisation), stomach chain unscaled, fast flux sd 1.2, susceptibility spread 0.3, counter-regulation gain 0.05. selected on calibration patients 0–35 by pre-registered loss; reported-TIR guard waived post hoc by the coordinator (DECISIONS X79) because the reference configuration fails it too; validated once; exploratory; held-out real half used for the third time; revises the engine's meal-absorption rate after initialisation under the coordinator's reading of owner ruling N5 — owner may reject",
+  "support": {
+    "population": "T1D, T0Q-initialised synthetic patients and fresh synthetic patients",
+    "engine_channels": [
+      "glucose_disturbance",
+      "counter_regulation"
+    ]
+  },
+  "flux": {
+    "sd_mgdl_min": 1.2,
+    "tau_min": 30.0,
+    "scaling": "headroom",
+    "ref_gb_mgdl": 119.13,
+    "floor_mgdl": 70.0,
+    "ref_headroom_mgdl": 49.129999999999995,
+    "min_headroom_mgdl": 5.0,
+    "apply_in_warmup": false
+  },
+  "susceptibility": {
+    "distribution": "lognormal_mean1",
+    "spread": 0.3,
+    "rng_stream": "patient",
+    "rng_day": 0,
+    "rng_event_index": 500,
+    "rng_run_seed": 0,
+    "rng_patient_key_prefix": "trait:"
+  },
+  "counter_regulation": {
+    "gain": 0.05,
+    "threshold_mgdl": 75.0,
+    "apply_in_warmup": false
+  },
+  "nonlinear": {
+    "form": "quadratic",
+    "k2_mgdl_min_per_mgdl2": 0.016,
+    "threshold_mgdl": 55.0,
+    "apply_in_warmup": false
+  },
+  "slow": {
+    "sd_mgdl_min": 1.2,
+    "tau_min": 720.0,
+    "apply_in_warmup": false,
+    "rng_stream": "physiology",
+    "rng_event_base": 1000,
+    "rng_init_event": 999,
+    "negative_gain": 0.0
+  },
+  "known_limitations": {
+    "status": "ACTIVE_EXPERIMENTAL but EXPLORATORY: guard waived post hoc (X79); not eligible to be the primary configuration without owner approval and fresh validation data. See release/V6_POSTHOC_VALIDATION.md in the wm2 run.",
+    "stamped_parameter_revision": "revises a T0Q-stamped parameter (kabs) after initialisation under the coordinator's reading of owner ruling N5 (owner may reject); the held-out real half was used for the third time in lane L30. The revision is a population factor, not per-patient and not identified from real data. The frozen T0Q files and the default adapter are untouched; the stamped theta.kabs is unchanged and only env._params0.kabs is scaled.",
+    "time_above_180": "Time above 180 mg/dL stays 0.21-0.22 against real 0.28 under every lever tried (kabs, stomach chain, fast sd, susceptibility spread, counter-regulation, slow sd); reported TIR therefore exceeds the 75% guard.",
+    "low_side": "Restoring low-episode frequency and floor contact needs fast flux sd >= 1.1 with kabs x0.4-0.45; deeper settings put 13-23% of episodes below 30 mg/dL (latent) or cause truncations.",
+    "slow_skew": "negative_gain 0 is a modelling choice, as in v5.",
+    "policy_confound": "Real reference is mostly automated insulin delivery in the pooled half; the non-automated column is a selected sample.",
+    "start_transient": "Slow state starts from a stationary draw but is not applied in warm-up (apply_in_warmup=false)."
+  },
+  "history": {
+    "previous": "wm.candidate_b.flux.v5 (FLUX_PARAMS_v5_combined.json, unchanged)",
+    "lane": "L29 (built, calibrated), L30 (validated once)"
+  },
+  "meal_absorption": {
+    "stomach_rate_scale": 1.0,
+    "keys": [
+      "kgri",
+      "kempt"
+    ],
+    "tied": true,
+    "documented_range_per_min": {
+      "kgri": [
+        0.05,
+        0.5
+      ],
+      "kempt": [
+        0.05,
+        0.5
+      ]
+    },
+    "source": "wm/physiology/PARAMETERS.csv (admissible_range, FIXED group) and EQUATION_CROSSWALK.md item 3 (kgri tied to kempt)"
+  },
+  "absorption_revision": {
+    "kabs_scale": 0.45,
+    "keys": [
+      "kabs"
+    ],
+    "documented_range_per_min": {
+      "kabs": [
+        0.003,
+        0.05
+      ]
+    },
+    "owner_ruling": "N5",
+    "source": "wm/physiology/PARAMETERS.csv (kabs, FITTABLE:kabs, admissible 0.003..0.05 1/min)"
+  }
+}

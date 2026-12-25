@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diabetes-ward-hospital"
+version = "1.0.0rc1"
+description = "Diabetes Ward by Axomatic AI: the simulated hospital. Synthetic patients, research use, not medical advice."
+requires-python = ">=3.11"
+dependencies = ["diabetesworld==0.1.0rc2"]
+
+[project.scripts]
+ward-hospital = "ward_hospital.service:main"
+
+[tool.setuptools]
+packages = ["ward_common", "ward_hospital"]
+
+[tool.setuptools.package-data]
+ward_hospital = ["engine_ext/*.py", "engine_ext/bench/*.json"]

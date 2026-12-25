@@ -1,0 +1,46 @@
+# Harbor merges this over its own `main` build. One internal network per trial: no host ports, no Docker socket,
+# no shared mount, no route out. The agent reaches the hospital only as http://ward:8080.
+services:
+  main:
+    networks: [wardnet]
+    depends_on:
+      hospital:
+        condition: service_healthy
+    pids_limit: 128
+    memswap_limit: 1024m
+    cap_drop: [NET_RAW]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=256m
+    logging: &logs
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }
+  hospital:
+    image: ghcr.io/axomatic-ai/diabetes-ward-hospital:1.0.0rc1
+    environment:
+      WARD_TASK_ID: diabetes-ward-001
+      # Harbor names this project "<trial name>__env". The verifier rebuilds the same id (tests/test.sh).
+      WARD_TRIAL_ID: "${COMPOSE_PROJECT_NAME}"
+    networks:
+      wardnet:
+        aliases: [ward]
+    cpus: 2
+    mem_limit: 4096m
+    memswap_limit: 4096m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=64m
+    logging: *logs
+    healthcheck:
+      test: ["CMD", "python", "-I", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=2).status==200 else 1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 5s
+networks:
+  wardnet:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated   # no route to the host's own ports (Docker 28 or later)

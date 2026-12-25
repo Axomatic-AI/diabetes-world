@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+*.sqlite3
+results.jsonl
+
+# Run outputs: verifier details and evidence hold hidden truth
+jobs/
+outputs/
+.env

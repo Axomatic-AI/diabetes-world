@@ -1,0 +1,973 @@
+{
+ "schema": "B5_PARAMS.v1",
+ "lane": "B5",
+ "bars_sha256": "c544118acb0a96290a66133b8010a015860cb829a455a0c074fdc23a500b68bc",
+ "model_files_private": [
+  "model_meals_b/meals_b.json",
+  "model_activity_b/activity_b.json",
+  "model_sleep_b.json",
+  "model_missing_b.json"
+ ],
+ "api": "release/wm/behaviour_b/api.py::BehaviourB (+ fitted_env_b.py::FittedBehaviourEnvB opt-in env)",
+ "separation": {
+  "event_generation_modules": [
+   "meals_b",
+   "activity_b",
+   "sleep_b",
+   "missing_b"
+  ],
+  "effect_module": "activity_effect.ActivityGlucoseEffect",
+  "activity_glucose_effect": "DISABLED_BY_DEFAULT__UNSUPPORTED",
+  "evidence": "Phase A sign test p=0.45; B5 did not re-test the effect",
+  "enforced_by": "tests/test_behaviour_b.py"
+ },
+ "components": {
+  "meals": {
+   "status": "DEVELOPMENT_ONLY__OPT_IN__NOT_BETTER_THAN_PHASE_A_ON_PRECOMMITTED_BARS",
+   "support": {
+    "train_patients": 791,
+    "val_patients_for_verdict": 323,
+    "segments_train": 2294,
+    "segments_val": 1028,
+    "train_days": 191363,
+    "train_events": 945595,
+    "train_patient_hours": 4592712
+   },
+   "bars": {
+    "B1.1": false,
+    "B1.2": false,
+    "B1.3": false,
+    "B1.4": false,
+    "B1_all": false,
+    "B3.2": false,
+    "B4.2": false,
+    "BR.1": true
+   },
+   "verdict": {
+    "Loop(val):count_gap": {
+     "A": 0.43950000000000067,
+     "B": 0.1427000000000005
+    },
+    "Loop(val):timing_TV": {
+     "A": 0.0476,
+     "B": 0.0491
+    },
+    "Loop(val):KS:first_meal_clock_min_median": {
+     "A": 0.0525,
+     "B": 0.0972
+    },
+    "Loop(val):KS:last_meal_clock_min_median": {
+     "A": 0.0361,
+     "B": 0.0995
+    },
+    "Loop(val):KS:inter_meal_gap_min_p50": {
+     "A": 0.026,
+     "B": 0.0976
+    },
+    "Loop(val):KS:daily_carbs_g_p50": {
+     "A": 0.066,
+     "B": 0.1606
+    },
+    "Loop(val):KS:daily_meal_count_mean": {
+     "A": 0.0811,
+     "B": 0.0458
+    },
+    "Loop(val):lag1_carbs": {
+     "obs": 0.0684,
+     "A": 0.0355,
+     "B": 0.1168
+    },
+    "Loop(val):ICC": {
+     "obs": 0.6437,
+     "A": 0.5046,
+     "B": 0.4847
+    },
+    "Loop(val):lag1_first": {
+     "obs": 0.064,
+     "A": 0.0411,
+     "B": 0.0198
+    },
+    "ALL_val_T1D_pool:count_gap": {
+     "A": 0.2129000000000003,
+     "B": 0.4626000000000001
+    },
+    "ALL_val_T1D_pool:timing_TV": {
+     "A": 0.0526,
+     "B": 0.0694
+    },
+    "ALL_val_T1D_pool:KS:first_meal_clock_min_median": {
+     "A": 0.0432,
+     "B": 0.0771
+    },
+    "ALL_val_T1D_pool:KS:last_meal_clock_min_median": {
+     "A": 0.0382,
+     "B": 0.0872
+    },
+    "ALL_val_T1D_pool:KS:inter_meal_gap_min_p50": {
+     "A": 0.0597,
+     "B": 0.1492
+    },
+    "ALL_val_T1D_pool:KS:daily_carbs_g_p50": {
+     "A": 0.0632,
+     "B": 0.1231
+    },
+    "ALL_val_T1D_pool:KS:daily_meal_count_mean": {
+     "A": 0.0654,
+     "B": 0.1168
+    },
+    "ALL_val_T1D_pool:lag1_carbs": {
+     "obs": 0.0631,
+     "A": 0.0119,
+     "B": 0.1036
+    },
+    "ALL_val_T1D_pool:ICC": {
+     "obs": 0.6445,
+     "A": 0.4514,
+     "B": 0.5279
+    },
+    "ALL_val_T1D_pool:lag1_first": {
+     "obs": 0.0474,
+     "A": -0.0016,
+     "B": 0.0183
+    }
+   },
+   "replay": {
+    "A": {
+     "exact": 0.0265,
+     "near": 0.1385
+    },
+    "B": {
+     "exact": 0.0295,
+     "near": 0.145
+    },
+    "real_heldout": {
+     "exact": 0.035,
+     "near": 0.152
+    }
+   },
+   "carbs_T2": {
+    "n_patients": 318,
+    "n_meals_scored": 151614,
+    "gain_pat_vs_pop_nats": 0.37448925343155903,
+    "ci": [
+     0.32187134528738015,
+     0.4558947661834143
+    ],
+    "gain_pat_vs_stratum_nats": 0.3754406382612676,
+    "B2_1_met": true,
+    "pop_slot_sd": {
+     "0": 0.765,
+     "1": 0.776,
+     "2": 0.783,
+     "3": 0.864
+    },
+    "note": "log-carb per meal; fit on first 60% of each val patient's days, score last 40%"
+   },
+   "carbs_per_slot_KS": {
+    "slot0": {
+     "KS": 0.12893887796280612,
+     "obs_median": 25.0,
+     "gen_median": 24.0
+    },
+    "slot1": {
+     "KS": 0.10955570579426287,
+     "obs_median": 25.0,
+     "gen_median": 25.0
+    },
+    "slot2": {
+     "KS": 0.12719416792325622,
+     "obs_median": 25.0,
+     "gen_median": 25.0
+    },
+    "B2_2_met": false
+   },
+   "persistence_T3": {
+    "train": {
+     "L": {
+      "lag1": 0.2569,
+      "lo": 0.246,
+      "hi": 0.269,
+      "n_pairs": 185174,
+      "n_patients": 774
+     },
+     "Lmean": {
+      "lag1": 0.2089,
+      "lo": 0.1983,
+      "hi": 0.2177,
+      "n_pairs": 185174,
+      "n_patients": 774
+     },
+     "first": {
+      "lag1": 0.1748,
+      "lo": 0.1643,
+      "hi": 0.1853,
+      "n_pairs": 185174,
+      "n_patients": 774
+     },
+     "last": {
+      "lag1": 0.1302,
+      "lo": 0.1233,
+      "hi": 0.138,
+      "n_pairs": 185174,
+      "n_patients": 774
+     },
+     "n": {
+      "lag1": 0.2216,
+      "lo": 0.2123,
+      "hi": 0.2296,
+      "n_pairs": 185145,
+      "n_patients": 770
+     }
+    },
+    "train_segments": 2294,
+    "train_seg_len_median_days": 28.0,
+    "val": {
+     "L": {
+      "lag1": 0.2269,
+      "lo": 0.2105,
+      "hi": 0.2413,
+      "n_pairs": 87625,
+      "n_patients": 323
+     },
+     "Lmean": {
+      "lag1": 0.2018,
+      "lo": 0.1861,
+      "hi": 0.2188,
+      "n_pairs": 87625,
+      "n_patients": 323
+     },
+     "first": {
+      "lag1": 0.1391,
+      "lo": 0.1258,
+      "hi": 0.1546,
+      "n_pairs": 87625,
+      "n_patients": 323
+     },
+     "last": {
+      "lag1": 0.1098,
+      "lo": 0.0971,
+      "hi": 0.1225,
+      "n_pairs": 87625,
+      "n_patients": 323
+     },
+     "n": {
+      "lag1": 0.202,
+      "lo": 0.1868,
+      "hi": 0.2192,
+      "n_pairs": 87625,
+      "n_patients": 323
+     }
+    },
+    "val_segments": 1028,
+    "val_seg_len_median_days": 21.5,
+    "val_ar1_r2_gain": {
+     "n": {
+      "beta": 0.22153280233313263,
+      "r2_gain": 0.05268326964350856,
+      "n": 87625
+     },
+     "L": {
+      "beta": 0.257235686281688,
+      "r2_gain": 0.06444585918463897,
+      "n": 87625
+     },
+     "first": {
+      "beta": 0.1738393381737695,
+      "r2_gain": 0.012578101650179585,
+      "n": 87625
+     },
+     "last": {
+      "beta": 0.1312517954699587,
+      "r2_gain": 0.013048236581511552,
+      "n": 87625
+     },
+     "Lmean": {
+      "beta": 0.20889414256281016,
+      "r2_gain": 0.05483027605898183,
+      "n": 87625
+     }
+    },
+    "B3_1_persistent": {
+     "n": true,
+     "L": true,
+     "first": true,
+     "last": true,
+     "Lmean": true
+    },
+    "dow_eta2_log_carbs_calendar_absolute_studies": 0.007908636931221716,
+    "dow_n_days": 2075
+   },
+   "between_patient_T4": {
+    "train": {
+     "n": {
+      "reliability": 0.9480921701111248,
+      "n_patients": 721,
+      "shares": {
+       "study": 0.012756147762209997,
+       "patient_within_study": 0.4432999914400825,
+       "within_patient": 0.5439438607977075
+      }
+     },
+     "L": {
+      "reliability": 0.9381513953468384,
+      "n_patients": 721,
+      "shares": {
+       "study": 0.005222551603585459,
+       "patient_within_study": 0.49583467767205713,
+       "within_patient": 0.49894277072435755
+      }
+     },
+     "first": {
+      "reliability": 0.8936193159925611,
+      "n_patients": 721,
+      "shares": {
+       "study": 0.004285101682074755,
+       "patient_within_study": 0.20142272004390416,
+       "within_patient": 0.7942921782740212
+      }
+     },
+     "last": {
+      "reliability": 0.8906762005189622,
+      "n_patients": 721,
+      "shares": {
+       "study": 0.003445835355580962,
+       "patient_within_study": 0.19239317100259895,
+       "within_patient": 0.80416099364182
+      }
+     },
+     "Lmean": {
+      "reliability": 0.9723867080111022,
+      "n_patients": 721,
+      "shares": {
+       "study": 0.03583317124817955,
+       "patient_within_study": 0.6159383197282335,
+       "within_patient": 0.34822850902358693
+      }
+     }
+    },
+    "val": {
+     "n": {
+      "reliability": 0.9575261041044267,
+      "n_patients": 321,
+      "shares": {
+       "study": 0.11108397128816591,
+       "patient_within_study": 0.42511356522078975,
+       "within_patient": 0.4638024634910445
+      }
+     },
+     "L": {
+      "reliability": 0.9597756798905301,
+      "n_patients": 321,
+      "shares": {
+       "study": 0.0021114005620304532,
+       "patient_within_study": 0.5978095702136278,
+       "within_patient": 0.4000790292243417
+      }
+     },
+     "first": {
+      "reliability": 0.912438433180325,
+      "n_patients": 321,
+      "shares": {
+       "study": 0.014345098160392238,
+       "patient_within_study": 0.22266544094590215,
+       "within_patient": 0.7629894608937057
+      }
+     },
+     "last": {
+      "reliability": 0.9084695310347288,
+      "n_patients": 321,
+      "shares": {
+       "study": 0.00019399332965508922,
+       "patient_within_study": 0.17908152354194087,
+       "within_patient": 0.8207244831284041
+      }
+     },
+     "Lmean": {
+      "reliability": 0.98108006790042,
+      "n_patients": 321,
+      "shares": {
+       "study": 0.04768057195189258,
+       "patient_within_study": 0.7138651809800777,
+       "within_patient": 0.2384542470680297
+      }
+     }
+    },
+    "B4_1_patient_specific": {
+     "n": true,
+     "L": true,
+     "first": true,
+     "last": true,
+     "Lmean": true
+    }
+   },
+   "known_gaps": [
+    "first-meal lag-1 persistence under-reproduced (0.02 vs 0.06 in 28d windows)",
+    "timing/gap KS worse than Phase A",
+    "pooled-scope meals/day gap larger than Phase A (cross-study transfer unresolved)",
+    "diary absence is UNKNOWN: skipped meals cannot be separated from unlogged meals; slot occupancy is a mix of both"
+   ]
+  },
+  "activity_occurrence": {
+   "status": "DEVELOPMENT_ONLY__OPT_IN",
+   "support": {
+    "steps_patients": 34,
+    "mets_patients": 17,
+    "covered_days_steps": 975,
+    "covered_days_mets": 1439,
+    "bouts_steps": 12437,
+    "bouts_mets": 17289
+   },
+   "bars": {
+    "B5_1_steps": {
+     "ks": true,
+     "hour": false,
+     "lag1": true,
+     "all": false
+    },
+    "B5_1_mets": {
+     "ks": true,
+     "hour": false,
+     "lag1": true,
+     "all": false
+    },
+    "B5_1_all": false,
+    "B5_3_steps": true,
+    "B5_3_mets": true
+   },
+   "cv": {
+    "bars_sha": "c544118acb0a96290a66133b8010a015860cb829a455a0c074fdc23a500b68bc",
+    "steps": {
+     "A": {
+      "active_min_KS": 0.2015164305068735,
+      "hour_TV": 0.04054985697916607,
+      "lag1": 0.02718828781296189,
+      "lag1_gap": 0.2912276101258888,
+      "mean_active_min": 500.8088580827068,
+      "p_zero_day": 0.005521616541353384
+     },
+     "B": {
+      "active_min_KS": 0.20081154328882855,
+      "hour_TV": 0.09865356099231673,
+      "lag1": 0.25131893842202324,
+      "lag1_gap": 0.06709695951682748,
+      "mean_active_min": 516.1894971804512,
+      "p_zero_day": 0.0
+     },
+     "obs": {
+      "lag1": 0.3184158979388507,
+      "mean_active_min": 566.7152052099412,
+      "p_zero_day": 0.024800765376573164,
+      "n_patients": 34,
+      "n_days": 975
+     },
+     "replay": {
+      "real_heldout": 0.0,
+      "A": 0.00025,
+      "B": 0.00025
+     },
+     "B5_1": {
+      "ks": true,
+      "hour": false,
+      "lag1": true,
+      "all": false
+     },
+     "B5_3": true,
+     "calibration": {
+      "0": {
+       "target": 0.36700016347534864,
+       "phi": 0.457223517494568,
+       "vol_scale": 1.3042842797438783
+      },
+      "1": {
+       "target": 0.35601824368425505,
+       "phi": 0.4758402873881819,
+       "vol_scale": 1.2551065605886222
+      },
+      "2": {
+       "target": 0.10575063784192817,
+       "phi": 0.11879586832027764,
+       "vol_scale": 1.1058114310779172
+      },
+      "3": {
+       "target": 0.35404134559160005,
+       "phi": 0.455119669237086,
+       "vol_scale": 1.2033730108339868
+      },
+      "4": {
+       "target": 0.35482380725794255,
+       "phi": 0.4640841443839415,
+       "vol_scale": 1.3343613722299623
+      }
+     }
+    },
+    "mets": {
+     "A": {
+      "active_min_KS": 0.22126268230679064,
+      "hour_TV": 0.026573447571503296,
+      "lag1": 0.02479676689398066,
+      "lag1_gap": 0.2006545039999594,
+      "mean_active_min": 374.0969122023811,
+      "p_zero_day": 0.0013020833333333335
+     },
+     "B": {
+      "active_min_KS": 0.12567336751022312,
+      "hour_TV": 0.07976627403526697,
+      "lag1": 0.17156144873665347,
+      "lag1_gap": 0.053889822157286604,
+      "mean_active_min": 400.68359375000006,
+      "p_zero_day": 0.0
+     },
+     "obs": {
+      "lag1": 0.22545127089394007,
+      "mean_active_min": 405.26354094947806,
+      "p_zero_day": 0.015203260546048905,
+      "n_patients": 17,
+      "n_days": 1439
+     },
+     "replay": {
+      "real_heldout": 0.0014124293785310734,
+      "A": 0.0003125,
+      "B": 0.0
+     },
+     "B5_1": {
+      "ks": true,
+      "hour": false,
+      "lag1": true,
+      "all": false
+     },
+     "B5_3": true,
+     "calibration": {
+      "0": {
+       "target": 0.3309749549086357,
+       "phi": 0.5570266766039749,
+       "vol_scale": 0.9073454482562232
+      },
+      "1": {
+       "target": 0.22849096596581178,
+       "phi": 0.42703267815025814,
+       "vol_scale": 0.9053494069906376
+      },
+      "2": {
+       "target": 0.21173932805835305,
+       "phi": 0.3677908410951771,
+       "vol_scale": 0.8974387159487428
+      },
+      "3": {
+       "target": 0.13354698738514953,
+       "phi": 0.1798745073278917,
+       "vol_scale": 0.906148859723168
+      }
+     }
+    },
+    "B5_1_all_strata": false
+   },
+   "glucose_effect": "DISABLED"
+  },
+  "sleep": {
+   "status": "DEVELOPMENT_ONLY__AVAILABLE_AS_EVENT_ONLY",
+   "support": {
+    "patients": 16,
+    "nights": 1351,
+    "segments": 87
+   },
+   "patient_hours_sleep": 11379.7568359375,
+   "bars": true,
+   "eval": {
+    "bed": {
+     "rmse_pop": 128.26716929467852,
+     "rmse_patient": 92.97200118472473,
+     "rmse_patient_ar": 87.81968980231139,
+     "gain_pat_pct": 27.51691512647898,
+     "gain_ar_pct": 31.533774164333405,
+     "n_test_nights": 681
+    },
+    "total_h": {
+     "rmse_pop": 1.548146304796871,
+     "rmse_patient": 1.387829530485737,
+     "rmse_patient_ar": 1.385656531155775,
+     "gain_pat_pct": 10.355402058216246,
+     "gain_ar_pct": 10.495763426081117,
+     "n_test_nights": 681
+    },
+    "deep_f": {
+     "rmse_pop": 0.11726772375477351,
+     "rmse_patient": 0.08047703535717908,
+     "rmse_patient_ar": 0.0799918188691311,
+     "gain_pat_pct": 31.37324339519878,
+     "gain_ar_pct": 31.78701154257293,
+     "n_test_nights": 681
+    },
+    "awake_f": {
+     "rmse_pop": 0.029182146584837053,
+     "rmse_patient": 0.024795271241811637,
+     "rmse_patient_ar": 0.024763336489663144,
+     "gain_pat_pct": 15.032736986198348,
+     "gain_ar_pct": 15.142169484783242,
+     "n_test_nights": 681
+    }
+   }
+  },
+  "missing_cgm": {
+   "status": "DEVELOPMENT_ONLY",
+   "support": {
+    "patients": 260,
+    "segments": 696,
+    "slots": 19910679,
+    "patient_hours": 1659223.25
+   },
+   "bars": false,
+   "eval": {
+    "5": {
+     "n_val_patients": 120,
+     "obs_missing_rate": 0.050593119654503305,
+     "obs_n_gaps": 62647,
+     "B": {
+      "gap_len_KS": 0.053075472393335765,
+      "hour_TV": 0.042145594162929526,
+      "gen_missing_rate": 0.04657292700726619,
+      "gen_gaps": 69355
+     },
+     "iid": {
+      "gap_len_KS": 0.386752128552567,
+      "hour_TV": 0.04870380221508648,
+      "gen_missing_rate": 0.05062406226344108,
+      "gen_gaps": 413737
+     },
+     "B7_1": false,
+     "obs_hour_missing_rate": [
+      0.0467,
+      0.043,
+      0.0404,
+      0.0373,
+      0.0356,
+      0.0385,
+      0.0446,
+      0.0513,
+      0.0556,
+      0.0549,
+      0.0525,
+      0.0494,
+      0.0478,
+      0.0465,
+      0.0476,
+      0.0479,
+      0.0483,
+      0.0498,
+      0.0518,
+      0.0559,
+      0.0587,
+      0.0556,
+      0.0514,
+      0.0486
+     ]
+    }
+   }
+  },
+  "latent_lifestyle": {
+   "status": "MEAL_VOLUME_AXIS_ONLY__CROSS_DOMAIN_LATENT_NOT_SUPPORTED",
+   "note": "B8.1 passes mechanically but factor loads 0.97 on meal count; activity loads 0.04 and sleep 0.12, so no cross-signal lifestyle variable is supported",
+   "result": {
+    "bars_sha": "c544118acb0a96290a66133b8010a015860cb829a455a0c074fdc23a500b68bc",
+    "meals_only": {
+     "features": [
+      "n",
+      "Lmean",
+      "first",
+      "last"
+     ],
+     "n_train_days": 190865,
+     "n_val_days": 90658,
+     "n_train_patients": 727,
+     "n_val_patients": 323,
+     "ll_diag": -5.668615788659211,
+     "corr": [
+      [
+       1.0,
+       -0.296,
+       -0.353,
+       0.422
+      ],
+      [
+       -0.296,
+       1.0,
+       0.079,
+       -0.085
+      ],
+      [
+       -0.353,
+       0.079,
+       1.0,
+       0.067
+      ],
+      [
+       0.422,
+       -0.085,
+       0.067,
+       1.0
+      ]
+     ],
+     "ll_full_cov_upper": -5.399096149558118,
+     "k1": {
+      "ll": -5.442349789218408,
+      "gain_nats_per_day": 0.22626599944080272,
+      "variance_explained_share": 0.34456232110074736,
+      "loadings": [
+       [
+        0.994,
+        -0.296,
+        -0.353,
+        0.422
+       ]
+      ],
+      "factor1_lag1": 0.20177754370045908,
+      "factor1_lag1_ci": [
+       0.1872114994739367,
+       0.2157925332982114
+      ]
+     },
+     "k2": {
+      "ll": -5.399685601657578,
+      "gain_nats_per_day": 0.26893018700163296,
+      "variance_explained_share": 0.5218065084402697,
+      "loadings": [
+       [
+        0.979,
+        -0.295,
+        -0.338,
+        0.483
+       ],
+       [
+        0.069,
+        -0.071,
+        -0.298,
+        -0.771
+       ]
+      ],
+      "factor1_lag1": 0.19924662812344587,
+      "factor1_lag1_ci": [
+       0.18487440145859838,
+       0.21295703301277372
+      ]
+     },
+     "B8_1_meals_only": true,
+     "note": "features are partly mechanically related (count<->size), so factor 1 here is mostly an intake-volume axis, not lifestyle"
+    },
+    "coobserved": {
+     "meals+activity": {
+      "n_patients": 26,
+      "n_days": 1745,
+      "features": [
+       "n",
+       "Lmean",
+       "first",
+       "last",
+       "active_min"
+      ],
+      "ll_diag": -7.057167840670023,
+      "ll_k1": -6.8189067627526265,
+      "ll_full": -6.7925439797354885,
+      "gain_k1_nats_per_day": 0.23826107791739826,
+      "variance_explained_share": 0.2812872408246878,
+      "loadings": {
+       "n": 0.973,
+       "Lmean": -0.371,
+       "first": -0.343,
+       "last": 0.45,
+       "active_min": 0.035
+      },
+      "factor_lag1": [
+       0.19354113996260805,
+       0.13291254210814038,
+       0.24417613462918009
+      ],
+      "B8_1": true
+     },
+     "meals+activity+sleep": {
+      "n_patients": 14,
+      "n_days": 898,
+      "features": [
+       "n",
+       "Lmean",
+       "first",
+       "last",
+       "active_min",
+       "total_h",
+       "bed"
+      ],
+      "ll_diag": -9.877577325846604,
+      "ll_k1": -9.671004594837004,
+      "ll_full": -9.43862622179115,
+      "gain_k1_nats_per_day": 0.20657273100960039,
+      "variance_explained_share": 0.19617392175033627,
+      "loadings": {
+       "n": 0.962,
+       "Lmean": -0.362,
+       "first": -0.318,
+       "last": 0.434,
+       "active_min": 0.11,
+       "total_h": -0.119,
+       "bed": -0.007
+      },
+      "factor_lag1": [
+       0.2126231666490611,
+       0.1084709025090541,
+       0.31286108467271173
+      ],
+      "B8_1": true
+     }
+    }
+   }
+  }
+ },
+ "variability_gap_measurement": {
+  "n_seeds": 40,
+  "bars_sha": "c544118acb0a96290a66133b8010a015860cb829a455a0c074fdc23a500b68bc",
+  "builtin": {
+   "mean_median": {
+    "TAR180": [
+     0.12432053538214002,
+     0.13041289023162134
+    ],
+    "TAR250": [
+     0.020226925248345868,
+     0.008177876600509594
+    ],
+    "TBR54": [
+     6.260956674179814e-06,
+     0.0
+    ],
+    "TBR70": [
+     0.0016334770983997705,
+     0.0
+    ],
+    "TIR": [
+     0.8740459875194603,
+     0.8695871097683787
+    ],
+    "any_tbr": [
+     0.3,
+     0.0
+    ],
+    "cv": [
+     0.28007025607407854,
+     0.2753553908013061
+    ],
+    "mean": [
+     132.37816018388224,
+     130.66663826832672
+    ],
+    "n_obs": [
+     3982.1,
+     3986.5
+    ],
+    "sensor_coverage_frac": [
+     0.987624007936508,
+     0.9887152777777778
+    ]
+   },
+   "wall_s": 36.0
+  },
+  "phaseA_fitted": {
+   "mean_median": {
+    "TAR180": [
+     0.07750004114812006,
+     0.06532680308941553
+    ],
+    "TAR250": [
+     0.012138688783628305,
+     0.003128006012024048
+    ],
+    "TBR54": [
+     0.0002688502218750414,
+     0.0
+    ],
+    "TBR70": [
+     0.0023049645408832024,
+     0.0
+    ],
+    "TIR": [
+     0.9201949943109968,
+     0.9346731969105845
+    ],
+    "any_tbr": [
+     0.325,
+     0.0
+    ],
+    "cv": [
+     0.22538958798850786,
+     0.2114455626549312
+    ],
+    "mean": [
+     129.71685231471218,
+     128.41309986375336
+    ],
+    "n_obs": [
+     3982.1,
+     3986.5
+    ],
+    "sensor_coverage_frac": [
+     0.987624007936508,
+     0.9887152777777778
+    ]
+   },
+   "wall_s": 21.0
+  },
+  "B5_fitted": {
+   "mean_median": {
+    "TAR180": [
+     0.05890659281906664,
+     0.05161439136689257
+    ],
+    "TAR250": [
+     0.005852658972362148,
+     0.0006293910737426326
+    ],
+    "TBR54": [
+     0.0001139528994682198,
+     0.0
+    ],
+    "TBR70": [
+     0.001547089216725868,
+     0.0
+    ],
+    "TIR": [
+     0.9395463179642075,
+     0.9453164723359145
+    ],
+    "any_tbr": [
+     0.225,
+     0.0
+    ],
+    "cv": [
+     0.20580985895142812,
+     0.20201106892613852
+    ],
+    "mean": [
+     128.35494291723757,
+     128.39344375567578
+    ],
+    "n_obs": [
+     3982.1,
+     3986.5
+    ],
+    "sensor_coverage_frac": [
+     0.987624007936508,
+     0.9887152777777778
+    ]
+   },
+   "wall_s": 21.8
+  },
+  "keys_seen": [
+   "TAR180",
+   "TAR250",
+   "TBR54",
+   "TBR70",
+   "TIR",
+   "any_tbr",
+   "cv",
+   "mean",
+   "n_obs",
+   "sensor_coverage_frac"
+  ]
+ }
+}

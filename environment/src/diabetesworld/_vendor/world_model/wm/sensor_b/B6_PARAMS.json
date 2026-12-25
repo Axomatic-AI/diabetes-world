@@ -1,0 +1,172 @@
+{
+ "artifact": {
+  "content_digest": "a65479c610780e7c58f1b5013574c24659dee9d31ca745902b8a412c0df1ae7e",
+  "file_sha256": "dc92389cf7a6921be75ab9a5ec6f6463b1e71c3181ee5ea9b5251ead7f82bebe",
+  "fit_patient_ids_sha256": "e9d341f39458666be2abcba1d90927a9af1967dee3ab35876c25fddd2748bb65",
+  "fit_split": "train",
+  "path": "release/wm/sensor_b/artifacts/sensor_b_v1.json",
+  "version": "wm.sensor_b.v1"
+ },
+ "component": "sensor",
+ "default_profile": "pooled_5min",
+ "env_integration": {
+  "class": "wm.sensor_b.sensor_env.SensorEnv",
+  "default": "OFF (builtin)",
+  "env_edit": "none; subclass, no module patching; checkpoint section 'sensor_b' refuses cross-model restore; fork returns SensorEnv",
+  "factory": "wm.sensor_b.sensor_env.make_env(sensor='empirical', profile=...)"
+ },
+ "hook": "apply_observation_via_SensorEnv_subclass",
+ "known_gaps": [
+  "TBR/CV gap lies in the physiology/behaviour, not the sensor",
+  "per-patient sensor variation not modelled"
+ ],
+ "lane": "B6",
+ "parameter_status": {
+  "assumed": {
+   "bias_a/b_for_5min_profiles": 0.0,
+   "pooled_5min.ar_sd_frac": 0.07,
+   "pooled_5min.session_bias_sd_frac": 0.03,
+   "start_age_h": 96.0
+  },
+  "calibrated_not_identified": {
+   "ar_rho": {
+    "meter_anchored": 0.98,
+    "pooled_5min": 0.95
+   },
+   "degeneracy": "(ar_rho, ar_sd_frac, white scale) lie on a ridge: roughness fixes a combination, not each term. 5-min error autocorrelation could NOT be identified from pairs (79 pair-of-pairs at lag<=60 min from 30 patients < 100 bar; correlation 0.47-0.51 at 1-4 h with no decay = constant per-patient bias).",
+   "how": "grid over (rho, white scale) minimising level-weighted relative error of 2nd-difference roughness vs real TRAIN pooled 5-min data, evaluated through the env",
+   "white_scale": {
+    "meter_anchored": 0.5,
+    "pooled_5min": 0.5
+   }
+  },
+  "measured": [
+   "p_gap_start",
+   "gap_len_q_ticks (heavy-tailed empirical inverse CDF)",
+   "tod_mult",
+   "age_gap_mult",
+   "age_noise_mult",
+   "white_sd_a/b affine shape (upper bound)",
+   "min_mgdl/max_mgdl",
+   "quantisation to integer mg/dL"
+  ],
+  "measured_device_specific": {
+   "meter_anchored.bias_a/b": [
+    15.886,
+    -0.1815
+   ],
+   "meter_anchored.session_bias_sd_frac": 0.1086,
+   "note": "from shanghai capillary pairs (Libre-like 15-min, device label not in data); do not apply to Dexcom-type sensors"
+  },
+  "measured_with_assumption": {
+   "meter_anchored.ar_sd_frac": {
+    "assumption": "reference meter relative sd = 5% (outside the data)",
+    "value": 0.1159
+   }
+  }
+ },
+ "per_parameter_provenance": {
+  "age_gap_mult/age_noise_mult": {
+   "note": "age = time since last >=90 min break; warm-up/restart signature, session start detection is inferred not labelled",
+   "status": "measured"
+  },
+  "ar_rho": {
+   "note": "5-min error autocorrelation NOT identifiable from meter pairs (P2 bar not met); rho and white scale are set by matching real TRAIN pooled 2nd-difference roughness by level through the env (calibration.json); rho/ar_sd/white are degenerate along a ridge",
+   "status": "CALIBRATED (not identified)"
+  },
+  "ar_sd_frac": {
+   "note": "within-patient rel sd vs meter minus ASSUMED 5% meter sd",
+   "status": "pooled_5min: ASSUMED 0.07; meter_anchored: measured_with_assumption"
+  },
+  "bias_a/b": {
+   "note": "no train-split pair source exists for 5-min Dexcom-type sensors",
+   "status": "measured for Libre-like 15-min device only; ASSUMED 0 elsewhere"
+  },
+  "gap_len_q_ticks": {
+   "note": "empirical inverse CDF, heavy tail; replaces geometric/exponential",
+   "status": "measured"
+  },
+  "min/max_mgdl": {
+   "note": "readings saturate at exactly 40/400 in DCLP3/DCLP5/PEDAP/azt1d/hupa (Dexcom-type); other groups differ slightly",
+   "status": "measured"
+  },
+  "p_gap_start": {
+   "n": "459 train patients, 11 5-min groups",
+   "status": "measured"
+  },
+  "session_bias_sd_frac": {
+   "note": "between-patient bias sd of CGM-meter rel error (shanghai, 76 pts with >=10 pairs); sensor-session vs patient not separable",
+   "status": "pooled_5min: ASSUMED 0.03; meter_anchored: measured"
+  },
+  "start_age_h": {
+   "note": "episode begins mid-session (96 h); warm-up arises only after in-episode breaks",
+   "status": "ASSUMED"
+  },
+  "tod_mult": {
+   "note": "clock = published local timestamps; env assumes episode starts at start_hour (default 0)",
+   "status": "measured"
+  },
+  "white_sd_a/b": {
+   "note": "affine form of sd(second difference)/sqrt6 vs level (measured), multiplied by the roughness-calibrated scale; INCLUDES real physiological curvature and any correlated error, so is an upper bound on white noise; variogram nugget indistinguishable from 0",
+   "status": "measured_upper_bound x calibrated scale"
+  }
+ },
+ "profiles": [
+  "azt1d@5",
+  "brist1d@5",
+  "cgmacros:dexcom@5",
+  "hupa_ucm@5",
+  "metabonet:CTR3@5",
+  "metabonet:DCLP3@5",
+  "metabonet:DCLP5@5",
+  "metabonet:IOBP2@5",
+  "metabonet:Loop@5",
+  "metabonet:PEDAP@5",
+  "pooled_5min",
+  "pooled_5min+meter_anchored_libre_like",
+  "uc_ht_t1dm@5"
+ ],
+ "schema_version": "wm.b6.params.v1",
+ "status": "DEVELOPMENT_ONLY",
+ "status_reason": "observation process fitted on train patients only; error vs truth (bias, AR) is NOT identified for 5-min Dexcom-type sensors; negative result: does not change latent G, so cannot restore hypoglycaemia",
+ "support": {
+  "cgm_cadence_min": 5,
+  "fit_sources": [
+   "azt1d@5",
+   "brist1d@5",
+   "cgmacros:dexcom@5",
+   "hupa_ucm@5",
+   "metabonet:CTR3@5",
+   "metabonet:DCLP3@5",
+   "metabonet:DCLP5@5",
+   "metabonet:IOBP2@5",
+   "metabonet:Loop@5",
+   "metabonet:PEDAP@5",
+   "uc_ht_t1dm@5"
+  ],
+  "n_gaps": 150882,
+  "n_train_patients_pooled": 459,
+  "negative_result": "H1: sensor layers move observed CV by <=0.007 (bar 0.06) and latent TBR70 is 0.000; a sensor cannot change latent G",
+  "not_supported": [
+   "bias vs truth for 5-min Dexcom-type devices (no train-split pair source; d1namo/ddatswhr are test-locked)",
+   "5-min error autocorrelation",
+   "per-patient sensor heterogeneity (present in data, not modelled: pooled hazard gives ~2x gaps/day vs median patient)",
+   "any effect on latent glucose or reward"
+  ],
+  "paired_observations": {
+   "below_70": {
+    "n_pairs": 37,
+    "n_patients": 15,
+    "status": "INSUFFICIENT (<500 bar); indicative CGM-meter bias +8.3 mg/dL"
+   },
+   "n_pairs": 4018,
+   "n_patients": 98,
+   "source": "shanghai capillary vs CGM (train)"
+  },
+  "validation": {
+   "median_gap_min": "5 vs 5 (pass)",
+   "missing_fraction_sim_vs_val": "0.039 vs 0.057 (-31%, FAIL pre-committed +-25%)",
+   "roughness_ratio": 1.13
+  }
+ }
+}

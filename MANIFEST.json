@@ -1,0 +1,2038 @@
+{
+ "schema": "diabetes-world.public-tree.2",
+ "with": [],
+ "source": {
+  "commit": "3fff7c098c9a9477afd416bf45e9cafc6a95ee68",
+  "uncommitted_changes": false
+ },
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 255,
+   "sha256": "63e7a626f424de8bcb795879043083e7dbb55ecaa4b041db6815b00096139d19",
+   "source_path": "publishing/github/gitattributes"
+  },
+  {
+   "path": ".gitignore",
+   "bytes": 174,
+   "sha256": "c9415cf5afb9d795bf9243976976f21c36c33ed4c1db02be12dce43456c266d1",
+   "source_path": "publishing/github/gitignore"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "bytes": 1415,
+   "sha256": "73ec60f1f2ebf069532641341b685a6f79e8fa6050537f89681617386c1e0424",
+   "source_path": "publishing/github/CHANGELOG.md"
+  },
+  {
+   "path": "CONTRIBUTING.md",
+   "bytes": 359,
+   "sha256": "43acf3969f1b8114665504f6f0d404c9afde2555053ff2ba2de9eed70a76a504",
+   "source_path": "publishing/github/CONTRIBUTING.md"
+  },
+  {
+   "path": "README.md",
+   "bytes": 8060,
+   "sha256": "d82f797fd1a266f955c95f881e3bcd09a28eba7e6631992be48bd607d1b99edf",
+   "source_path": "publishing/github/README.md"
+  },
+  {
+   "path": "SECURITY.md",
+   "bytes": 424,
+   "sha256": "b0fcbe367d8937b5d12084cc19daf2bb6577ee18291dd1080a75d6fb9488445c",
+   "source_path": "publishing/github/SECURITY.md"
+  },
+  {
+   "path": "docs/assets/banner.png",
+   "bytes": 90625,
+   "sha256": "1187b4444bd7be8371702b9298fc251a234dd1779b33b5051e8f12f9a6b82569",
+   "source_path": "publishing/brand/github-social-preview.png"
+  },
+  {
+   "path": "docs/assets/data_banner.png",
+   "bytes": 79146,
+   "sha256": "f69fb43408e3a625c88a80402f263455784c40248974e4371187bafdf45f673e",
+   "source_path": "publishing/brand/social-data.png"
+  },
+  {
+   "path": "docs/assets/ward_banner.png",
+   "bytes": 80512,
+   "sha256": "ef8c583c72b886b5002507de748e2b764da7849570edd0483209fe6358026b1f",
+   "source_path": "publishing/brand/social-ward.png"
+  },
+  {
+   "path": "docs/assets/ward_episode.png",
+   "bytes": 100051,
+   "sha256": "c4f50396a8586c43b6e69fd42cc2b487c12349731d35e474c6155fb3949130f4",
+   "source_path": "publishing/brand/ward-episode.png"
+  },
+  {
+   "path": "docs/assets/ward_scores.png",
+   "bytes": 117321,
+   "sha256": "dbc96e8d45576c996c96fdb1b82fca50d8c4e28438f112d6ac1360e489fc2165",
+   "source_path": "ward/hf/figures/ward_scores.png"
+  },
+  {
+   "path": "docs/assets/ward_scores_historical.png",
+   "bytes": 118541,
+   "sha256": "cedf6ce4a123b16eec4c87c84eb37bb2c7025cd1011f0fe5d67fbe8de4915463",
+   "source_path": "ward/hf/figures/ward_scores_historical.png"
+  },
+  {
+   "path": "environment/.dockerignore",
+   "bytes": 348,
+   "sha256": "35a8f1eda576b7ad0fa03b5f29d9f571631632ea15802596f5f318e8c1578fdd",
+   "source_path": "environment/.dockerignore"
+  },
+  {
+   "path": "environment/CHANGELOG.md",
+   "bytes": 1983,
+   "sha256": "be12006374e6768205556f5cbee8611769b5a623d76543bd4858ad9fc6cba172",
+   "source_path": "environment/CHANGELOG.md"
+  },
+  {
+   "path": "environment/MANIFEST.in",
+   "bytes": 522,
+   "sha256": "c605aba84291244080eb783c38a6883ae376afaf68f54cf5fe8425e2e5225656",
+   "source_path": "environment/MANIFEST.in"
+  },
+  {
+   "path": "environment/README.md",
+   "bytes": 5718,
+   "sha256": "3be032663e631a2548f99470ea2224b3c6c5aa079723b89dbf0218b7a7d133b1",
+   "source_path": "environment/README.md"
+  },
+  {
+   "path": "environment/compose.yaml",
+   "bytes": 603,
+   "sha256": "32400faddf6255a8c7a86e745c5b639725adddc47cfc0a3503389b7c0cbdb913",
+   "source_path": "environment/compose.yaml"
+  },
+  {
+   "path": "environment/docker/Dockerfile",
+   "bytes": 2634,
+   "sha256": "f3b5ef0b261ca6d9ebefc3bf563a2869900d3a423cb8cfc026c42a849f518195",
+   "source_path": "environment/docker/Dockerfile"
+  },
+  {
+   "path": "environment/docker/build-requirements.in",
+   "bytes": 46,
+   "sha256": "e86fca68c5bb691b4a23df1b19256ffbcdea98a14cc94658322a70de53221ddb",
+   "source_path": "environment/docker/build-requirements.in"
+  },
+  {
+   "path": "environment/docker/build-requirements.lock",
+   "bytes": 844,
+   "sha256": "5e0a1f711b22c801e0f4ea549043d4d8cf30fbb0367f8b8d8f7f161962ba8a75",
+   "source_path": "environment/docker/build-requirements.lock"
+  },
+  {
+   "path": "environment/docker/requirements.in",
+   "bytes": 282,
+   "sha256": "339bfb51e8512125e3636c989bb01086f232078cbc6f87fe289671a139cdbb2e",
+   "source_path": "environment/docker/requirements.in"
+  },
+  {
+   "path": "environment/docker/requirements.lock",
+   "bytes": 18965,
+   "sha256": "cf4791449e830da5b37257929697a4c748caee05a0b8d32882bfd80150acd8c7",
+   "source_path": "environment/docker/requirements.lock"
+  },
+  {
+   "path": "environment/docs/ADAPTERS.md",
+   "bytes": 4282,
+   "sha256": "c6526129774957b7de79c71314b3008fc5d8f94fbdb6462952409eb4a24915c7",
+   "source_path": "environment/docs/ADAPTERS.md"
+  },
+  {
+   "path": "environment/docs/CASE_LIBRARY.md",
+   "bytes": 11557,
+   "sha256": "0da8e8e8b291c557e8192baa946cbdab998fb09f2bad7387dbcb0d5d72c31f7a",
+   "source_path": "environment/docs/CASE_LIBRARY.md"
+  },
+  {
+   "path": "environment/docs/DOCKER.md",
+   "bytes": 2862,
+   "sha256": "0ed491d4035eb0823adc58d564a5a0fad63f10a0728fd197d6c54c54134fa7c2",
+   "source_path": "environment/docs/DOCKER.md"
+  },
+  {
+   "path": "environment/docs/ENVIRONMENT_SPEC.md",
+   "bytes": 20672,
+   "sha256": "1e78602a25d4e792876a5f0a32dcd979240689e3545a8aac28f4236fed214ccb",
+   "source_path": "environment/docs/ENVIRONMENT_SPEC.md"
+  },
+  {
+   "path": "environment/docs/INSTALL.md",
+   "bytes": 5688,
+   "sha256": "b22edcb74f94fa31da5ed6ceb6598fa330d8208d8a5fd18cc7a0df109c9ca730",
+   "source_path": "environment/docs/INSTALL.md"
+  },
+  {
+   "path": "environment/docs/LIMITATIONS.md",
+   "bytes": 7362,
+   "sha256": "3de171594f407aa7c2e8e34ff97a4c2293fec53711ed5a84321f379ed2509140",
+   "source_path": "environment/docs/LIMITATIONS.md"
+  },
+  {
+   "path": "environment/docs/PERFORMANCE.md",
+   "bytes": 1342,
+   "sha256": "4639d59382bcb3baf71c21e8491b226446b313f9e105fb4394f656b7b74cf5ca",
+   "source_path": "environment/docs/PERFORMANCE.md"
+  },
+  {
+   "path": "environment/docs/PLAYGROUND.md",
+   "bytes": 4160,
+   "sha256": "34798063d121b8c3eb316be68ab07d3d02a07a87ab95c79facdc3a7d94459bf0",
+   "source_path": "environment/docs/PLAYGROUND.md"
+  },
+  {
+   "path": "environment/docs/QUICKSTART.md",
+   "bytes": 4741,
+   "sha256": "d8234dedf1e9ce50194a0aa0f19f22254bccb91a79b887c3aa74c9da72fad391",
+   "source_path": "environment/docs/QUICKSTART.md"
+  },
+  {
+   "path": "environment/docs/REPRODUCIBILITY.md",
+   "bytes": 5648,
+   "sha256": "47f828300f63688e2f094661b8218d98b410f6c493f90e320eaf779695894788",
+   "source_path": "environment/docs/REPRODUCIBILITY.md"
+  },
+  {
+   "path": "environment/docs/SDK_REFERENCE.md",
+   "bytes": 15412,
+   "sha256": "ba4692247d0e69b73d1690a453b2f75c037b73dba48275ad7c972054ccbc8bc3",
+   "source_path": "environment/docs/SDK_REFERENCE.md"
+  },
+  {
+   "path": "environment/docs/TESTING.md",
+   "bytes": 1659,
+   "sha256": "5372dd0fa7ee53e051854db7cb234829107a85746bd432f0edc0dcf6211d535f",
+   "source_path": "environment/docs/TESTING.md"
+  },
+  {
+   "path": "environment/docs/TROUBLESHOOTING.md",
+   "bytes": 2731,
+   "sha256": "d575a538515fbed8bbd8c7f67067e5bb8cd2673e3acbda66358108e593e93369",
+   "source_path": "environment/docs/TROUBLESHOOTING.md"
+  },
+  {
+   "path": "environment/docs/schemas/observation.schema.json",
+   "bytes": 9741,
+   "sha256": "ee9946c9a052b399963b50a533c60842e6f930e8008daf1f5cfc69059ae87f9c",
+   "source_path": "environment/docs/schemas/observation.schema.json"
+  },
+  {
+   "path": "environment/docs/schemas/patient_info.schema.json",
+   "bytes": 975,
+   "sha256": "85fa71e321d2944538784cf7c599ae37b770ef426d6328bf885c0933102fc4af",
+   "source_path": "environment/docs/schemas/patient_info.schema.json"
+  },
+  {
+   "path": "environment/docs/schemas/patient_report.schema.json",
+   "bytes": 13552,
+   "sha256": "d806a51cb2da21b0048bf7533d9732f06ffd98a665d01f9c8aaad8f9ae024fe3",
+   "source_path": "environment/docs/schemas/patient_report.schema.json"
+  },
+  {
+   "path": "environment/docs/schemas/status.schema.json",
+   "bytes": 1926,
+   "sha256": "13b19b0d2d72643a35ef6499725b045f445e98b45b1622aae468356ba39eed58",
+   "source_path": "environment/docs/schemas/status.schema.json"
+  },
+  {
+   "path": "environment/docs/schemas/step_result.schema.json",
+   "bytes": 16856,
+   "sha256": "5e75c383ce615f20f5948512bf36ab46e725961caed5e918561bb1fb57760534",
+   "source_path": "environment/docs/schemas/step_result.schema.json"
+  },
+  {
+   "path": "environment/docs/schemas/trajectory.schema.json",
+   "bytes": 30965,
+   "sha256": "9aee76695fa3e9dcda95ffd1dc9e1d57b6baad927a75ed84771a9d7ac6882afc",
+   "source_path": "environment/docs/schemas/trajectory.schema.json"
+  },
+  {
+   "path": "environment/docs/screenshots/01-patient-library.png",
+   "bytes": 155049,
+   "sha256": "ddecacd71ad59ba059116bb77aaba0c0bdcb200b267aa51b4aa1f247214425d6",
+   "source_path": "environment/docs/screenshots/01-patient-library.png"
+  },
+  {
+   "path": "environment/docs/screenshots/02-patient-report-lab.png",
+   "bytes": 99703,
+   "sha256": "67ffc322ab01249cb45894fdf4231ebc8238fbce0edc9c3c0ea16953115f2fd9",
+   "source_path": "environment/docs/screenshots/02-patient-report-lab.png"
+  },
+  {
+   "path": "environment/docs/screenshots/03-diagnosis-feedback.png",
+   "bytes": 127980,
+   "sha256": "c8b97c7d493bec0c06a63ef7057ed1bebfb54c2e150d9bd8d2fce5c17e296002",
+   "source_path": "environment/docs/screenshots/03-diagnosis-feedback.png"
+  },
+  {
+   "path": "environment/docs/screenshots/04-assessment-complete.png",
+   "bytes": 105126,
+   "sha256": "a6118777254d5e987f741bd9223ddd2023ef8c465f22c73be40d78ae0f6eca43",
+   "source_path": "environment/docs/screenshots/04-assessment-complete.png"
+  },
+  {
+   "path": "environment/docs/screenshots/05-supplied-report.png",
+   "bytes": 119545,
+   "sha256": "6ba0447475fc32d6f7422bb3a8d8b31ccac2c9bed56729fd6fe9b912c35c227e",
+   "source_path": "environment/docs/screenshots/05-supplied-report.png"
+  },
+  {
+   "path": "environment/docs/screenshots/06-treatment.png",
+   "bytes": 183226,
+   "sha256": "b4deec88b1264ba263762e2a22226aaa4e32289e618efe182896b5047cdea26a",
+   "source_path": "environment/docs/screenshots/06-treatment.png"
+  },
+  {
+   "path": "environment/docs/screenshots/07-what-if.png",
+   "bytes": 170669,
+   "sha256": "43ab1d3fbc695d00eb4e36da8c28e96799dc0e93dd9fe608112ec78d68440f4e",
+   "source_path": "environment/docs/screenshots/07-what-if.png"
+  },
+  {
+   "path": "environment/docs/screenshots/08-saved-cases.png",
+   "bytes": 192420,
+   "sha256": "fb9ed8a19a20e893f64d4fd7d8964061d6d471b43e78808d9c8448b14b22e306",
+   "source_path": "environment/docs/screenshots/08-saved-cases.png"
+  },
+  {
+   "path": "environment/docs/screenshots/09-final-review.png",
+   "bytes": 182112,
+   "sha256": "0193b41adc78841486b8346f09bb4bddb5e717ca9d18a2827d24ab90a625032b",
+   "source_path": "environment/docs/screenshots/09-final-review.png"
+  },
+  {
+   "path": "environment/docs/screenshots/10-group-of-patients.png",
+   "bytes": 137281,
+   "sha256": "7b86494f342872b53f42215584a1c5f645c1208442a24b8669c402c414dd794b",
+   "source_path": "environment/docs/screenshots/10-group-of-patients.png"
+  },
+  {
+   "path": "environment/examples/01_first_patient.py",
+   "bytes": 1726,
+   "sha256": "e16e3922ac2d439988225b7035568d7251128c84cf16b962f5816f2d95842a6f",
+   "source_path": "environment/examples/01_first_patient.py"
+  },
+  {
+   "path": "environment/examples/02_inspect_observations.py",
+   "bytes": 1959,
+   "sha256": "5fa1155040a41b642e7c3f75810f2ef765c2d65f70309a4e66eb9f893adf681b",
+   "source_path": "environment/examples/02_inspect_observations.py"
+  },
+  {
+   "path": "environment/examples/03_full_14_day_simulation.py",
+   "bytes": 1480,
+   "sha256": "85ac2179b2501e55ab45513467866e472c52abaaf16c5dec1e12b69b94462f3c",
+   "source_path": "environment/examples/03_full_14_day_simulation.py"
+  },
+  {
+   "path": "environment/examples/04_compare_two_policies.py",
+   "bytes": 1545,
+   "sha256": "f4e1baaf2b087d369fdb0e5682756aa57c9d5bdf41ac197017fc3aa3c169cf74",
+   "source_path": "environment/examples/04_compare_two_policies.py"
+  },
+  {
+   "path": "environment/examples/05_fork_and_replay.py",
+   "bytes": 1626,
+   "sha256": "dc3deb0b1ee50eb121825a41a2dfe6cf8d61d0a4d8f259a944d955aac505ecc2",
+   "source_path": "environment/examples/05_fork_and_replay.py"
+  },
+  {
+   "path": "environment/examples/06_scripted_agent.py",
+   "bytes": 2191,
+   "sha256": "0e76cb1fabd353f5958bb5e95ac95e07e41981f35178b2df4bb6b7b60df208c8",
+   "source_path": "environment/examples/06_scripted_agent.py"
+  },
+  {
+   "path": "environment/examples/README.md",
+   "bytes": 7057,
+   "sha256": "f4f33b105ec123b152e5edeeec1f03240ada01c8ca0a4c63491a9aa9c8d6eeda",
+   "source_path": "environment/examples/README.md"
+  },
+  {
+   "path": "environment/pyproject.toml",
+   "bytes": 1577,
+   "sha256": "4d3ed58fe96dc2aa046c567021f7d0e9da83348a0b05104a8b8e3cf237494397",
+   "source_path": "environment/pyproject.toml"
+  },
+  {
+   "path": "environment/scripts/native-start.ps1",
+   "bytes": 2852,
+   "sha256": "fae1213e25277208ab2ca7ae5cf02c206ee3f3a22ec2075d9512745024c39f2c",
+   "source_path": "environment/scripts/native-start.ps1"
+  },
+  {
+   "path": "environment/scripts/native-start.sh",
+   "bytes": 1360,
+   "sha256": "774de8a5756f3dafd2e30ee1ceb9fc705dcc0bd6374263ec396a1e020444d9bc",
+   "source_path": "environment/scripts/native-start.sh"
+  },
+  {
+   "path": "environment/scripts/start.ps1",
+   "bytes": 2141,
+   "sha256": "6da0380c5c49f86a5a91659852f320535138c1b322edfd42c9c05cdc4e63106f",
+   "source_path": "environment/scripts/start.ps1"
+  },
+  {
+   "path": "environment/scripts/start.sh",
+   "bytes": 1468,
+   "sha256": "c6e87373d925bedab19bccbc3269d349335a8fe18d40c894a0a0de897c03ac40",
+   "source_path": "environment/scripts/start.sh"
+  },
+  {
+   "path": "environment/scripts/stop.ps1",
+   "bytes": 227,
+   "sha256": "7ce4862a99ad3ef92681ff86f7412e0c5bc0740500f0932a361e1fe4d83fdb9d",
+   "source_path": "environment/scripts/stop.ps1"
+  },
+  {
+   "path": "environment/scripts/stop.sh",
+   "bytes": 185,
+   "sha256": "aa3a846e000830842485d0f3ae6d9047ea074eb8a3cca0816a69e5c2c55d85b5",
+   "source_path": "environment/scripts/stop.sh"
+  },
+  {
+   "path": "environment/src/diabetesworld/__init__.py",
+   "bytes": 1525,
+   "sha256": "5f00d0789555dc300c61efc2d53ea53ee964ab1608f3bdadd51fbda37f3623fe",
+   "source_path": "environment/src/diabetesworld/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/__main__.py",
+   "bytes": 65,
+   "sha256": "012a4610a4fe1928a278e8905590fcc317d812c2588abb9bd9cfae4dfe2ff9eb",
+   "source_path": "environment/src/diabetesworld/__main__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_engine.py",
+   "bytes": 5493,
+   "sha256": "3a2a1a5c49a4315411144f249e3dd359632ee35e661763f7968d82d66b044df8",
+   "source_path": "environment/src/diabetesworld/_engine.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/VENDOR_MANIFEST.json",
+   "bytes": 8217,
+   "sha256": "9928bcc0d3b699608947f05c6a355395f38f247a048e15a9ad9a0eaa1cf28a27",
+   "source_path": "environment/src/diabetesworld/_vendor/VENDOR_MANIFEST.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/consumer.py",
+   "bytes": 5583,
+   "sha256": "df54dc161499bd0fd1db721fb9420bdfdb1e3af4559393bc4a00d750b8e5773a",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/consumer.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/loader.py",
+   "bytes": 5849,
+   "sha256": "cbf7c9d4e2586aacae9d6aabf959e055c1bf9f3f4b3c1861d9b5a15902b2b080",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/loader.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/schema.json",
+   "bytes": 7090,
+   "sha256": "9fee6c36af51f4b83d0b2c1b39b6067c68d18b49fcc1a6f4a7739aa35c0235ba",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0_v1_package/world/schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/POLICY.json",
+   "bytes": 1980,
+   "sha256": "2fa5a3177705a7b9a719f8d67750a1bf7cbf7fd296cd0164a118a7437e88b3e8",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/POLICY.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/RELEASE_SHA256SUMS",
+   "bytes": 479,
+   "sha256": "c429245af636869763e9e060d25340933d63cf4a47d8ea7a8912d11d7d3a5c24",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/RELEASE_SHA256SUMS"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/release.env",
+   "bytes": 412,
+   "sha256": "1b8a8b6cdca7f70a6b5b46c16845e8e32d364e0e8488681e4b66825bf2cfc360",
+   "source_path": "environment/src/diabetesworld/_vendor/assets/t0q_package/generator/release.env"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/behaviour_b/B5_PARAMS.json",
+   "bytes": 22529,
+   "sha256": "0843058073a26c54a0e7c4e321f601e0067f0f50e300bc59431c86e2cf5e0e29",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/behaviour_b/B5_PARAMS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/__init__.py",
+   "bytes": 148,
+   "sha256": "87554ee91530031cf67cec8572543c2c94faaab24dd065ec4e9e30a83976364e",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/components.py",
+   "bytes": 9764,
+   "sha256": "13c2207b5f46a2be5442bbdb8b4cbbef645687483884debd1cc1e12f10327435",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/components.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/drive.py",
+   "bytes": 15010,
+   "sha256": "81d772027e76a9c85d76b0840974f9c8fe1896d4ccc8b26992303b0b5c1a5077",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/drive.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/flux/FLUX_PARAMS.json",
+   "bytes": 4478,
+   "sha256": "4e5c5a7bbcc860996b9b06a5362aaaa1a171e69dcf1f88d9c3e4d3a270e3900d",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/flux/FLUX_PARAMS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/flux/FLUX_PARAMS_v6_integrated.json",
+   "bytes": 4260,
+   "sha256": "6e7bf0cf7011b8661d549ad5bdca7b3ce2b2503447cd9f46107f8e0f17ab8be6",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/flux/FLUX_PARAMS_v6_integrated.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/meal.py",
+   "bytes": 7041,
+   "sha256": "88ff6ad7b2107b810d25169d9aa51c006837d6596f9671a068d8655a192d78e0",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/meal.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/unified.py",
+   "bytes": 16831,
+   "sha256": "90dccbd11b9ce7107553679d80167d046b1422885c50e73123e8da421016436d",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/candidate_b/unified.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/__init__.py",
+   "bytes": 647,
+   "sha256": "569e4601f6caebd4a0ba2cd842dc31a38ab9ee1d36faac68c6d0d6945bbd98c4",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/_stub_physio.py",
+   "bytes": 2855,
+   "sha256": "3571227563b03500055817cd86e6448416565d6fd1ab265b9daee9e892c41a12",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/_stub_physio.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/controller.py",
+   "bytes": 1166,
+   "sha256": "11f7f25bc42fbb357bf3f6c02e5bf605bad63d0fc54e818f02fe2dc790caa7e7",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/controller.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/env.py",
+   "bytes": 31482,
+   "sha256": "bb6185aacba353f0a334bb21c517da7f83b6e797860dd63fb06163d119213d41",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/env.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/patient.py",
+   "bytes": 4620,
+   "sha256": "4842229487b94a588e704f9c81e25b08e5cacece1c8e472672b6aed1135f8ebc",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/patient.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/profiles.py",
+   "bytes": 6508,
+   "sha256": "ff94d5e2087012cb5ef469e651274b7759790aa34cfa1d375af513898ccd856e",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/profiles.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/reward.py",
+   "bytes": 2913,
+   "sha256": "852f2442ea038636334f62bbf11517be492914bb440b987b51eb6e8f186f319a",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/reward.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/rng.py",
+   "bytes": 2998,
+   "sha256": "305e224713c296b0c5f26d0dafb717e8d4b70567d0e5edd5d633e1d005b71f9d",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/rng.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/env/sensor.py",
+   "bytes": 2334,
+   "sha256": "997b309fcb22593c45c651ba977a37ba5444e5b92aac55f18e1cb09c38c9a72f",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/env/sensor.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/paths.py",
+   "bytes": 1013,
+   "sha256": "838a4c2dab4f5f2c6e04817ba79be16c164fc16b888ede43f46cbdeee1dd57a4",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/paths.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/personalise/B1_PARAMS.json",
+   "bytes": 5312,
+   "sha256": "4d1c1da94952a89c54e7e467958f437bd961bd7e0ff65cf08c2e1b1c4a3fd129",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/personalise/B1_PARAMS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/__init__.py",
+   "bytes": 738,
+   "sha256": "5212e2a219d54b3eb9d46d58cdb91c3460789b01eb658b38a469546c404f6851",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/engine.py",
+   "bytes": 6754,
+   "sha256": "be687344c183feb6dd71cef8d49ec03ba51b54fe3c4e7d652fbab9abecfa4c4e",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/engine.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/params.py",
+   "bytes": 2580,
+   "sha256": "871294a66714a0333384ff832602ba7ea1265bd0fed03e222a8cce6c34f6e051",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/params.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/state.py",
+   "bytes": 1672,
+   "sha256": "ce100222df277b18b58942a34444eca524a3455f084ccb0f53b623d8073b6280",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/physiology/state.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/residual/B3_PARAMS.json",
+   "bytes": 2853,
+   "sha256": "0962d0643da438bffffc0b36dc78728cf7ecb87d7316764f98fdf587a28dcde8",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/residual/B3_PARAMS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/B6_PARAMS.json",
+   "bytes": 6752,
+   "sha256": "c0f77bc01085844fc34a8feaa58156e4ee31c148ee9130ba0a1035184c0c9dfc",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/B6_PARAMS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/artifacts/sensor_b_v1.json",
+   "bytes": 45402,
+   "sha256": "dc92389cf7a6921be75ab9a5ec6f6463b1e71c3181ee5ea9b5251ead7f82bebe",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/artifacts/sensor_b_v1.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/model.py",
+   "bytes": 5246,
+   "sha256": "47b3b89ca60bd6b6b38cbb4bc6743bc28d9bb099fe3255ae136c0bde038508b7",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/sensor_b/model.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0_adapter/adapter.py",
+   "bytes": 20414,
+   "sha256": "b367e6914a61aba0c9ebc8db9a9097974acb03692b9d187192df27c6b9f7fd34",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0_adapter/adapter.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0_adapter/t0q.py",
+   "bytes": 22622,
+   "sha256": "a1d0f835549798f3be05d3cbbcf4d124493d3be2f1e3a301837c6b8002518a26",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0_adapter/t0q.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/__init__.py",
+   "bytes": 172,
+   "sha256": "e710e6cc5952a5146655eb2ea54e3bb94c87ff94b19c6c2a446731fdb0ff4339",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/audit.py",
+   "bytes": 9132,
+   "sha256": "8b596b6e9bdf0b6ec01dad9128b85e60a21b34237980218260edbe5065c545e1",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/audit.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/experiments.py",
+   "bytes": 23414,
+   "sha256": "370e3bffc6cd3d4d3f389ab998cf0953e1b61b178dc91774835681023012ca3b",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/experiments.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/init.py",
+   "bytes": 6979,
+   "sha256": "587d9f58b31903721f7229e9bff09280861d304643b36f1f7dc29a64bef773fd",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/init.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/sim.py",
+   "bytes": 2423,
+   "sha256": "334320f514f2a707f372f2d20317b8794f833ddcd58a7b682b4691e4413fb5dc",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/t0q_init/sim.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/SCENARIOS.json",
+   "bytes": 41776,
+   "sha256": "e6f597d421557737340d0d343105d1abe73d8b30f066a7df6074f18484339cc6",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/SCENARIOS.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/__init__.py",
+   "bytes": 31,
+   "sha256": "98399c6716bfb0a2d70fd209c010cd281542a7366d66e2c105f3024e29f12585",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/action_audit.py",
+   "bytes": 3652,
+   "sha256": "ab6ec593ef1b7758c6ae91b8a36dcc4b1f580bf27917c1dfe3f19cc9ecbb4a32",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/action_audit.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/api.py",
+   "bytes": 20831,
+   "sha256": "620d040ac0404defd40fec941c326032f902299b009ae12c8c4439da6f42a594",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/api.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/builder.py",
+   "bytes": 20742,
+   "sha256": "62377e2aa052ba2bde16e4300afc1d9cd6206bbfa0962af6f78f8a816a1193b4",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/builder.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/dynamics.py",
+   "bytes": 6413,
+   "sha256": "2f7f39c82395c59a92bfe1443b354eda01c546d18768815dbf74c060f0192d19",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/dynamics.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/personalise.py",
+   "bytes": 6538,
+   "sha256": "83332c55704fc0b5cec99234e784086b9b5b8f1aa80db5f34e5ebb3999970203",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/personalise.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/query.py",
+   "bytes": 7596,
+   "sha256": "370724e1e7227cf9583debf5b9d01bb787ef274a75c388aba7e4fba4944da9e2",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/query.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/report.py",
+   "bytes": 2254,
+   "sha256": "1e26991426b53b41e7d90ea2bc9706bf11d9396a00324e622969b4dd516c65bb",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/report.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/scenarios.py",
+   "bytes": 12932,
+   "sha256": "7b28e1ccc0ea537fc0d737a1d1f8897eed94dba6673ca4402aceff9d7feb4274",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/scenarios.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/source.py",
+   "bytes": 20780,
+   "sha256": "54b802c0c977592e9e7b66c3b433b269cf86a57f55119ac2276af07a16728a5c",
+   "source_path": "environment/src/diabetesworld/_vendor/world_model/wm/v7/source.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/cases.py",
+   "bytes": 5845,
+   "sha256": "54de6ea76814562d7ded728553a7340d567bbf26a84ce81d85744e3357483a50",
+   "source_path": "environment/src/diabetesworld/cases.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/cli.py",
+   "bytes": 9484,
+   "sha256": "47670a4552431edcfe5ee51776a94a40b542719c23de616a918c333bcfbef522",
+   "source_path": "environment/src/diabetesworld/cli.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/MANIFEST.json",
+   "bytes": 8105,
+   "sha256": "cb489a89ea276b18ce4e299c90b0dafecc1832e48bd54ed2e908d14bcfe09bdd",
+   "source_path": "environment/src/diabetesworld/data/cases/MANIFEST.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-001.json",
+   "bytes": 33497,
+   "sha256": "97a2b9b61a7f65959b247342266aa681de2cd8c1bead2a94267345966cbb5a53",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-001.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-002.json",
+   "bytes": 34617,
+   "sha256": "3782317a48bba7bd169cd40c7bd2c3d6c44b0023fb9d67476c35f8c627303431",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-002.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-003.json",
+   "bytes": 37767,
+   "sha256": "2d57a0441066ffac4b4bb33712855d03484120f4a67698de15d4ce51ef42e103",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-003.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-004.json",
+   "bytes": 32738,
+   "sha256": "0800d6a7efd83d5cdcdc19302ee700b6eea6d052be1a8eb7ca0eba2ce4739d03",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-004.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-005.json",
+   "bytes": 32708,
+   "sha256": "83978f738bb9aeba059b9b9eb9942769273376540552d7ce974ebb551a781131",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-005.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-006.json",
+   "bytes": 33652,
+   "sha256": "161c22ca14b56b1fb00f290d4aaef4935e47aeeb9a5d3a01122a0b303bc11cc6",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-006.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-007.json",
+   "bytes": 32841,
+   "sha256": "11baff73441161fe00e18f31273f0c06cc883198dd814b4dfeca4510b8430bab",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-007.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-dx-008.json",
+   "bytes": 32847,
+   "sha256": "9b889aac9c8087488cbe8bbad80b87dacdba58eb2d92b513ce3318726cef04e6",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-dx-008.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-001.json",
+   "bytes": 35877,
+   "sha256": "0b6fc811d4f4c61043c29ab6846ff42f68deaccb3b770b2b15089e59f586ab08",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-001.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-002.json",
+   "bytes": 35854,
+   "sha256": "01e8a73995c72193255e0f3e60f85dcb7fe9e514c7c6d1db6424878553ead67c",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-002.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-003.json",
+   "bytes": 35265,
+   "sha256": "a4b4d1a4007686d1894c6a1364c1f5e0bd6d09de0be31fa95ba63e70af697803",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-003.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-004.json",
+   "bytes": 35889,
+   "sha256": "3e84c9e2fd720f2e9a385c263a9571b82beb08e038c0f442f443c2b4aca193be",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-004.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-005.json",
+   "bytes": 35873,
+   "sha256": "ca93bd584874b8c28d149fd1e3289e351ee345628292de7ae52f04e1eb42feaa",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-005.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-006.json",
+   "bytes": 35245,
+   "sha256": "6095d5c61b287947cbb2fc7d8b35e65342307ac087d4ccbf21482ce0a49cb4be",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-006.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-007.json",
+   "bytes": 35266,
+   "sha256": "36abdbbc5116340c48e05ea27f3c8511ebec4d55be63f84c29d26639d1e63aa1",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-007.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-008.json",
+   "bytes": 35255,
+   "sha256": "1dc31068476a8324ca4ecbb657e57353a65e6efc883515a9ce2b3012723e000c",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-008.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-009.json",
+   "bytes": 35258,
+   "sha256": "a274c07908c3841dac4c78cd8adee96c9a74775061d1fcb7989e4fa5467491bb",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-009.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-010.json",
+   "bytes": 35233,
+   "sha256": "202ed8e899b629f71eeb034db21b858798320321f114ba158afafad33b7b49b6",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-010.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-011.json",
+   "bytes": 35253,
+   "sha256": "e71a2b4591ffd75cb1fc59d708981efd961f52f7e8c067fdef786b38b2a930ac",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-011.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-012.json",
+   "bytes": 35270,
+   "sha256": "111fda19d974ff47e51106b44ab716ed4e48fa9b254764f6ae0f6c20fe5cf22f",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-012.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-013.json",
+   "bytes": 35261,
+   "sha256": "08611498a1d8dee6a5d86e1829cdc4df6e6a0d8fdf10704719bef15ae9935251",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-013.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-014.json",
+   "bytes": 35895,
+   "sha256": "3b64dc6e93ac35b0a038e9e5036369603bf395e97cc2e51ebfb533e440ee455b",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-014.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-015.json",
+   "bytes": 35255,
+   "sha256": "c33ed8ccdd668bfdc4b2e5c8a80c6e06184aaed58bbacaea00f99d2b766f35e0",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-015.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-016.json",
+   "bytes": 35857,
+   "sha256": "1906da16ffa23f938948c906b4553c67619802bf06c19209c2946998a1e33980",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-016.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-017.json",
+   "bytes": 35252,
+   "sha256": "f7a1ecd10a5e23e10c9323025148b50b2efeb2298d0321b6d2b6f14cb8596f4b",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-017.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-018.json",
+   "bytes": 35266,
+   "sha256": "4461ba3f2c4cdc0bf73451b56e7512652c941db28b6097b649eb6a1b3bc5670d",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-018.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-019.json",
+   "bytes": 35268,
+   "sha256": "b46a4821471e224a714ac43e91af7310003928c38d845e8a12557778955b20ea",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-019.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-020.json",
+   "bytes": 35230,
+   "sha256": "1d3a1ca56bc7902b883c84a0b51aed6d7113819328beea2eda3948fcea81ca54",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-020.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-021.json",
+   "bytes": 35222,
+   "sha256": "a14fd5107185efb5ce7e59bc8ef2c0b77b16e2f8cd4fd061871a46d72c995c27",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-021.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-022.json",
+   "bytes": 35261,
+   "sha256": "57b6336ee1520fdcd2c5d958b8e6c40b352ebce52f9c9f5e02ff5e35666b1ba9",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-022.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-023.json",
+   "bytes": 35244,
+   "sha256": "342eb700c199a4d851a9068403459c559aabb47a652d820a9afbbce9e26f8261",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-023.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-024.json",
+   "bytes": 35268,
+   "sha256": "c9c7cf56ec52f00f333501cd93ab8e1fd4435fee4c22287c21d374347b087751",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-024.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-025.json",
+   "bytes": 35249,
+   "sha256": "6afcef70140cfc7bfc64c501b542776b0e54a53fb7c41edb339e891027b26e14",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-025.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-026.json",
+   "bytes": 35254,
+   "sha256": "ada3a9f120a49888c143f8a6d7a18c5c5e615e7086b4a0a006f9e57ef7d47cee",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-026.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-027.json",
+   "bytes": 35345,
+   "sha256": "3aad58e8f74d582e3f209f0be08b2f99eb0339851718886b83b0c098cc1ada30",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-027.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-028.json",
+   "bytes": 35351,
+   "sha256": "cb3176edd4df5b2a35d5ea03591bb997e7e3c99965d16845b056710501edcadd",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-028.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-029.json",
+   "bytes": 35338,
+   "sha256": "f10b12bcfb06182521083551de8d19a4395053f6818cc46e5405c85ce7a1a370",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-029.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-030.json",
+   "bytes": 35351,
+   "sha256": "4ef8d0f0a3b07229129de82716a8cdd2bd15c7c69f9c5ea27d55ba00d0571986",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-030.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-031.json",
+   "bytes": 35347,
+   "sha256": "3a2ee3a744dd2bf08632896b9ad4a7b40fef44a6474ecf11c4ceacb6aaed5155",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-031.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-032.json",
+   "bytes": 35350,
+   "sha256": "15559874563e7025781d9269b3c9be3a62a100e1e7b636307f6ab7c993dd8c3d",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-032.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-033.json",
+   "bytes": 35344,
+   "sha256": "a6b77e98d3ed29ddbe1109374d2b45f46e300e1383e5ea9efe5ee3a9b721cc9f",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-033.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-034.json",
+   "bytes": 35330,
+   "sha256": "17358f2d0831c0ebbf9dddb10bd52e0e3d3c36177f91687d94189c113140acb4",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-034.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-035.json",
+   "bytes": 35951,
+   "sha256": "c0ba1cf25e13d115c733fad2882bf0077a92d97a4c4f0dfa8e394f03b964ea6c",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-035.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-036.json",
+   "bytes": 35354,
+   "sha256": "cd13efaa137fed9553f99a8dca2590e2d4ffc0ba32043b72145a5f65d5dbee99",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-036.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-037.json",
+   "bytes": 35340,
+   "sha256": "9a93230ddea4d87820fb8cb000d5860d088144d06a46e4a953b7282e3b88f854",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-037.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-038.json",
+   "bytes": 35318,
+   "sha256": "6bad8cf8727d55c36c21fa2bf3a06b1b9d31c983eefd763341a00291a0eaf80e",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-038.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-039.json",
+   "bytes": 35321,
+   "sha256": "930cf295ad4d00967506132ab84ed591593ae2b56772d713ce54efbf2f4829f6",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-039.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-040.json",
+   "bytes": 35327,
+   "sha256": "c892686b179ff12585c6fa137ed513b589b5245d4d56a629a6322b24576b52d3",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-040.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-041.json",
+   "bytes": 35347,
+   "sha256": "fc94a653260929e56668bc5bf0eaa5b4f9a663f04101a3cf769eaf8496bdf0f3",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-041.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/data/cases/dw-t1d-042.json",
+   "bytes": 35972,
+   "sha256": "c9fb24df0d0cae87b0ca46391de972da0da4aead84da4a80fbec3ed4881081e0",
+   "source_path": "environment/src/diabetesworld/data/cases/dw-t1d-042.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/env.py",
+   "bytes": 21823,
+   "sha256": "e779346446dde9f0a0dbafcf857892e818392f731f892bd34c92a7b1cfaf484d",
+   "source_path": "environment/src/diabetesworld/env.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/errors.py",
+   "bytes": 873,
+   "sha256": "790ec800d5ec394338ee884b499cee6a243078b5bd5cab855060d83367b7dc3a",
+   "source_path": "environment/src/diabetesworld/errors.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/__init__.py",
+   "bytes": 5686,
+   "sha256": "1b37f70e1c5a67caf1d08bb2550a568bb926b827f57c5cb71082c9c198a7c5cc",
+   "source_path": "environment/src/diabetesworld/playground/__init__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/__main__.py",
+   "bytes": 72,
+   "sha256": "bc9379c6af6098fe40e5b9c1a5a2304b80e02e880ecd4c73f789ca6c1b0c7a93",
+   "source_path": "environment/src/diabetesworld/playground/__main__.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/adapter.py",
+   "bytes": 19093,
+   "sha256": "045db5dd8e4b4eb0f0796d0d6995678d6d70c434b9bad7ae65f609f30555ba72",
+   "source_path": "environment/src/diabetesworld/playground/adapter.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/errors.py",
+   "bytes": 1584,
+   "sha256": "0dc8c2e11f497e9a0f14eca21299e2d41d801cd80715c9a0e6373a1ce5d8bbdf",
+   "source_path": "environment/src/diabetesworld/playground/errors.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/library.py",
+   "bytes": 1247,
+   "sha256": "3301284271c5daea8346e01f7a8911a0c11f6b8cd8dfe294b2ca6e27f9fac5a5",
+   "source_path": "environment/src/diabetesworld/playground/library.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/metrics.py",
+   "bytes": 2571,
+   "sha256": "6b1e1831004d903be46ea50efe6059cf2da861c3c304e807b1efe0f3d82dfce6",
+   "source_path": "environment/src/diabetesworld/playground/metrics.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/present.py",
+   "bytes": 12125,
+   "sha256": "13a8593921d1f5574d2889e515d602771d5bee2efd5d2cb4efb44088e3e78d0a",
+   "source_path": "environment/src/diabetesworld/playground/present.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/schemas.py",
+   "bytes": 19319,
+   "sha256": "5e99dbe7f1e07f6f0df7feace3a393ac58496b56e3d7df6a866c66b72773e8e3",
+   "source_path": "environment/src/diabetesworld/playground/schemas.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/server.py",
+   "bytes": 10630,
+   "sha256": "691bd46970c5a2339121c217687cefd86b5504b1264d8fc7d2bf83c111fa2fc5",
+   "source_path": "environment/src/diabetesworld/playground/server.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/sessions.py",
+   "bytes": 39828,
+   "sha256": "dde5356f824f05a51cdb1cfbecec8764e32fbb432ab47bd5a3dec83730be1021",
+   "source_path": "environment/src/diabetesworld/playground/sessions.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/CaseScreens-CAeaJei1.js",
+   "bytes": 122293,
+   "sha256": "921b4b4370021e1bd1fb493ab94b28523201796c4a4b1d12a44309cabdd45c04",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/CaseScreens-CAeaJei1.js"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/CaseScreens-jcIqWjep.css",
+   "bytes": 22519,
+   "sha256": "2181bcad9f26000f0da86b054ca12074c70ed6ea768b967eded32dee9f4dc1ea",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/CaseScreens-jcIqWjep.css"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/format-CMI3hgEA.js",
+   "bytes": 2826,
+   "sha256": "0b8566d5238a4c765f3456e511579a6c0f252f77e80438171f1488c8807dfdd9",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/format-CMI3hgEA.js"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/index-DAF33fVd.js",
+   "bytes": 180801,
+   "sha256": "1075630e91a7ce2b883cc13d39d13559b361d7cfb4ba47fd7003553497b04f9d",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/index-DAF33fVd.js"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/index-HWpGrxcg.css",
+   "bytes": 20554,
+   "sha256": "f0773500574ed86d1b76694652d58423c639f6f943b425abf420aeb4fb487ea8",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/index-HWpGrxcg.css"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-400-normal-C38fXH4l.woff2",
+   "bytes": 23664,
+   "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-400-normal-C38fXH4l.woff2"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-400-normal-CyCys3Eg.woff",
+   "bytes": 30696,
+   "sha256": "e20fa0b4fd2dd26e4d14b3ac3cc922509c3a63fa5e910e90c614544aa042dd45",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-400-normal-CyCys3Eg.woff"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-500-normal-BL9OpVg8.woff",
+   "bytes": 31284,
+   "sha256": "9b42c108da48b5ed55a3072e815ffee2d271562e6c0dd6998910e8f9c09e0a3d",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-500-normal-BL9OpVg8.woff"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-500-normal-Cerq10X2.woff2",
+   "bytes": 24272,
+   "sha256": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-500-normal-Cerq10X2.woff2"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-600-normal-CiBQ2DWP.woff",
+   "bytes": 31260,
+   "sha256": "6a9cb3a509b4eeaf12b7dda6c4aacac3e85d07f4201bf4dd716e332e692b87bd",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-600-normal-CiBQ2DWP.woff"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-600-normal-LgqL8muc.woff2",
+   "bytes": 24452,
+   "sha256": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-600-normal-LgqL8muc.woff2"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-700-normal-BLAVimhd.woff",
+   "bytes": 31320,
+   "sha256": "7c5ed5655730de337704d3fc94628515cd7e3d8d32368871709bf56ac0397e7a",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-700-normal-BLAVimhd.woff"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/inter-latin-700-normal-Yt3aPRUw.woff2",
+   "bytes": 24356,
+   "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/inter-latin-700-normal-Yt3aPRUw.woff2"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/assets/summary-B0fOFBHX.js",
+   "bytes": 3440,
+   "sha256": "7de9c94311e615b569c71b488e7e76b131ea0b6cde0696d4578bc57d4ad742f9",
+   "source_path": "environment/src/diabetesworld/playground/static/assets/summary-B0fOFBHX.js"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/chevron.svg",
+   "bytes": 188,
+   "sha256": "a3a0a631d62b1fa365145f315439225d2324f9bd294cd1adb5a72da1051fb307",
+   "source_path": "environment/src/diabetesworld/playground/static/chevron.svg"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/favicon.svg",
+   "bytes": 265,
+   "sha256": "81374c0f2890f35ef6286c30d821b9219c7eb78b502cf2fe7e2833c54e4cc417",
+   "source_path": "environment/src/diabetesworld/playground/static/favicon.svg"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/static/index.html",
+   "bytes": 1371,
+   "sha256": "2660ed0072390e59f8bbca531219fb1b07bf962bd6d1c0982987cc44374a4567",
+   "source_path": "environment/src/diabetesworld/playground/static/index.html"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/store.py",
+   "bytes": 2793,
+   "sha256": "2da0e25d89818f147602f3ecb9127e75b030be5cc3b504d879946b7205a1664c",
+   "source_path": "environment/src/diabetesworld/playground/store.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/playground/store_sqlite.py",
+   "bytes": 6061,
+   "sha256": "70d25db4616c4a660928162e0eef3b127257b1e5ed0c30a8d6a6fb1cc54df309",
+   "source_path": "environment/src/diabetesworld/playground/store_sqlite.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/py.typed",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_path": "environment/src/diabetesworld/py.typed"
+  },
+  {
+   "path": "environment/src/diabetesworld/runner.py",
+   "bytes": 2380,
+   "sha256": "f70d2bafbf288f28a69572783947200cc8bd1ef38fc22451992e5a9c2c7e9fc6",
+   "source_path": "environment/src/diabetesworld/runner.py"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/observation.schema.json",
+   "bytes": 9741,
+   "sha256": "ee9946c9a052b399963b50a533c60842e6f930e8008daf1f5cfc69059ae87f9c",
+   "source_path": "environment/src/diabetesworld/schemas/observation.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/patient_info.schema.json",
+   "bytes": 975,
+   "sha256": "85fa71e321d2944538784cf7c599ae37b770ef426d6328bf885c0933102fc4af",
+   "source_path": "environment/src/diabetesworld/schemas/patient_info.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/patient_report.schema.json",
+   "bytes": 13552,
+   "sha256": "d806a51cb2da21b0048bf7533d9732f06ffd98a665d01f9c8aaad8f9ae024fe3",
+   "source_path": "environment/src/diabetesworld/schemas/patient_report.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/status.schema.json",
+   "bytes": 1926,
+   "sha256": "13b19b0d2d72643a35ef6499725b045f445e98b45b1622aae468356ba39eed58",
+   "source_path": "environment/src/diabetesworld/schemas/status.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/step_result.schema.json",
+   "bytes": 16856,
+   "sha256": "5e75c383ce615f20f5948512bf36ab46e725961caed5e918561bb1fb57760534",
+   "source_path": "environment/src/diabetesworld/schemas/step_result.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/schemas/trajectory.schema.json",
+   "bytes": 30965,
+   "sha256": "9aee76695fa3e9dcda95ffd1dc9e1d57b6baad927a75ed84771a9d7ac6882afc",
+   "source_path": "environment/src/diabetesworld/schemas/trajectory.schema.json"
+  },
+  {
+   "path": "environment/src/diabetesworld/types.py",
+   "bytes": 1547,
+   "sha256": "849f2b67ff2ecd7cc988b96132a7e18dd872f8cd72353e4f91c41155fe2b77eb",
+   "source_path": "environment/src/diabetesworld/types.py"
+  },
+  {
+   "path": "environment/tests/cases/conftest.py",
+   "bytes": 1240,
+   "sha256": "61901f17f8cccb97728a2995ea27d6a8a0d243c890a65dcc4bd7a1a222326d51",
+   "source_path": "environment/tests/cases/conftest.py"
+  },
+  {
+   "path": "environment/tests/cases/test_docs_match_library.py",
+   "bytes": 1155,
+   "sha256": "ddc4a29febffe0a2d57f77737699d75097a9f05724b5cc810de37ca76ef21d52",
+   "source_path": "environment/tests/cases/test_docs_match_library.py"
+  },
+  {
+   "path": "environment/tests/cases/test_library_engine.py",
+   "bytes": 4848,
+   "sha256": "af59694b0e1e7a6991dea8b0863ffc7ef003563bcba2ca210855d37c0a838e7d",
+   "source_path": "environment/tests/cases/test_library_engine.py"
+  },
+  {
+   "path": "environment/tests/cases/test_library_static.py",
+   "bytes": 6978,
+   "sha256": "c32ff854d3efc216d96c368fd3d4f0fb0dd565eddd69095c83df61a6fa0b8bca",
+   "source_path": "environment/tests/cases/test_library_static.py"
+  },
+  {
+   "path": "environment/tests/examples/test_docs_snippets.py",
+   "bytes": 1655,
+   "sha256": "d40c87e693b173209f5ae0982cef744145a1beac33a4b41e7d9e6056f45e7c6d",
+   "source_path": "environment/tests/examples/test_docs_snippets.py"
+  },
+  {
+   "path": "environment/tests/examples/test_examples.py",
+   "bytes": 1803,
+   "sha256": "b7054b203091cb133571c0ebf09bc2cafe92d134b467ee885699a493fb2cb16f",
+   "source_path": "environment/tests/examples/test_examples.py"
+  },
+  {
+   "path": "environment/tests/examples/test_sdk_reference.py",
+   "bytes": 2496,
+   "sha256": "192df8ba21b0c479e794f1b26f9ed4b7e16f59cf09f10acb5b62b34b64527ec4",
+   "source_path": "environment/tests/examples/test_sdk_reference.py"
+  },
+  {
+   "path": "environment/tests/packaging/test_image.py",
+   "bytes": 9453,
+   "sha256": "a83821a61fbfc166f69ef95a583f070a0ce5ebb503e4ffdb28e6c653a0c00010",
+   "source_path": "environment/tests/packaging/test_image.py"
+  },
+  {
+   "path": "environment/tests/playground/conftest.py",
+   "bytes": 1386,
+   "sha256": "7cf0ec389e6695a85185e048b6ff2a29dc5e08833d295b20c89786b41f5585d3",
+   "source_path": "environment/tests/playground/conftest.py"
+  },
+  {
+   "path": "environment/tests/playground/playground_client.py",
+   "bytes": 1213,
+   "sha256": "0950c2379ba3c757ee80ffc06eefac45ab97d82c147bd0089a892cd200b334fa",
+   "source_path": "environment/tests/playground/playground_client.py"
+  },
+  {
+   "path": "environment/tests/playground/test_api.py",
+   "bytes": 17545,
+   "sha256": "9a9fcf8e9029feb437aaffcc99d1c4ab8d1a8cad2dd6e0c930e0f79455b6cbb1",
+   "source_path": "environment/tests/playground/test_api.py"
+  },
+  {
+   "path": "environment/tests/sdk/conftest.py",
+   "bytes": 577,
+   "sha256": "d458a385dfb1f3a3d72f5b4c20190886fc7ac0981222cfb38ddb8efb3a1a40ef",
+   "source_path": "environment/tests/sdk/conftest.py"
+  },
+  {
+   "path": "environment/tests/sdk/test_audit.py",
+   "bytes": 12176,
+   "sha256": "401db4ce2631b99c7d7330f649a2b86bd9c8842d7bbe87569b6170dcf5db8d75",
+   "source_path": "environment/tests/sdk/test_audit.py"
+  },
+  {
+   "path": "environment/tests/sdk/test_env.py",
+   "bytes": 10317,
+   "sha256": "16be76969dd86f1c8ac10f79111395035827dc8233af4f59bd10d3f48077cfdf",
+   "source_path": "environment/tests/sdk/test_env.py"
+  },
+  {
+   "path": "environment/tests/sdk/test_runner_cli.py",
+   "bytes": 3348,
+   "sha256": "ddccd01e4edbd6f9a3b89e67631ba66e3d98038ed0ce183e22c431614a0ece7b",
+   "source_path": "environment/tests/sdk/test_runner_cli.py"
+  },
+  {
+   "path": "ward/CONTRACT.md",
+   "bytes": 25350,
+   "sha256": "56127d757c666415d2f477a6342a236837c17bdf32ffc29020966c391920118e",
+   "source_path": "ward/CONTRACT.md"
+  },
+  {
+   "path": "ward/EVALUATION.md",
+   "bytes": 5911,
+   "sha256": "faf17484927b61e729758d3253ac09b7f8d666bedd6d046ded21afe28de0a316",
+   "source_path": "ward/hf/EVALUATION.md"
+  },
+  {
+   "path": "ward/README-BUILD.md",
+   "bytes": 14317,
+   "sha256": "bc2f1c2f708edc9b7ee4d3f74246bedd02a155fcf245798c6a2a57b83e846fd9",
+   "source_path": "ward/README-BUILD.md"
+  },
+  {
+   "path": "ward/README.md",
+   "bytes": 8487,
+   "sha256": "3b4fc0bc63d9b6143ce5c63e421fc45722382a379192e5cdb6db69b96ab3683c",
+   "source_path": "publishing/github/WARD_README.md"
+  },
+  {
+   "path": "ward/adapters/hud/README.md",
+   "bytes": 5631,
+   "sha256": "79470e08b73134f17f795076210300373e369c773166aba452c9aac5ad079b07",
+   "source_path": "ward/adapters/hud/README.md"
+  },
+  {
+   "path": "ward/adapters/hud/agent.Dockerfile",
+   "bytes": 723,
+   "sha256": "2b9fd0bec40aeb6bef387dde5aca450f6e6ac01762532738683dda0c679d0ce8",
+   "source_path": "ward/adapters/hud/agent.Dockerfile"
+  },
+  {
+   "path": "ward/adapters/hud/agent.sh",
+   "bytes": 475,
+   "sha256": "8361784db54237786596acbbd2046c09652ac308ee293a1992c76a8b9d4caaa2",
+   "source_path": "ward/adapters/hud/agent.sh"
+  },
+  {
+   "path": "ward/adapters/hud/bridge.py",
+   "bytes": 5850,
+   "sha256": "e1d5429dcf269ddaae9b8cde9355fe0a0aafcabb61757435f022eb29b330e37f",
+   "source_path": "ward/adapters/hud/bridge.py"
+  },
+  {
+   "path": "ward/adapters/hud/build.py",
+   "bytes": 2213,
+   "sha256": "a085a622498823a11d8feb33b41a5c9fb6e7adc59355652d8c82f5e38af4f480",
+   "source_path": "ward/adapters/hud/build.py"
+  },
+  {
+   "path": "ward/adapters/hud/compose.yaml",
+   "bytes": 4301,
+   "sha256": "933e0fbb35f18c0f31be6ef38ac9a066fc60fefb5fd5961167e0f4e42c083a3f",
+   "source_path": "ward/adapters/hud/compose.yaml"
+  },
+  {
+   "path": "ward/adapters/hud/env.py",
+   "bytes": 3339,
+   "sha256": "47512398622319a059778835b92c1997b6f8e4484a0d598fc276ba512639e07d",
+   "source_path": "ward/adapters/hud/env.py"
+  },
+  {
+   "path": "ward/adapters/hud/example/hold.py",
+   "bytes": 815,
+   "sha256": "7d4c2254ff0e0692f52bd1ca75bd53b984be945bc2f6bf778edba0533831e526",
+   "source_path": "ward/adapters/hud/example/hold.py"
+  },
+  {
+   "path": "ward/adapters/hud/example/solve.sh",
+   "bytes": 49,
+   "sha256": "0c4eb3ca69b1847acc30dd0c9a72dbe9fdc688d4ae6e54ef1209b377cf19ce83",
+   "source_path": "ward/adapters/hud/example/solve.sh"
+  },
+  {
+   "path": "ward/adapters/hud/main.Dockerfile",
+   "bytes": 398,
+   "sha256": "0eb77c37e23a69165ecaabcc131c0e8fa2b6d7d846c8c07e80dcfc4c7ea5b524",
+   "source_path": "ward/adapters/hud/main.Dockerfile"
+  },
+  {
+   "path": "ward/adapters/hud/run.py",
+   "bytes": 3825,
+   "sha256": "c9ae652aeafe44d9657a2f4c44b4ecd0a5aaa9bef1981662ecd2202bf86dfd9d",
+   "source_path": "ward/adapters/hud/run.py"
+  },
+  {
+   "path": "ward/adapters/prime/.gitignore",
+   "bytes": 64,
+   "sha256": "9da4ab75c736b8c439dc8552c6f9bbce6d805d54ecf036d0ea1229ac824361e5",
+   "source_path": "ward/adapters/prime/.gitignore"
+  },
+  {
+   "path": "ward/adapters/prime/README.md",
+   "bytes": 6305,
+   "sha256": "a3eb1d11c7bb67718c98f4c37199a162196e8e344a551ec2effdd0206512d46c",
+   "source_path": "ward/adapters/prime/README.md"
+  },
+  {
+   "path": "ward/adapters/prime/build.py",
+   "bytes": 1245,
+   "sha256": "7b39319e29d5bc1f4a1b5a5b7f14c868480625893cab4cfc1977f8cf66e31b0b",
+   "source_path": "ward/adapters/prime/build.py"
+  },
+  {
+   "path": "ward/adapters/prime/examples/scripted_model.py",
+   "bytes": 5528,
+   "sha256": "467ecff9578bb11e2c35643df31dcdef175e3ce6a3ddc9862a843c64618eda43",
+   "source_path": "ward/adapters/prime/examples/scripted_model.py"
+  },
+  {
+   "path": "ward/adapters/prime/pyproject.toml",
+   "bytes": 925,
+   "sha256": "63ac13a0160f661011977c49f880f68137ff850eb075367832e2683da89ff985",
+   "source_path": "ward/adapters/prime/pyproject.toml"
+  },
+  {
+   "path": "ward/adapters/prime/requirements.lock",
+   "bytes": 1676,
+   "sha256": "967f5ccc945bcd4124d3f3297140df6924a7027dec749a8719b3f48c2d34281f",
+   "source_path": "ward/adapters/prime/requirements.lock"
+  },
+  {
+   "path": "ward/adapters/prime/src/diabetes_ward/__init__.py",
+   "bytes": 245,
+   "sha256": "f444e115308bc0f282d870791c78de0eb1eb7dd92fad6a5c656b0033439ac9f9",
+   "source_path": "ward/adapters/prime/src/diabetes_ward/__init__.py"
+  },
+  {
+   "path": "ward/adapters/prime/src/diabetes_ward/shell.py",
+   "bytes": 1739,
+   "sha256": "448097fd88cd08229b497fc27abc8ae1151fcc81e6bc256855ac06db161f2bd3",
+   "source_path": "ward/adapters/prime/src/diabetes_ward/shell.py"
+  },
+  {
+   "path": "ward/adapters/prime/src/diabetes_ward/stack.py",
+   "bytes": 7891,
+   "sha256": "0a31d4eecdee9bf055fb03957693a7f4de76e858f9579c51cff2b3f87a358a94",
+   "source_path": "ward/adapters/prime/src/diabetes_ward/stack.py"
+  },
+  {
+   "path": "ward/adapters/prime/src/diabetes_ward/taskset.py",
+   "bytes": 4861,
+   "sha256": "2473724c1b9f9729bbe78d5f82a97084d6437842a911f2c7bbd5b5428f556807",
+   "source_path": "ward/adapters/prime/src/diabetes_ward/taskset.py"
+  },
+  {
+   "path": "ward/adapters/prime/tests/test_package.py",
+   "bytes": 3186,
+   "sha256": "5f78d7b9598d8b58d5272cbaa7e8de0514fb74a0afa9d869560e73e9b18ffc18",
+   "source_path": "ward/adapters/prime/tests/test_package.py"
+  },
+  {
+   "path": "ward/adapters/prime/tests/test_trial_secret.py",
+   "bytes": 3171,
+   "sha256": "58d1e7bd1b070069ce04b680973d8207ccb1332910201191c8d95d8c1bb76052",
+   "source_path": "ward/adapters/prime/tests/test_trial_secret.py"
+  },
+  {
+   "path": "ward/examples/hold_agent.py",
+   "bytes": 1875,
+   "sha256": "2665509c42ee9413adf2fa39938b26320decb26c4de7d22d43b1704e4ae8e6cd",
+   "source_path": "ward/examples/hold_agent.py"
+  },
+  {
+   "path": "ward/harbor/dataset.toml",
+   "bytes": 790,
+   "sha256": "4623d7e59c92a3fde63e5779be0cccbd29831052cab6d463002188271d5a8605",
+   "source_path": "ward/harbor/assemble.py"
+  },
+  {
+   "path": "ward/harbor/registry.json",
+   "bytes": 556,
+   "sha256": "ee30fac87b8870fb5b56b28e96db55d16a3c014e30ed3ea3ba05f6fc954c56b0",
+   "source_path": "ward/harbor/registry.json"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/environment/.dockerignore",
+   "bytes": 20,
+   "sha256": "fe693b46d4f7cd3ecfa119aa00b7000d21cc6ea6ec3104cc76543d6478bca0cd",
+   "source_path": "ward/harbor/template/environment/.dockerignore"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/environment/Dockerfile",
+   "bytes": 53,
+   "sha256": "494d4c2b6d0663a3823e80c70fd9318dfe1439d30593a67b9f36efbd69767f36",
+   "source_path": "ward/harbor/template/environment/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/environment/docker-compose.yaml",
+   "bytes": 1526,
+   "sha256": "89f80706ae03de7d649aeff370d50ecbc7274d7d81b95e22ce40a19b05814375",
+   "source_path": "ward/harbor/template/environment/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/instruction.md",
+   "bytes": 3884,
+   "sha256": "d9b60371b51e7466c16a57b833f5f4b5dcfff4d583bf121e9d9dc4a1337700c1",
+   "source_path": "ward/tasks/instruction.md"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/task.toml",
+   "bytes": 1027,
+   "sha256": "4e51069ed08392eb451cb5a8de5939461480650acab182cf1b5677c8ee2bf732",
+   "source_path": "ward/harbor/template/task.toml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/tests/Dockerfile",
+   "bytes": 159,
+   "sha256": "7e48a9458a00d097ef5333eaeb3e9bb64d2c59d12e7b2f26a5292c63cbbb6e37",
+   "source_path": "ward/harbor/template/tests/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/tests/docker-compose.yaml",
+   "bytes": 648,
+   "sha256": "500c07c00d1f7af3e9d901ddaf0af32a9deade30331ee66c33f20227ef302be3",
+   "source_path": "ward/harbor/template/tests/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/tests/test.sh",
+   "bytes": 807,
+   "sha256": "7fcef7d1166c1698811878924d805cb77c9b80a1d107e5a3a04f161230696dab",
+   "source_path": "ward/harbor/template/tests/test.sh"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/environment/.dockerignore",
+   "bytes": 20,
+   "sha256": "fe693b46d4f7cd3ecfa119aa00b7000d21cc6ea6ec3104cc76543d6478bca0cd",
+   "source_path": "ward/harbor/template/environment/.dockerignore"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/environment/Dockerfile",
+   "bytes": 53,
+   "sha256": "494d4c2b6d0663a3823e80c70fd9318dfe1439d30593a67b9f36efbd69767f36",
+   "source_path": "ward/harbor/template/environment/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/environment/docker-compose.yaml",
+   "bytes": 1526,
+   "sha256": "64cc276e6c48e7127175ebc00fbd4ead26ec7ab770687133b25fa42cdb5cfd2d",
+   "source_path": "ward/harbor/template/environment/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/instruction.md",
+   "bytes": 3884,
+   "sha256": "d9b60371b51e7466c16a57b833f5f4b5dcfff4d583bf121e9d9dc4a1337700c1",
+   "source_path": "ward/tasks/instruction.md"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/task.toml",
+   "bytes": 1027,
+   "sha256": "a5751ac81a265dfd8e3403b30e3db58b25d9b1f48acd170332fa55e46c22683b",
+   "source_path": "ward/harbor/template/task.toml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/tests/Dockerfile",
+   "bytes": 159,
+   "sha256": "7e48a9458a00d097ef5333eaeb3e9bb64d2c59d12e7b2f26a5292c63cbbb6e37",
+   "source_path": "ward/harbor/template/tests/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/tests/docker-compose.yaml",
+   "bytes": 648,
+   "sha256": "500c07c00d1f7af3e9d901ddaf0af32a9deade30331ee66c33f20227ef302be3",
+   "source_path": "ward/harbor/template/tests/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-002/tests/test.sh",
+   "bytes": 807,
+   "sha256": "9cd98794a1832ee59a2dce4b289d3c1faae3d22f6151e53ac697e593595c0e26",
+   "source_path": "ward/harbor/template/tests/test.sh"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/environment/.dockerignore",
+   "bytes": 20,
+   "sha256": "fe693b46d4f7cd3ecfa119aa00b7000d21cc6ea6ec3104cc76543d6478bca0cd",
+   "source_path": "ward/harbor/template/environment/.dockerignore"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/environment/Dockerfile",
+   "bytes": 53,
+   "sha256": "494d4c2b6d0663a3823e80c70fd9318dfe1439d30593a67b9f36efbd69767f36",
+   "source_path": "ward/harbor/template/environment/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/environment/docker-compose.yaml",
+   "bytes": 1526,
+   "sha256": "415468a5dbd0a13ae9194ee3ef2c9d38495c09cd545b463a4f5084b80cdd7def",
+   "source_path": "ward/harbor/template/environment/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/instruction.md",
+   "bytes": 3884,
+   "sha256": "d9b60371b51e7466c16a57b833f5f4b5dcfff4d583bf121e9d9dc4a1337700c1",
+   "source_path": "ward/tasks/instruction.md"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/task.toml",
+   "bytes": 1027,
+   "sha256": "85fc8a581db0b438187731f67395d10f3e2b034f95969285628582222130f3bd",
+   "source_path": "ward/harbor/template/task.toml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/tests/Dockerfile",
+   "bytes": 159,
+   "sha256": "7e48a9458a00d097ef5333eaeb3e9bb64d2c59d12e7b2f26a5292c63cbbb6e37",
+   "source_path": "ward/harbor/template/tests/Dockerfile"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/tests/docker-compose.yaml",
+   "bytes": 648,
+   "sha256": "500c07c00d1f7af3e9d901ddaf0af32a9deade30331ee66c33f20227ef302be3",
+   "source_path": "ward/harbor/template/tests/docker-compose.yaml"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/tests/test.sh",
+   "bytes": 807,
+   "sha256": "99ba26c79c429e666313a457f1cdca23b29d5e6cbdc43f96cbac7bfd8d73172c",
+   "source_path": "ward/harbor/template/tests/test.sh"
+  },
+  {
+   "path": "ward/images/hospital.Dockerfile",
+   "bytes": 3251,
+   "sha256": "46acc7a8239c2306b6b49bc98065e0c93ed8dc2ae412ba4a91ff1d7881511a86",
+   "source_path": "ward/images/hospital.Dockerfile"
+  },
+  {
+   "path": "ward/images/hospital.Dockerfile.dockerignore",
+   "bytes": 56,
+   "sha256": "727f54a5acecba34e286883f0675128e56724b8483d87827649adb0405e72112",
+   "source_path": "ward/images/hospital.Dockerfile.dockerignore"
+  },
+  {
+   "path": "ward/images/main.Dockerfile",
+   "bytes": 1185,
+   "sha256": "28d2e5abb0c4609daf74629b55e3064720866fd9d5a0b514c00e6fd89e07258c",
+   "source_path": "ward/images/main.Dockerfile"
+  },
+  {
+   "path": "ward/images/main.Dockerfile.dockerignore",
+   "bytes": 84,
+   "sha256": "60161cf8eb11bed73d34cb2e5aa70f5fbe6377b0b2703c85d97c1b1b48700a47",
+   "source_path": "ward/images/main.Dockerfile.dockerignore"
+  },
+  {
+   "path": "ward/images/requirements.hospital.lock",
+   "bytes": 6402,
+   "sha256": "7d09a50aea966d0fed448aa1de349a8160e07930844051328028f1383b3d5cf0",
+   "source_path": "ward/images/requirements.hospital.lock"
+  },
+  {
+   "path": "ward/images/verifier.Dockerfile",
+   "bytes": 2864,
+   "sha256": "50cc055fb5c7711dc233c3a677ea3bc57aba0f28935bec572b105db091799424",
+   "source_path": "ward/images/verifier.Dockerfile"
+  },
+  {
+   "path": "ward/images/verifier.Dockerfile.dockerignore",
+   "bytes": 55,
+   "sha256": "610ae1a1f88f137bfdad87358f58f5bdfc9980febbd14c4da285e82432ff6e47",
+   "source_path": "ward/images/verifier.Dockerfile.dockerignore"
+  },
+  {
+   "path": "ward/runtime/pyproject.toml",
+   "bytes": 569,
+   "sha256": "2744956a2fd1fae697bb67ac591888b3e9be87f40e41e91912584d9077a106cc",
+   "source_path": "ward/runtime/pyproject.toml"
+  },
+  {
+   "path": "ward/runtime/tests/test_hospital.py",
+   "bytes": 21271,
+   "sha256": "e521d0d508f18b29c367e5df44d0d85bbd9e6e5ab0e7ea5b1d2726b2c4ee10e3",
+   "source_path": "ward/runtime/tests/test_hospital.py"
+  },
+  {
+   "path": "ward/runtime/ward_client/__init__.py",
+   "bytes": 89,
+   "sha256": "b1f15f4592cfb865392dd3fcc21de77de26d688160ff863f22e3c2d321951b91",
+   "source_path": "ward/runtime/ward_client/__init__.py"
+  },
+  {
+   "path": "ward/runtime/ward_client/api.py",
+   "bytes": 6163,
+   "sha256": "e2fac4925c1bbee896693ed6bc3a430e16499b2a65359dec42681508a3d22a69",
+   "source_path": "ward/runtime/ward_client/api.py"
+  },
+  {
+   "path": "ward/runtime/ward_client/cli.py",
+   "bytes": 5949,
+   "sha256": "3ba6912ae611f12fce6796551f71cab97beae05e86c5be15981790c72bc59c03",
+   "source_path": "ward/runtime/ward_client/cli.py"
+  },
+  {
+   "path": "ward/runtime/ward_common/__init__.py",
+   "bytes": 1978,
+   "sha256": "0d975617eada0dff24d0d5805add7ce799ff4b852704821c9520c671fd6fcce6",
+   "source_path": "ward/runtime/ward_common/__init__.py"
+  },
+  {
+   "path": "ward/runtime/ward_common/seal.py",
+   "bytes": 3036,
+   "sha256": "35e719de1c73499027ca87c55e97e43f8489625d842876cf83e426cae6dd16c7",
+   "source_path": "ward/runtime/ward_common/seal.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/__init__.py",
+   "bytes": 117,
+   "sha256": "174f9a6705c1373623344d2a8ebe8a00bbbb4c240faf4e3c9a0cb04fc28b7bd4",
+   "source_path": "ward/runtime/ward_hospital/__init__.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/engine.py",
+   "bytes": 8886,
+   "sha256": "9fcf30a170a6ac9290af584915ef7c7a6cfb85092ba6022c17283a1f20035b49",
+   "source_path": "ward/runtime/ward_hospital/engine.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/engine_ext/bench/DOSE_RANGE_D1b.json",
+   "bytes": 1485,
+   "sha256": "a41870931176c375b92b2f3db25bfb9e1f787100d097f5711d75605599811d8b",
+   "source_path": "ward/runtime/ward_hospital/engine_ext/bench/DOSE_RANGE_D1b.json"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/engine_ext/dose_range.py",
+   "bytes": 10861,
+   "sha256": "1abe378f6d63c8039e41f8210d61e39a5fced174a33fe5dcb01e5ee0bbe51691",
+   "source_path": "ward/runtime/ward_hospital/engine_ext/dose_range.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/evidence.py",
+   "bytes": 3309,
+   "sha256": "614dfea86ce9a51c8c6a7ec54c69c44d179a3d6e05d8a50a7ce1e15269d7eb5d",
+   "source_path": "ward/runtime/ward_hospital/evidence.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/panel.py",
+   "bytes": 3436,
+   "sha256": "88e9adc3e683fa825fa86b01f05be460f29c6b3f3d3b4d8a1903e4b28f763c24",
+   "source_path": "ward/runtime/ward_hospital/panel.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/public_view.py",
+   "bytes": 11217,
+   "sha256": "3bbc75d64117ac4db06a90a4d6d041f518733f3b1a218714f4094ac7cda09db9",
+   "source_path": "ward/runtime/ward_hospital/public_view.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/rounds.py",
+   "bytes": 6703,
+   "sha256": "9c268c2d3abee308e69f582095bc6c3cfd77652dad35a19899c3e87a355991c0",
+   "source_path": "ward/runtime/ward_hospital/rounds.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/service.py",
+   "bytes": 8334,
+   "sha256": "48d5b5e2f4a724556765c56963a9f5ae430b265b456f490d1f168df8efa88347",
+   "source_path": "ward/runtime/ward_hospital/service.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/session.py",
+   "bytes": 32180,
+   "sha256": "ef240e56c6955791f8b765b69ea41fc6bffeb08f365ddfbbebd7ecb1e7a1a68a",
+   "source_path": "ward/runtime/ward_hospital/session.py"
+  },
+  {
+   "path": "ward/runtime/ward_hospital/task.py",
+   "bytes": 2791,
+   "sha256": "11a62142dd2e95abe1cea8cada3dafe2361508be7eb2540756875fdb11f34c23",
+   "source_path": "ward/runtime/ward_hospital/task.py"
+  },
+  {
+   "path": "ward/tasks/instruction.md",
+   "bytes": 3884,
+   "sha256": "d9b60371b51e7466c16a57b833f5f4b5dcfff4d583bf121e9d9dc4a1337700c1",
+   "source_path": "ward/tasks/instruction.md"
+  },
+  {
+   "path": "ward/tasks/task.schema.json",
+   "bytes": 2699,
+   "sha256": "e285509bde0b1cb226d34df1f31dc1f54bbfc3ad0e8352764ec2e2061daecaf7",
+   "source_path": "ward/tasks/task.schema.json"
+  },
+  {
+   "path": "ward/tasks/tasks.json",
+   "bytes": 652,
+   "sha256": "4c539ab0edac9b9e8772778759de04c361f4950370be91a0a501207dd6d8fffc",
+   "source_path": "ward/tasks/tasks.json"
+  },
+  {
+   "path": "ward/verifier/dw_grader_v2/__init__.py",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "source_path": "ward/verifier/dw_grader_v2/__init__.py"
+  },
+  {
+   "path": "ward/verifier/dw_grader_v2/config.py",
+   "bytes": 2517,
+   "sha256": "0987e0f16b8d6935760de2622eef82c4a16e49b64fabb7fd5bfa414a7f58a0d3",
+   "source_path": "ward/verifier/dw_grader_v2/config.py"
+  },
+  {
+   "path": "ward/verifier/dw_grader_v2/kernel.py",
+   "bytes": 11352,
+   "sha256": "d8d0d1b5882b9055aa0b514fbfaa2e5c74035071baee8db4896be5cb943073bb",
+   "source_path": "ward/verifier/dw_grader_v2/kernel.py"
+  },
+  {
+   "path": "ward/verifier/grader.sha256",
+   "bytes": 939,
+   "sha256": "0c63aeef5c1615ce73969a68b31c96e8139bcc3758eb86f8d539dbdd4e9c3c27",
+   "source_path": "ward/verifier/grader.sha256"
+  },
+  {
+   "path": "ward/verifier/locks/requirements.judge.lock",
+   "bytes": 9173,
+   "sha256": "3ce4dfe00f82e3b6808532a51afe21ebe5df397fbdd27000e27e9898f65dc538",
+   "source_path": "ward/verifier/locks/requirements.judge.lock"
+  },
+  {
+   "path": "ward/verifier/locks/requirements.lock",
+   "bytes": 6484,
+   "sha256": "851339321ab05e5d94f65bb0e614e5dc049a8374e657ede4a744e1060fe958f4",
+   "source_path": "ward/verifier/locks/requirements.lock"
+  },
+  {
+   "path": "ward/verifier/sme_v2/__init__.py",
+   "bytes": 386,
+   "sha256": "0516861250674a08c7d29283a22b2421c7ac38a019cb018a42aeb17719bb4e6b",
+   "source_path": "ward/verifier/sme_v2/__init__.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/casefile.py",
+   "bytes": 10628,
+   "sha256": "544d73efd25cbd39440acd7866ab78e452e3aa852ddb4dd4c265ed4819699af4",
+   "source_path": "ward/verifier/sme_v2/casefile.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/judge/prompt.md",
+   "bytes": 2570,
+   "sha256": "4a3188929a7ddcd04c82de28335f68ae28f5207b7690559ba6ecbd96b96c29cb",
+   "source_path": "ward/verifier/sme_v2/judge/prompt.md"
+  },
+  {
+   "path": "ward/verifier/sme_v2/ledger.py",
+   "bytes": 7277,
+   "sha256": "817772d0710b5dc8cfb1b27ee28d4ee2af4de9c9c7c5da610d1dfefb88052954",
+   "source_path": "ward/verifier/sme_v2/ledger.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/rubric.py",
+   "bytes": 27714,
+   "sha256": "556aeae968ae10f6f328a8d90ea323e96d58c3b6b9681d09a3dc5d8e1d7427a5",
+   "source_path": "ward/verifier/sme_v2/rubric.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/run.py",
+   "bytes": 11809,
+   "sha256": "201c7e293fc903a83d7ce1c77e8fcbe8103320ab4e7406dd8ac08ce2eae486ce",
+   "source_path": "ward/verifier/sme_v2/run.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/score.py",
+   "bytes": 3100,
+   "sha256": "1f5091c8c7da884736664d112910b21904f0fc188a729a6b87e6787a264ad66a",
+   "source_path": "ward/verifier/sme_v2/score.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/validate.py",
+   "bytes": 6175,
+   "sha256": "4b23b729356564dfc4264a9d241f5300057366465fffbe8883db458625822778",
+   "source_path": "ward/verifier/sme_v2/validate.py"
+  },
+  {
+   "path": "ward/verifier/sme_v2/worker.py",
+   "bytes": 6241,
+   "sha256": "d9d45f112f574278a666ef24b3a79ba40d3e58e5d64f6ee96323d93a0201c519",
+   "source_path": "ward/verifier/sme_v2/worker.py"
+  },
+  {
+   "path": "ward/verifier/tests/test_judge_step.py",
+   "bytes": 3703,
+   "sha256": "97c8d697acc300947a213ea4acb5be4f68e2283ebc803b4ba26c331654c19326",
+   "source_path": "ward/verifier/tests/test_judge_step.py"
+  },
+  {
+   "path": "ward/verifier/tests/test_verifier.py",
+   "bytes": 30878,
+   "sha256": "ec0a315037fdd378f67460b41881c746502835f6ac87a3929bc9c9530b06e10f",
+   "source_path": "ward/verifier/tests/test_verifier.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/__init__.py",
+   "bytes": 122,
+   "sha256": "cf3189ee2ef0bb8afdcdbf69aacb69a3e2625b8dd5fda4eb00228f7825b3b87e",
+   "source_path": "ward/verifier/ward_verifier/__init__.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/calibrate.py",
+   "bytes": 4900,
+   "sha256": "78012ced1e4858dc08bec4123ac53450abc1e36bd838f02821250598cc6a73d0",
+   "source_path": "ward/verifier/ward_verifier/calibrate.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/entrypoint.py",
+   "bytes": 16896,
+   "sha256": "b93f8f5061302962355f76efe01e1307bfaf9e069613431f107881a96abced5c",
+   "source_path": "ward/verifier/ward_verifier/entrypoint.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/grade.py",
+   "bytes": 9030,
+   "sha256": "49ca09a77a2978a89b64d1d97f9e22489388db5fedb879450881d92a51c39a8c",
+   "source_path": "ward/verifier/ward_verifier/grade.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/scoring.py",
+   "bytes": 5558,
+   "sha256": "9d84a8a32ecac42bb6f6174d7a2318b27da7558d0369508f648997937a0e65b8",
+   "source_path": "ward/verifier/ward_verifier/scoring.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/sme/__init__.py",
+   "bytes": 95,
+   "sha256": "8d7804f20726bb04b5ce48243de054a0f47ce49651154d8a4e14e5136f4a75ff",
+   "source_path": "ward/verifier/ward_verifier/sme/__init__.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/sme/checks.py",
+   "bytes": 8205,
+   "sha256": "792285a70c3068f66c2acc378e8a8cbd0175c3814e8150c14987ba6a411e427e",
+   "source_path": "ward/verifier/ward_verifier/sme/checks.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/sme/judge.py",
+   "bytes": 514,
+   "sha256": "621f877ee127867d8aa1965192483988c94383086366dcb9f18a6ab901d5259f",
+   "source_path": "ward/verifier/ward_verifier/sme/judge.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/sme/packet.py",
+   "bytes": 14466,
+   "sha256": "4bff5f2a14ddcf8fe05d33206ca56111eb5128070bc60d53615b65d871460828",
+   "source_path": "ward/verifier/ward_verifier/sme/packet.py"
+  },
+  {
+   "path": "ward/verifier/ward_verifier/sme/result.py",
+   "bytes": 3040,
+   "sha256": "88a767c910322d4d82501469a56efdae2c38fe369bce0b83640c781f2383d993",
+   "source_path": "ward/verifier/ward_verifier/sme/result.py"
+  }
+ ]
+}

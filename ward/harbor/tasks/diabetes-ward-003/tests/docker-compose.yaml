@@ -1,0 +1,16 @@
+# Harbor merges this over the separate verifier's `main`: ceilings task.toml cannot express.
+services:
+  main:
+    environment:
+      # "<trial name>__verifier__...": Harbor's name for the verifier project of the same trial
+      WARD_HARBOR_PROJECT: "${COMPOSE_PROJECT_NAME}"
+      # Empty means deterministic: no key, no model, no judge. ai_sme is an explicit opt-in (docs/REWARD.md).
+      WARD_GRADING_MODE: "${WARD_GRADING_MODE:-}"
+    pids_limit: 128
+    memswap_limit: 2048m
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=256m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "2" }

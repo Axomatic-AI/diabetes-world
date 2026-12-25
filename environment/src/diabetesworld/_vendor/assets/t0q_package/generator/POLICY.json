@@ -1,0 +1,87 @@
+{
+ "policy_version": "t0q.policy.v1",
+ "gen_version": "t0q-gen-1",
+ "presets": {
+  "world_research_100k": {
+   "type_1": 0.4,
+   "type_2": 0.3,
+   "prediabetes": 0.16,
+   "no_diabetes": 0.14
+  }
+ },
+ "dispositions": [
+  "ELIGIBLE",
+  "ELIGIBLE_LIMITED",
+  "QUARANTINE",
+  "EXCLUDE",
+  "UNSCANNED"
+ ],
+ "selectable": [
+  "ELIGIBLE",
+  "ELIGIBLE_LIMITED"
+ ],
+ "attempt_cap_default": 32,
+ "sources": [
+  "fresh",
+  "release2_pool"
+ ],
+ "reason_codes": [
+  "D_CENSORED",
+  "D_CENSORED_POINT_VALUE_UNQUALIFIED",
+  "D_CLASS_CHANGED",
+  "D_FASTING_MISMATCH",
+  "D_FUTURE_DATA",
+  "D_LABEL_PROXY_MISSTATED",
+  "D_LABEL_RULE_UNRESOLVED",
+  "D_LABEL_THRESHOLD_CONTRADICTED",
+  "D_NONRESULT_CARRIES_VALUE",
+  "D_SCREEN_NEGATIVE_AS_CONFIRMED",
+  "D_UNKNOWN_TIME_USED_AS_PRIOR",
+  "L0_BAND_SUM",
+  "L0_CASE_ID_FORMAT",
+  "L0_CLASS_MISMATCH",
+  "L0_CONSTRAINT_INDETERMINATE_CENSORED",
+  "L0_CONSTRAINT_VIOLATED",
+  "L0_DISPOSITION_INCONSISTENT",
+  "L0_MISSING_PROVENANCE",
+  "L0_PROXY_FLAG_INCONSISTENT",
+  "L0_PROXY_UNDER_STRICT",
+  "L0_REQUIRED_MISSING",
+  "L0_SUBTYPE_EVIDENCE_UNAVAILABLE",
+  "T_CLASS_NOT_BINDING",
+  "T_ESTIMATED_IN_CONDITIONING",
+  "T_INTEGRITY_HASH_MISMATCH",
+  "T_LABEL_RULE_NO_INPUT",
+  "T_MALFORMED_RECORD",
+  "T_OPTIONAL_MISSING",
+  "T_POOL_ID_FORMAT_BAD",
+  "T_POOL_ID_FORMAT_OK",
+  "T_PROXY_NOT_TRACEABLE",
+  "T_QUERY_UNPARSEABLE",
+  "T_REQUIRED_CENSORED_UNRESOLVED",
+  "T_REQUIRED_MISSING",
+  "T_SCREEN_NEGATIVE_DISCORDANT",
+  "T_SCREEN_NEGATIVE_NOT_CONFIRMED_ABSENCE"
+ ],
+ "calibration": {
+  "policy": "t0q.weights.v1",
+  "adopted": false,
+  "rule": "PLAN_LOCK adoption_rule",
+  "dev_result": {
+   "q08_gap_pp_arm1": 10.96,
+   "q08_gap_pp_arm2": 11.3,
+   "real_share": 0.0437,
+   "n_real": 204,
+   "n_syn_each": 300
+  }
+ },
+ "forbidden": [
+  "insulin_use unknown->no",
+  "HOMA shortcut",
+  "derived tier promotion",
+  "clipping",
+  "future-data fill"
+ ],
+ "plan_lock_sha256": "aba7d8142005b5d0 (file prefix)",
+ "models": "V1 release models, read-only, no refit"
+}

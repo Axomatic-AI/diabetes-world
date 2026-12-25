@@ -1,0 +1,7 @@
+# The one list of what the image installs beside the wheel itself (runtime + the `playground` extra).
+# Keep it in step with pyproject.toml, then regenerate requirements.lock (docs/REPRODUCIBILITY.md).
+numpy==2.3.5
+fastapi==0.135.2
+uvicorn==0.42.0
+pydantic==2.12.5
+starlette==1.3.1

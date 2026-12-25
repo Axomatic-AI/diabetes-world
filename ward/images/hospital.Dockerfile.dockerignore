@@ -1,0 +1,5 @@
+inputs/*/private
+verifier
+tasks
+**/__pycache__
+**/tests
