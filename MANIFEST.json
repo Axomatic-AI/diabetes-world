@@ -2,7 +2,7 @@
  "schema": "diabetes-world.public-tree.2",
  "with": [],
  "source": {
-  "commit": "67ad2ccc05e2d81ef2d4e7f187ce9914086372e4",
+  "commit": "e1ba18f3b69275075a11a075cc2709c095083f37",
   "uncommitted_changes": false
  },
  "files": [
@@ -74,8 +74,8 @@
   },
   {
    "path": "docs/assets/ward_scores_historical.png",
-   "bytes": 123372,
-   "sha256": "72059f403a53695745ac4cbfafcfa0e5d2ab1e1c904fe2501ea76eac0624f0c8",
+   "bytes": 117973,
+   "sha256": "918a09972ee2f870a925aef6d0dee376e37c4afd4387a75003d2f6ccd681a222",
    "source_path": "ward/hf/figures/ward_scores_historical.png"
   },
   {
