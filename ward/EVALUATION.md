@@ -9,6 +9,8 @@ what the numbers do and do not show.
 
 - Every grade is deterministic. The same record always gets the same score, with no model call.
 - The pilot has 18 runs: two models, three tasks, three runs each. Opus averaged 41.73 of 100 and Sonnet 22.56.
+- "Opus" is Claude Opus 5.6 (`claude-opus-5-6`) and "Sonnet" is Claude Sonnet 5.6 (`claude-sonnet-5-6`). Both ran at high
+  reasoning effort. In every run the model that answered was the model requested.
 - The scripted baselines are strong. A rule that never reads glucose scores 58.14 to 63.46, higher than 17 of the 18 model
   runs.
 - So these results describe this pilot. They do not rank models in general and say nothing about clinical competence.

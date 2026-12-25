@@ -2,7 +2,7 @@
  "schema": "diabetes-world.public-tree.2",
  "with": [],
  "source": {
-  "commit": "0db16ca82e9fc866f1e150a0b98b80052d8a7430",
+  "commit": "67ad2ccc05e2d81ef2d4e7f187ce9914086372e4",
   "uncommitted_changes": false
  },
  "files": [
@@ -32,8 +32,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 9224,
-   "sha256": "b4702608929486489590f0c061240602e1b91671859c5dd584b460f6ac18120a",
+   "bytes": 9394,
+   "sha256": "69a8050dc1768f2cdb388c426f672f8fd737e6f1e7ee16611d9b0555f4070183",
    "source_path": "publishing/github/README.md"
   },
   {
@@ -68,14 +68,14 @@
   },
   {
    "path": "docs/assets/ward_scores.png",
-   "bytes": 117321,
-   "sha256": "dbc96e8d45576c996c96fdb1b82fca50d8c4e28438f112d6ac1360e489fc2165",
+   "bytes": 123259,
+   "sha256": "be7bf013203b66fe45ffe1b5119567175df575a423dde86d274900f8a6387414",
    "source_path": "ward/hf/figures/ward_scores.png"
   },
   {
    "path": "docs/assets/ward_scores_historical.png",
-   "bytes": 118541,
-   "sha256": "cedf6ce4a123b16eec4c87c84eb37bb2c7025cd1011f0fe5d67fbe8de4915463",
+   "bytes": 123372,
+   "sha256": "72059f403a53695745ac4cbfafcfa0e5d2ab1e1c904fe2501ea76eac0624f0c8",
    "source_path": "ward/hf/figures/ward_scores_historical.png"
   },
   {
@@ -1388,8 +1388,8 @@
   },
   {
    "path": "ward/EVALUATION.md",
-   "bytes": 7550,
-   "sha256": "e2e4ec7876b125bc2163797ed826887dfe6ca3127904f1a33d4f975eb85c3716",
+   "bytes": 7754,
+   "sha256": "4089664cc2903702aa19ef4643f617dd6eb88930a025effa2a489cc236a5ef18",
    "source_path": "ward/hf/EVALUATION.md"
   },
   {
@@ -1400,14 +1400,14 @@
   },
   {
    "path": "ward/README.md",
-   "bytes": 9671,
-   "sha256": "9ca95aca26e1b551cded56d0961d826f1dd39af1fcb16ac4c2c60ee78fbebcd8",
+   "bytes": 9841,
+   "sha256": "e0e3c352b00357e7ed0b0f949e5bf9515156238c51dc74071d7c61b918110412",
    "source_path": "publishing/github/WARD_README.md"
   },
   {
    "path": "ward/adapters/hud/README.md",
-   "bytes": 6949,
-   "sha256": "1e6704bd2cd3ea6c5d8e7fbc58e9b0ff2c983ce5cb717e7ef463aa2e226d4eae",
+   "bytes": 7119,
+   "sha256": "6dcff029a9e14ecba5f424215a50ad5c4a49a0645660a221f622cea8aa45c26e",
    "source_path": "ward/adapters/hud/README.md"
   },
   {
@@ -1478,8 +1478,8 @@
   },
   {
    "path": "ward/adapters/prime/README.md",
-   "bytes": 7623,
-   "sha256": "a5abaed47131c8afe864a5e4ef8884f54d01706d4972a224f729c5833a3c8c56",
+   "bytes": 7793,
+   "sha256": "3f86644b3ee4de9feec39b7abe4c391653b3bc6eda70d40d107913a500530043",
    "source_path": "ward/adapters/prime/README.md"
   },
   {
@@ -1551,7 +1551,7 @@
   {
    "path": "ward/harbor/dataset.toml",
    "bytes": 790,
-   "sha256": "377a4fc07c813e0aaf19fba57140f6049e81b084a35121aa2aee38067604da01",
+   "sha256": "2b1d1efa5ded5fe9ff514e740242d1a96c4db8cf91f3d9e54ed67adfcb0b56d8",
    "source_path": "ward/harbor/assemble.py"
   },
   {
@@ -1562,8 +1562,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-001/README.md",
-   "bytes": 2588,
-   "sha256": "56b7b2938e9d5c0307ce9270c57d3f9f9a2745d288afe993559067a16e1c540a",
+   "bytes": 2780,
+   "sha256": "e67ea42e2e7e10a20edb0ed91e3740e9908865c279fc9eea170c5db6b43a556d",
    "source_path": "ward/harbor/readmes/diabetes-ward-001.md"
   },
   {
@@ -1616,8 +1616,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-002/README.md",
-   "bytes": 2589,
-   "sha256": "ef2c686b5004564acac46cf33e1d1b9abe152c3233879d8793171a4de3c2add8",
+   "bytes": 2781,
+   "sha256": "e31505b24f1e69ca5d2402dc87ce3eef692c5da31d4ae128f9c59b6cd647ce58",
    "source_path": "ward/harbor/readmes/diabetes-ward-002.md"
   },
   {
@@ -1670,8 +1670,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-003/README.md",
-   "bytes": 2588,
-   "sha256": "8924698dfe1a1ad7f6bc236a3820c307b4489510e3a44c1c644c10a4dd1029d8",
+   "bytes": 2780,
+   "sha256": "f75607ffb6db9fcfce39ce8c223eac2ce0819926d7b0595bff678200b8bb3fb6",
    "source_path": "ward/harbor/readmes/diabetes-ward-003.md"
   },
   {

@@ -130,6 +130,9 @@ one. See [CONTRACT.md](CONTRACT.md).
 
 ### Where the agents struggled
 
+Models: Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), both at high reasoning effort. "Opus" and
+"Sonnet" on this page mean these two.
+
 - **Active, but worse than no change.** Sonnet managed glucose worse than the no-change baseline in 3 of 9 runs, despite
   making 110, 110 and 135 setting changes in them.
 - **Better care, missed diagnoses.** Opus beat that baseline in all 9 runs, yet missed 57.8% of type 1 cases at

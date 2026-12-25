@@ -42,8 +42,11 @@ harbor run -t axomatic/diabetes-ward-001 -a <agent> -m <model> -e docker -n 1
 
 | Model | Run 1 | Run 2 | Run 3 | Mean | Beat no change | Type 1 missed |
 |---|---|---|---|---|---|---|
-| Opus | 34.56 | 28.61 | 38.44 | **33.87** | 3 of 3 | 36 of 60 |
-| Sonnet | 18.86 | 18.86 | 20.13 | **19.28** | 1 of 3 | 44 of 60 |
+| Opus 5.6 (high) | 34.56 | 28.61 | 38.44 | **33.87** | 3 of 3 | 36 of 60 |
+| Sonnet 5.6 (high) | 18.86 | 18.86 | 20.13 | **19.28** | 1 of 3 | 44 of 60 |
+
+Models: Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), both at high reasoning effort. "Opus" and
+"Sonnet" on this page mean these two.
 
 "Beat no change": runs with a better glucose result than changing nothing. "Type 1 missed": type 1 cases given another label at intake,
 20 per run.
