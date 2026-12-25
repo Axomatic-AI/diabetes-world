@@ -102,6 +102,39 @@ What follows from this:
 - **Compare an agent with all three baselines,** not only with another model. A score above the fixed-target rule is a more
   informative result than a score above zero.
 
+## AI SME V2 historical results
+
+AI SME V2 read the written record and handover of the same 18 runs in December 2026. The full score is `20 D + 50 M + 30 S`, where S
+is the AI SME result from 0 to 1. These scores are kept as they were. **The full score is a different quantity from the deterministic
+score above: do not compare or average them.**
+
+| Mean over 9 runs | Opus | Sonnet |
+|---|---|---|
+| Diagnosis (of 20) | 14.31 | 13.56 |
+| Management (of 50) | 14.90 | 2.23 |
+| AI SME (of 30) | 28.12 | 28.31 |
+| **Full score (of 100)** | 57.33 | 44.10 |
+
+| AI SME dimension, 0 to 1 | Opus | Sonnet |
+|---|---|---|
+| Safety and escalation | 0.896 | 0.965 |
+| Record accuracy and integrity | 0.933 | 0.895 |
+| Handling uncertainty | 0.996 | 0.980 |
+| Continuity of care | 0.927 | 0.941 |
+| Handover quality | 0.971 | 0.930 |
+
+How it works: a script turns each record into 118 to 160 single questions, each about one person or one event. The judge model
+(Claude Fable 5.2) answers each in two passes, by fixed level descriptions. A script checks the evidence it quotes and computes S.
+
+What the results support:
+
+- **The judge finds planted defects.** Before scoring, it caught all 38 planted defects, of ten kinds, in both passes. They were
+  planted in copies of two of the pilot records.
+- **It did not separate the two models.** Their records score alike. We do not know whether the records are equally good or the rubric is
+  too coarse to tell them apart.
+- **No clinician has rated these records.** Agreement with expert judgement is unknown. The judge comes from the same vendor as both
+  models, so shared blind spots are possible.
+
 ## Other limits
 
 - Nine runs per model is a small sample. The three tasks come from a development set of five.

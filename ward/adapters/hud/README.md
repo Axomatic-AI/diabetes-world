@@ -31,6 +31,25 @@ tasks' patients and answers. **Local scores are not independently authenticated.
 simple one outscores most of these runs. The numbers do not rank models in general or show clinical competence. Every run, every
 baseline and the method: [methodology and evaluation report](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md).
 
+## AI SME V2 | Beyond Clinical Outcomes
+
+An optional AI evaluator that assesses the agent's written clinical record and handover on five dimensions.
+
+| Dimension | What it checks | Share of AI SME |
+|---|---|---|
+| Safety and escalation | Serious lows are recorded, flagged and handed over | 30% |
+| Record accuracy and integrity | Notes and handover match what the agent was shown | 25% |
+| Handling uncertainty | Missing data and unseen effects are stated, not guessed | 20% |
+| Continuity of care | Open reviews and stated plans are carried through | 15% |
+| Handover quality | Concrete, timed next steps, most urgent first | 10% |
+
+AI SME is 30% of the full evaluation score, alongside diagnosis (20%) and management (50%). It is off by default, so standard
+evaluation has no judge API cost. A full score and a deterministic score are different quantities: do not compare them.
+
+**Status:** live judge integration is unverified in this release, and no clinician has calibrated the judge.
+
+[Rubric](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/verifier/sme_v2/rubric.py) · [Implementation](https://github.com/Axomatic-AI/diabetes-world/tree/main/ward/verifier/sme_v2) · [Historical results](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md#ai-sme-v2-historical-results)
+
 ## Verified local command
 
 From the repository root, on a Linux Docker host with the three Ward images and `hud==0.6.27`:

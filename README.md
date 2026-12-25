@@ -81,8 +81,8 @@ How to write your own agent and read the result: [Diabetes Ward](ward/README.md)
 
 **Public evaluation tasks, not held-out instances.** The patients and answers of the three tasks are distributed inside the
 public hospital image, so anyone can read them. Grading is deterministic by default: `score = 100 × (20D + 50M) / 70`, where
-D is the share of correct intake labels and M the glucose result. An AI review of the written record is optional, off by
-default, and its live judge is unverified. **A score you produce locally is not independently authenticated.**
+D is the share of correct intake labels and M the glucose result. The optional [AI SME V2](#ai-sme-v2--beyond-clinical-outcomes)
+review of the written record is off by default. **A score you produce locally is not independently authenticated.**
 
 ### Results of a small pilot
 
@@ -106,6 +106,25 @@ simple one outscores most of these runs. The numbers do not rank models in gener
 baseline and the method: [methodology and evaluation report](ward/EVALUATION.md).
 
 The historical full evaluation of the same runs is shown separately on the [Ward page](ward/README.md#results-of-a-small-pilot).
+
+### AI SME V2 | Beyond Clinical Outcomes
+
+An optional AI evaluator that assesses the agent's written clinical record and handover on five dimensions.
+
+| Dimension | What it checks | Share of AI SME |
+|---|---|---|
+| Safety and escalation | Serious lows are recorded, flagged and handed over | 30% |
+| Record accuracy and integrity | Notes and handover match what the agent was shown | 25% |
+| Handling uncertainty | Missing data and unseen effects are stated, not guessed | 20% |
+| Continuity of care | Open reviews and stated plans are carried through | 15% |
+| Handover quality | Concrete, timed next steps, most urgent first | 10% |
+
+AI SME is 30% of the full evaluation score, alongside diagnosis (20%) and management (50%). It is off by default, so standard
+evaluation has no judge API cost. A full score and a deterministic score are different quantities: do not compare them.
+
+**Status:** live judge integration is unverified in this release, and no clinician has calibrated the judge.
+
+[Rubric](ward/verifier/sme_v2/rubric.py) · [Implementation](ward/verifier/sme_v2) · [Historical results](ward/EVALUATION.md#ai-sme-v2-historical-results)
 
 ## Diabetes Data: synthetic patients and trajectories
 

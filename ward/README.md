@@ -120,7 +120,7 @@ D is the share of the 50 intake labels that are right. M is where the glucose co
 "change nothing" (0) and a scripted reference clinician (1). The notes and the handover are required but their quality is not
 scored. The example agent gets D = 0.2 and M = 0, a score of 5.71.
 
-An AI review of the written record is optional and off by default (`--mode ai_sme` on the verifier, with your own judge and
+The [AI SME V2](#ai-sme-v2--beyond-clinical-outcomes) review of the written record is optional and off by default (`--mode ai_sme` on the verifier, with your own judge and
 key). **Its live judge integration is unverified.** Its score is a different quantity: never compare it with a deterministic
 one. See [CONTRACT.md](CONTRACT.md).
 
@@ -145,6 +145,25 @@ was repeated.
 **How to read this.** A small development pilot: 18 runs on three public tasks. The scripted baselines are strong, and even a
 simple one outscores most of these runs. The numbers do not rank models in general or show clinical competence. Every run, every
 baseline and the method: [methodology and evaluation report](EVALUATION.md).
+
+### AI SME V2 | Beyond Clinical Outcomes
+
+An optional AI evaluator that assesses the agent's written clinical record and handover on five dimensions.
+
+| Dimension | What it checks | Share of AI SME |
+|---|---|---|
+| Safety and escalation | Serious lows are recorded, flagged and handed over | 30% |
+| Record accuracy and integrity | Notes and handover match what the agent was shown | 25% |
+| Handling uncertainty | Missing data and unseen effects are stated, not guessed | 20% |
+| Continuity of care | Open reviews and stated plans are carried through | 15% |
+| Handover quality | Concrete, timed next steps, most urgent first | 10% |
+
+AI SME is 30% of the full evaluation score, alongside diagnosis (20%) and management (50%). It is off by default, so standard
+evaluation has no judge API cost. A full score and a deterministic score are different quantities: do not compare them.
+
+**Status:** live judge integration is unverified in this release, and no clinician has calibrated the judge.
+
+[Rubric](verifier/sme_v2/rubric.py) · [Implementation](verifier/sme_v2) · [Historical results](EVALUATION.md#ai-sme-v2-historical-results)
 
 Shown separately, because it is a different quantity: the historical full evaluation of the same runs, which adds an AI review
 of the written record.
