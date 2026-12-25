@@ -7,12 +7,12 @@ keywords = ["healthcare", "diabetes", "synthetic-patients"]
 
 [[tasks]]
 name = "axomatic/diabetes-ward-001"
-digest = "sha256:3119cbe705aff961abdfd56c331fe0e90841303d989550b86464f41ca5ef7ec0"
+digest = "sha256:1ddb289eb45d649045cec9a7f175220415c001740b3a596558c58d894de1cc1b"
 
 [[tasks]]
 name = "axomatic/diabetes-ward-002"
-digest = "sha256:959caa88ef0afbde3d87310e133f9a64c277e6c89517eb1a83a22ed8bff1e683"
+digest = "sha256:c7a4aeaf55d2cf14dddc468dab7b9c9712d331176844c80f44bdeea2fee9badd"
 
 [[tasks]]
 name = "axomatic/diabetes-ward-003"
-digest = "sha256:ad7e9116d398f2d9213e9a40874e6c41dfe111ece0562c6163fda4f4057806b9"
+digest = "sha256:691210dabf6296cac85c674960a4323a488bbc5f1998129bdea2939c6dbb2156"

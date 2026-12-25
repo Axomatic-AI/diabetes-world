@@ -2,7 +2,7 @@
  "schema": "diabetes-world.public-tree.2",
  "with": [],
  "source": {
-  "commit": "ebf427d7655b5d3405e4bc80d96ced8d703b6c08",
+  "commit": "03a5ff5f6f3d26238562645d8dbfc65ed9d869f2",
   "uncommitted_changes": false
  },
  "files": [
@@ -1551,7 +1551,7 @@
   {
    "path": "ward/harbor/dataset.toml",
    "bytes": 790,
-   "sha256": "4623d7e59c92a3fde63e5779be0cccbd29831052cab6d463002188271d5a8605",
+   "sha256": "99644e38058696a88cec974296fc45eb88235937b45cfaa08d89772122e16b08",
    "source_path": "ward/harbor/assemble.py"
   },
   {
@@ -1559,6 +1559,12 @@
    "bytes": 556,
    "sha256": "ee30fac87b8870fb5b56b28e96db55d16a3c014e30ed3ea3ba05f6fc954c56b0",
    "source_path": "ward/harbor/registry.json"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-001/README.md",
+   "bytes": 2470,
+   "sha256": "56fc7244d33d328efb1b70dc366ed7b0ed7b5aa48f67a37480f3d28da71dc194",
+   "source_path": "ward/harbor/readmes/diabetes-ward-001.md"
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-001/environment/.dockerignore",
@@ -1609,6 +1615,12 @@
    "source_path": "ward/harbor/template/tests/test.sh"
   },
   {
+   "path": "ward/harbor/tasks/diabetes-ward-002/README.md",
+   "bytes": 2471,
+   "sha256": "dc6765a929d9faadef1cab7c948074bb665108ec53519368f01f18a2d28e34a4",
+   "source_path": "ward/harbor/readmes/diabetes-ward-002.md"
+  },
+  {
    "path": "ward/harbor/tasks/diabetes-ward-002/environment/.dockerignore",
    "bytes": 20,
    "sha256": "fe693b46d4f7cd3ecfa119aa00b7000d21cc6ea6ec3104cc76543d6478bca0cd",
@@ -1655,6 +1667,12 @@
    "bytes": 807,
    "sha256": "9cd98794a1832ee59a2dce4b289d3c1faae3d22f6151e53ac697e593595c0e26",
    "source_path": "ward/harbor/template/tests/test.sh"
+  },
+  {
+   "path": "ward/harbor/tasks/diabetes-ward-003/README.md",
+   "bytes": 2470,
+   "sha256": "56880beb3ac750aeedefbfa6a65cea01745fe229b2baee9ea44b38c2b422b410",
+   "source_path": "ward/harbor/readmes/diabetes-ward-003.md"
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-003/environment/.dockerignore",
