@@ -22,13 +22,15 @@ An AI agent runs a simulated diabetes ward for 14 days, with too few reviews to 
 
 It works on Windows (inside WSL2) and Linux, with Docker and Harbor 0.31.0. **First time? Follow the
 [step-by-step guide](https://hub.harborframework.com/datasets/axomatic/diabetes-ward-v1)**: it sets up your computer and plays this kind
-of task without a model. Then, with your own agent, your key
-and your cost. Replace `FOLDER` (where your agent file is), `my_agent:MyAgent` (file and class name) and `MODEL`.
-Harbor's ready-made agents `claude-code` and `terminus-2` do not work here, because the container has no internet:
+of task without a model. Then, with a real model, your key
+and your cost:
 
 ```bash
-PYTHONPATH=FOLDER harbor run -t axomatic/diabetes-ward-002 -a my_agent:MyAgent -m MODEL -e docker -n 1
+export ANTHROPIC_API_KEY=YOUR_KEY
+harbor run -t axomatic/diabetes-ward-002 -a claude-code -m anthropic/claude-opus-5-6 -e docker -n 1
 ```
+
+For other models use Harbor's agent `terminus-2`, for example `-a terminus-2 -m openai/MODEL` with `OPENAI_API_KEY`.
 
 ## Score
 

@@ -85,14 +85,29 @@ PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:Ho
 The first run also downloads three Docker images. It worked if the result shows `Mean: 0.057`. That is a score of 5.71 out of 100. It is
 low on purpose: this agent labels everyone `no_diabetes` and changes nothing for 28 rounds.
 
-To run your own agent, see [Write your own agent](#write-your-own-agent), then:
+### Use it with your model
 
-Replace `FOLDER` (where your agent file is), `my_agent:MyAgent` (file and class name) and `MODEL`. Your key, your cost:
+Harbor connects the agent for you: `-a` names the agent, `-m` the model. Your key, your cost.
+
+Claude Code:
 
 ```bash
-PYTHONPATH=FOLDER harbor run -p tasks -i diabetes-ward-001 -a my_agent:MyAgent -m MODEL -e docker   # one task
-PYTHONPATH=FOLDER harbor run -p tasks -a my_agent:MyAgent -m MODEL -e docker -n 1                   # all three, one after another
+export ANTHROPIC_API_KEY=YOUR_KEY
+harbor run -p tasks -i diabetes-ward-001 -a claude-code -m anthropic/claude-opus-5-6 -e docker
 ```
+
+Any other model, for example from OpenAI, with Harbor's own agent `terminus-2`:
+
+```bash
+export OPENAI_API_KEY=YOUR_KEY
+harbor run -p tasks -i diabetes-ward-001 -a terminus-2 -m openai/MODEL -e docker
+```
+
+Replace `YOUR_KEY` and `MODEL`. For all three tasks, leave out `-i diabetes-ward-001`
+and add `-n 1`.
+
+The agent has internet only while Harbor installs it. While it plays, it reaches the ward and the API of its own model, nothing else.
+`claude-code` and `terminus-2` were checked with a stand-in model, not with a paid one. Harbor's other agents are not tested.
 
 The images `ghcr.io/axomatic-ai/diabetes-ward-{main,hospital,verifier}:1.0.0rc1` are published.
 The task folders name them; Docker pulls them at the first run.
@@ -127,10 +142,7 @@ The agent works inside the task's container and uses one command, `ward`. Every 
 | [examples/hold_agent.py](examples/hold_agent.py) | A complete minimal Harbor agent. It labels everyone `no_diabetes`, holds every setting and hands over |
 | [runtime/ward_client](runtime/ward_client/cli.py) | The source of the `ward` command (standard library only) |
 
-The agent's container has no internet and holds only the `ward` command and Python. So the model must run outside the container and
-send shell commands in, as [hold_agent.py](examples/hold_agent.py) does. Harbor's ready-made agents
-`claude-code` and `terminus-2` do not work here: they need internet or extra tools inside the container. Expect the same from others that
-install themselves there.
+The agent has internet only while Harbor installs it. While it plays, it reaches the ward and the API of its own model, nothing else.
 An agent has 1800 seconds per task.
 
 ## Reference points

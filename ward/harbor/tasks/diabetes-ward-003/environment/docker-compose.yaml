@@ -1,8 +1,11 @@
-# Harbor merges this over its own `main` build. One internal network per trial: no host ports, no Docker socket,
-# no shared mount, no route out. The agent reaches the hospital only as http://ward:8080.
+# Harbor merges this over its own `main` build. No host ports, no Docker socket, no shared mount. The agent reaches the
+# hospital only as http://ward:8080. The hospital's network is internal: it has no route out.
 services:
+  # Harbor's network guard. The agent's container shares its network: the hospital's internal network and a route out,
+  # which the guard closes when the agent starts (task.toml, [agent]).
+  harbor-docker-egress-control-sidecar:
+    networks: [default, wardnet]
   main:
-    networks: [wardnet]
     depends_on:
       hospital:
         condition: service_healthy
@@ -10,8 +13,6 @@ services:
     memswap_limit: 1024m
     cap_drop: [NET_RAW]
     security_opt: ["no-new-privileges:true"]
-    tmpfs:
-      - /tmp:size=256m
     logging: &logs
       driver: json-file
       options: { max-size: "10m", max-file: "2" }

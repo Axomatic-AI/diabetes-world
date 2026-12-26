@@ -15,6 +15,10 @@ grading = "deterministic: score = 100 * (20 D + 50 M) / 70; reward = score / 100
 
 [agent]
 timeout_sec = 1800.0
+# Setup has internet, so Harbor can install an agent. While the agent works, Harbor's network guard lets it reach only the
+# hospital (`ward`) and the API of its own model, which Harbor adds.
+network_mode = "allowlist"
+allowed_hosts = ["ward"]
 
 [verifier]
 timeout_sec = 600.0

@@ -2,7 +2,7 @@
  "schema": "diabetes-world.public-tree.2",
  "with": [],
  "source": {
-  "commit": "d31ec515ca90124a60a46c8c48f63dba2e07f9b2",
+  "commit": "33941f52cf6bac69d66ab8af9af4ed9813147b48",
   "uncommitted_changes": false
  },
  "files": [
@@ -1400,8 +1400,8 @@
   },
   {
    "path": "ward/README.md",
-   "bytes": 13196,
-   "sha256": "51fd2dce368cfd3efaa0c2fe0fdd39302b30b0d60a414ddebbb306defb49c32d",
+   "bytes": 13326,
+   "sha256": "0adf008a4aa2df03d673170a55940237cb3749ca68410a085f4e8d86f7a93949",
    "source_path": "publishing/github/WARD_README.md"
   },
   {
@@ -1551,7 +1551,7 @@
   {
    "path": "ward/harbor/dataset.toml",
    "bytes": 790,
-   "sha256": "280abdcbd5b14d4488649d348a82229316143a723e82e55ffaf8f40d3d4d94c7",
+   "sha256": "3345c6c840fe5f9f9772af2f160dbed1009348747682ffa32cb5554b21c7fd22",
    "source_path": "ward/harbor/assemble.py"
   },
   {
@@ -1562,8 +1562,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-001/README.md",
-   "bytes": 3244,
-   "sha256": "1a91ba461a9edaab92ab60f006eed5d8a8c1ea8c7d81e6ead28e9c54df03e38d",
+   "bytes": 3177,
+   "sha256": "a4ca664ab5e934a2b84fae7bd4187997a569be067edd6c050094b7fef2e817ab",
    "source_path": "ward/harbor/readmes/diabetes-ward-001.md"
   },
   {
@@ -1580,8 +1580,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-001/environment/docker-compose.yaml",
-   "bytes": 1526,
-   "sha256": "89f80706ae03de7d649aeff370d50ecbc7274d7d81b95e22ce40a19b05814375",
+   "bytes": 1742,
+   "sha256": "1ddcb899c526705d8367b61f23a8fc16a5f28858f910faf13c300c9f9c7d20e4",
    "source_path": "ward/harbor/template/environment/docker-compose.yaml"
   },
   {
@@ -1592,8 +1592,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-001/task.toml",
-   "bytes": 1027,
-   "sha256": "4e51069ed08392eb451cb5a8de5939461480650acab182cf1b5677c8ee2bf732",
+   "bytes": 1271,
+   "sha256": "e4fb79eb33ee0e024c2b2c3dd1cba47201246ecd0ebcc362d28e2bbbafcdffd6",
    "source_path": "ward/harbor/template/task.toml"
   },
   {
@@ -1616,8 +1616,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-002/README.md",
-   "bytes": 3245,
-   "sha256": "e306121f8fb462e4e0e49d81a1b11c8bb0bd035453d93711aaecbcc8d2c2d72c",
+   "bytes": 3178,
+   "sha256": "4fc208180d259976639a4078dc3d4879bd6bf10f55e7405578b336e4cfc325a5",
    "source_path": "ward/harbor/readmes/diabetes-ward-002.md"
   },
   {
@@ -1634,8 +1634,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-002/environment/docker-compose.yaml",
-   "bytes": 1526,
-   "sha256": "64cc276e6c48e7127175ebc00fbd4ead26ec7ab770687133b25fa42cdb5cfd2d",
+   "bytes": 1742,
+   "sha256": "b4f2f6b77627b4d8d6c4a38b946934f34a85f680e12408919103778e867fafb2",
    "source_path": "ward/harbor/template/environment/docker-compose.yaml"
   },
   {
@@ -1646,8 +1646,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-002/task.toml",
-   "bytes": 1027,
-   "sha256": "a5751ac81a265dfd8e3403b30e3db58b25d9b1f48acd170332fa55e46c22683b",
+   "bytes": 1271,
+   "sha256": "468fbc41a73bf40abaa8e7fa43953845d54cb615bde9a98f653897cc5f555036",
    "source_path": "ward/harbor/template/task.toml"
   },
   {
@@ -1670,8 +1670,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-003/README.md",
-   "bytes": 3244,
-   "sha256": "673d616a22034e1d3abd7a600ab66a66eb9492112222312db4afb39895fb5fd4",
+   "bytes": 3177,
+   "sha256": "27efd03a1b92aada821637afff6735a941a9c1ba4a4e1756cd10d4fdbf3b3e93",
    "source_path": "ward/harbor/readmes/diabetes-ward-003.md"
   },
   {
@@ -1688,8 +1688,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-003/environment/docker-compose.yaml",
-   "bytes": 1526,
-   "sha256": "415468a5dbd0a13ae9194ee3ef2c9d38495c09cd545b463a4f5084b80cdd7def",
+   "bytes": 1742,
+   "sha256": "7d166bb95eb79d92e3a6c4470bc628c180408a319b64780c134969c41cc1571f",
    "source_path": "ward/harbor/template/environment/docker-compose.yaml"
   },
   {
@@ -1700,8 +1700,8 @@
   },
   {
    "path": "ward/harbor/tasks/diabetes-ward-003/task.toml",
-   "bytes": 1027,
-   "sha256": "85fc8a581db0b438187731f67395d10f3e2b034f95969285628582222130f3bd",
+   "bytes": 1271,
+   "sha256": "3fbf59b6f025753e3b314a8199e08845d2649ec060e54cfd7dac488141afdc72",
    "source_path": "ward/harbor/template/task.toml"
   },
   {
