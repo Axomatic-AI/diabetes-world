@@ -2,5 +2,5 @@
 
 from diabetes_ward.taskset import WardHarness, WardTaskset
 
-__version__ = "1.0.0rc1"
+__version__ = "1.0.0rc2"
 __all__ = ["WardTaskset", "WardHarness"]

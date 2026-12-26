@@ -20,17 +20,29 @@ tools, and hosted runs have not been verified.
 ## Diabetes World: the simulation environment
 
 An open simulator: the Python source, including the simulation engine and its parameters, is in `environment/`. The tool that
-creates new patients is not part of it. Needs Python 3.11 or newer. Download the wheel from the [release page][world-release], then:
+creates new patients is not part of it. It runs directly on **Windows** and **Linux**. No Docker, no key and no
+Python setup needed. Mac is not tested.
+
+**1. Install `uv`**, a small installer that also brings the right Python. Then close the window and open a new one.
+
+| Your computer | Open | Paste this |
+|---|---|---|
+| Windows | PowerShell | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"` |
+| Linux or Mac | Terminal | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+
+**2. Download** `diabetesworld-0.1.0rc3-py3-none-any.whl` from the [release page][world-release] into your
+Downloads folder.
+
+**3. Start it:**
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install "diabetesworld-0.1.0rc3-py3-none-any.whl[playground]"
-diabetesworld selfcheck     # plays all 50 stored cases twice, about a minute
-diabetesworld playground    # http://127.0.0.1:8000
+cd ~/Downloads
+uvx --python 3.12 --from "diabetesworld-0.1.0rc3-py3-none-any.whl[playground]" diabetesworld playground
 ```
 
-From Python:
+Open http://127.0.0.1:8000 in your browser and choose a patient. To stop, press Ctrl+C in the window.
+
+To use it from Python, save this as `first.py` in the same folder:
 
 ```python
 from diabetesworld import DiabetesWorld
@@ -42,13 +54,19 @@ while not env.done:
 print(env.metrics()["observed_cgm"]["tir_70_180"])
 ```
 
+```bash
+uv run --python 3.12 --with ./diabetesworld-0.1.0rc3-py3-none-any.whl first.py
+```
+
 Instead of the wheel you can install from this repository: `pip install "./environment[playground]"`.
 
-Docker, with the image archive from the same release page:
+With Docker instead: download the image archive `diabetesworld-0.1.0rc3-image.tar.gz` and `compose.yaml` from the same release page into
+your Downloads folder, then:
 
 ```bash
+cd ~/Downloads
 docker load -i diabetesworld-0.1.0rc3-image.tar.gz
-docker compose -f environment/compose.yaml up -d --wait     # http://127.0.0.1:8000
+docker compose -f compose.yaml up -d --wait     # http://127.0.0.1:8000
 ```
 
 The container image is also published: `docker pull ghcr.io/axomatic-ai/diabetes-world:0.1.0rc3`.
@@ -67,13 +85,18 @@ verifier run in separate containers. The same tasks run through Harbor, HUD and 
 
 ![Diagram of one episode: intake of 50 records, 28 ward rounds of 12 hours in which the agent reads the sheet of 20 people, reviews 8 or 10 charts and makes 4 or 5 dose changes, then a handover. Agent, hospital and verifier are separate containers.](docs/assets/ward_episode.png)
 
-Needs a Linux host with Docker 28 or later, Python 3.12 or later and Harbor. Docker pulls the three task images at the first run.
+It works on Windows (inside WSL2) and Linux, with Docker. **New to this? Follow the
+[step-by-step guide](ward/README.md#quickstart).** Docker pulls the three task images at the first run.
 
 ```bash
-pip install harbor==0.31.0
-cd ward/harbor
+# after Step 1 of the guide, in the Ubuntu or Linux window
+cd ~
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+uv tool install --python 3.12 harbor==0.31.0
+git clone https://github.com/Axomatic-AI/diabetes-world
+cd diabetes-world/ward/harbor
 PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:HoldAgent -e docker   # example agent, no model
-harbor run -p tasks -i diabetes-ward-001 -a <agent> -m <model> -e docker                            # your agent and model
 ```
 
 The example agent changes no setting and calls no model. Its observed score is 5.71 of 100 on each of the three tasks.

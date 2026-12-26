@@ -4,9 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "diabetes-ward"
-version = "1.0.0rc1"
+version = "1.0.0rc2"
 description = "Diabetes Ward by Axomatic AI: a reproducible evaluation environment for healthcare AI agents. Synthetic patients, research use, not medical advice."
 readme = "README.md"
+# read by the Prime Hub (`prime env push`), not a standard field
+tags = ["diabetes", "agents", "agent-evaluation", "healthcare"]
 requires-python = ">=3.11,<3.15"
 dependencies = ["verifiers==0.5.2"]
 

@@ -30,19 +30,84 @@ and hands over.
   and each trial's evidence is sealed with a fresh secret.
 - **One verifier, three frameworks.** Harbor, HUD and Prime Intellect packages use the same tasks, images and grading.
 
-## Run a task
+## Quickstart
 
-Needs a Linux host with Docker 28 or later and Compose v2, Python 3.12 or later, and Harbor 0.31.0. Windows and macOS hosts
-are not tested. The images `ghcr.io/axomatic-ai/diabetes-ward-{main,hospital,verifier}:1.0.0rc1` are published.
-The task folders name them; Docker pulls them at the first run.
+Three steps. No model, no API key and no Python setup needed. It works on **Windows** (inside WSL2) and **Linux**. Mac is not tested.
+
+### Step 1. Prepare your computer
+
+**On Windows 10 or 11.** The package needs Linux, and Windows can run Linux in a window of its own. This is called WSL2. Set it up once:
+
+1. Right-click the Start button and open **Terminal (Admin)** or **PowerShell (Admin)**. Type this, then restart the computer:
+
+   ```powershell
+   wsl --install
+   ```
+
+   If it only prints help text, WSL is already there. Then type `wsl --install -d Ubuntu`.
+
+2. Open **Ubuntu** from the Start menu. The first time, choose a user name and a password. Nothing appears while you type the password.
+   That is normal: type it and press Enter.
+3. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it.
+4. In Docker Desktop open **Settings > Resources > WSL Integration**, turn on **Ubuntu** and click **Apply**.
+
+From here on, type every command in the **Ubuntu** window, not in PowerShell.
+
+**On Linux.** Install Docker Engine 28 or later with Compose v2.
+
+**Check it.** This must print a version number of 28 or higher:
 
 ```bash
-pip install harbor==0.31.0
-cd harbor
-PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:HoldAgent -e docker
-harbor run -p tasks -i diabetes-ward-001 -a <agent> -m <model> -e docker     # your agent; your key and your cost
-harbor run -p tasks -a <agent> -m <model> -e docker -n 1                     # all three tasks, one after another
+docker version --format '{{.Server.Version}}'
 ```
+
+### Step 2. Install Harbor and get the tasks
+
+Copy and paste these lines. `uv` is a small installer that also brings the right Python. On a slow connection this takes several minutes:
+
+```bash
+cd ~
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+uv tool install --python 3.12 harbor==0.31.0
+git clone https://github.com/Axomatic-AI/diabetes-world
+```
+
+### Step 3. Run your first ward
+
+A small example agent plays one full task, so you can see that everything works. No model and no API key:
+
+```bash
+cd ~/diabetes-world/ward/harbor
+PYTHONPATH=../examples harbor run -p tasks -i diabetes-ward-001 -a hold_agent:HoldAgent -e docker
+```
+
+The first run also downloads three Docker images. It worked if the result shows `Mean: 0.057`. That is a score of 5.71 out of 100. It is
+low on purpose: this agent labels everyone `no_diabetes` and changes nothing for 28 rounds.
+
+To run your own agent, see [Write your own agent](#write-your-own-agent), then:
+
+Replace `FOLDER` (where your agent file is), `my_agent:MyAgent` (file and class name) and `MODEL`. Your key, your cost:
+
+```bash
+PYTHONPATH=FOLDER harbor run -p tasks -i diabetes-ward-001 -a my_agent:MyAgent -m MODEL -e docker   # one task
+PYTHONPATH=FOLDER harbor run -p tasks -a my_agent:MyAgent -m MODEL -e docker -n 1                   # all three, one after another
+```
+
+The images `ghcr.io/axomatic-ai/diabetes-ward-{main,hospital,verifier}:1.0.0rc1` are published.
+The task folders name them; Docker pulls them at the first run.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `The command 'docker' could not be found in this WSL 2 distro` | Turn on **Ubuntu** in Docker Desktop (Step 1, point 4), wait a few seconds and try again |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait until it says it is running |
+| `permission denied` and `docker.sock` | Windows: close every Ubuntu window and open a new one. Linux: add your user to the `docker` group and sign in again |
+| `parameter name 'LsSf'` | You are in PowerShell. Use the Ubuntu window |
+| `0x80370102` when Ubuntu starts | Turn on virtualization in the BIOS settings of your computer, then restart |
+| `harbor: command not found` | Run `source ~/.local/bin/env` |
+| `No module named 'hold_agent'` | Run `cd ~/diabetes-world/ward/harbor` first |
 
 **These are public evaluation tasks, not held-out instances.** All three images are public. The task patients and answers
 are not files of this repository: they are distributed inside the public hospital image (grading data in the verifier
@@ -62,7 +127,11 @@ The agent works inside the task's container and uses one command, `ward`. Every 
 | [examples/hold_agent.py](examples/hold_agent.py) | A complete minimal Harbor agent. It labels everyone `no_diabetes`, holds every setting and hands over |
 | [runtime/ward_client](runtime/ward_client/cli.py) | The source of the `ward` command (standard library only) |
 
-Any Harbor agent works if it can run shell commands. An agent has 1800 seconds per task.
+The agent's container has no internet and holds only the `ward` command and Python. So the model must run outside the container and
+send shell commands in, as [hold_agent.py](examples/hold_agent.py) does. Harbor's ready-made agents
+`claude-code` and `terminus-2` do not work here: they need internet or extra tools inside the container. Expect the same from others that
+install themselves there.
+An agent has 1800 seconds per task.
 
 ## Reference points
 
@@ -75,10 +144,13 @@ Two of the baselines; all of them are in the [evaluation report](EVALUATION.md#s
 
 ## HUD
 
-With `hud==0.6.27`, Python 3.11 or 3.12, Compose 2.24 or newer and the three images under
-their short names, from the repository root:
+Step by step, with help for errors: [Diabetes Ward on HUD](adapters/hud/README.md#quickstart). In short, after Steps 1 and 2 above, with
+Compose 2.24 or newer:
 
 ```bash
+cd ~/diabetes-world
+uv venv --python 3.12 venv
+uv pip install --python venv hud==0.6.27
 for i in main hospital verifier; do
   docker pull ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1
   docker tag ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1 diabetes-ward-$i:1.0.0rc1
@@ -86,7 +158,8 @@ done
 ```
 
 ```bash
-python ward/adapters/hud/build.py --out DIR && python ward/adapters/hud/run.py --project DIR --task 001
+./venv/bin/python ward/adapters/hud/build.py --out ~/ward-hud
+./venv/bin/python ward/adapters/hud/run.py --project ~/ward-hud --task 001
 ```
 
 It plays the public example agent. Hosted HUD runs are not verified.

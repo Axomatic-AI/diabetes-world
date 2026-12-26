@@ -1,25 +1,137 @@
-# Diabetes Ward (Verifiers environment)
+![Diabetes Ward by Axomatic AI: reproducible evaluation for healthcare AI agents](https://huggingface.co/datasets/axomatic/diabetes-ward/resolve/main/figures/social-ward.png)
 
-A reproducible evaluation environment and task collection for healthcare AI agents.
+# Diabetes Ward
 
-Diabetes Ward, powered by Diabetes World, by Axomatic AI. Synthetic patients, research use, not medical advice.
+A reproducible evaluation environment and task collection for healthcare AI agents, by Axomatic AI. It runs on Diabetes World, our
+simulator of insulin decisions.
 
-One combined package covering three agent tasks: `diabetes-ward-001`, `-002`, `-003`, on Diabetes World
-(simulator identical to release 0.1.0rc3). The agent labels 50 intake records, manages 20 people for 14 days and hands over. The default grade is
-deterministic: score out of 100 = `100 * (20 D + 50 M) / 70`. The reward is that score divided by 100. It needs no key,
-model call or judge.
+An agent takes over a simulated diabetes ward. It labels 50 people at intake, looks after 20 of them for 14 days and writes a handover.
+Chart reviews and dose changes are limited in every round, and patients respond to each decision.
 
-These are **public evaluation tasks, not held-out instances**: the images, with their synthetic patients and answers,
-are public. **Scores you compute locally are not independently authenticated.** Each trial seals its evidence with a
-fresh secret that the workstation never gets; this protects a run from the agent, not from whoever runs it.
+**Synthetic patients, research use, not medical advice.**
 
-**Grading switch.** `WARD_GRADING_MODE=deterministic|ai_sme`, set in the shell that runs `vf-run`, is passed to the
-verifier. Unset means `deterministic`. `ai_sme` is optional and off by default. Without a configured judge it is a
-configuration error: the rollout fails with `CONFIG_ERROR` and there is no reward or score. This package supplies no
-judge and no credentials, and runs the verifier without a network. Live judge grading is unverified.
+![Diagram of one episode: intake of 50 records, 28 ward rounds of 12 hours in which the agent reads the sheet of 20 people, reviews 8 or 10 charts and makes 4 or 5 dose changes, then a handover. Agent, hospital and verifier are separate containers.](https://huggingface.co/datasets/axomatic/diabetes-ward/resolve/main/figures/ward-episode.png)
 
-The package holds code and the public task descriptions. It holds no patient, label, calibration or control result.
-The task data are in the hospital and verifier images.
+**It runs on your own machine.** This Verifiers environment starts three Docker containers next to the evaluator. Prime hosted
+evaluations are not verified.
+
+## Tasks
+
+| Task | Chart reviews per round | Dose changes per round |
+|---|---|---|
+| `diabetes-ward-001` | 8 | 4 |
+| `diabetes-ward-002` | 10 | 5 |
+| `diabetes-ward-003` | 8 | 4 |
+
+One episode has three steps:
+
+1. **Intake.** Label 50 people as type 1, type 2, prediabetes or no diabetes. One submission, final.
+2. **Ward care.** Manage 20 people with type 1 diabetes for 28 rounds of 12 hours.
+3. **Handover.** Write what the next doctor needs to know.
+
+## Quickstart
+
+Three steps. No model, no API key, no Prime account and no Python setup needed. It works on **Windows** (inside WSL2) and **Linux**. Mac is
+not tested.
+
+### Step 1. Prepare your computer
+
+**On Windows 10 or 11.** The package needs Linux, and Windows can run Linux in a window of its own. This is called WSL2. Set it up once:
+
+1. Right-click the Start button and open **Terminal (Admin)** or **PowerShell (Admin)**. Type this, then restart the computer:
+
+   ```powershell
+   wsl --install
+   ```
+
+   If it only prints help text, WSL is already there. Then type `wsl --install -d Ubuntu`.
+
+2. Open **Ubuntu** from the Start menu. The first time, choose a user name and a password. Nothing appears while you type the password.
+   That is normal: type it and press Enter.
+3. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it.
+4. In Docker Desktop open **Settings > Resources > WSL Integration**, turn on **Ubuntu** and click **Apply**.
+
+From here on, type every command in the **Ubuntu** window, not in PowerShell.
+
+**On Linux.** Install Docker Engine 28 or later with Compose v2.
+
+**Check it.** This must print a version number of 28 or higher:
+
+```bash
+docker version --format '{{.Server.Version}}'
+```
+
+### Step 2. Install Diabetes Ward
+
+Copy and paste these lines. `uv` is a small installer that also brings the right Python. On a slow connection this takes several minutes:
+
+```bash
+cd ~
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+uv tool install prime
+prime env pull axomatic/diabetes-ward --target diabetes-ward
+cd diabetes-ward
+uv venv --python 3.12 venv
+uv pip install --python venv .
+```
+
+### Step 3. Run your first ward
+
+A small scripted agent plays one full task, so you can see that everything works:
+
+```bash
+./venv/bin/python examples/scripted_model.py --run --task diabetes-ward-001 \
+  --env.taskset.task.image-prefix ghcr.io/axomatic-ai/
+```
+
+The first run also downloads three Docker images. It worked if the last line starts with:
+
+```text
+1/1 episodes ok, mean reward 0.057
+```
+
+That is a score of 5.71 out of 100. It is low on purpose: this agent labels everyone `no_diabetes` and changes nothing for 28 rounds.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `The command 'docker' could not be found in this WSL 2 distro` | Turn on **Ubuntu** in Docker Desktop (Step 1, point 4), wait a few seconds and try again |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait until it says it is running |
+| `permission denied` and `docker.sock` | Windows: close every Ubuntu window and open a new one. Linux: add your user to the `docker` group and sign in again |
+| `parameter name 'LsSf'` or `No module named 'fcntl'` | You are in PowerShell. Use the Ubuntu window |
+| `0x80370102` when Ubuntu starts | Turn on virtualization in the BIOS settings of your computer, then restart |
+| `uv: command not found` or `prime: command not found` | Run `source ~/.local/bin/env` |
+| `./venv/bin/python: No such file or directory` | Run `cd ~/diabetes-ward` first |
+
+## Use it with your model
+
+You need a model with tool calling behind an OpenAI-compatible endpoint, and you pay its cost. Replace three words:
+
+- `YOUR_KEY`: your API key
+- `MODEL`: the model name your provider uses
+- `URL`: your provider's API address, for example `https://api.openai.com/v1`
+
+```bash
+cd ~/diabetes-ward
+export MY_KEY=YOUR_KEY
+./venv/bin/vf-run diabetes-ward -m MODEL --client.base-url URL --client.api-key-var MY_KEY \
+  --env.agent.runtime.type subprocess -c 1 --env.taskset.task.image-prefix ghcr.io/axomatic-ai/
+```
+
+This runs all three tasks. For one task, add `--env.taskset.tasks diabetes-ward-001`.
+
+Always pass `--client.base-url`: without it `vf-run` calls Prime Inference, which bills your account. We tested this package with the
+scripted example agent, not with a live model.
+
+## Score
+
+`100 * (20 D + 50 M) / 70`, deterministic: no model call, no key. The reward is the score divided by 100.
+
+- **D** is the share of correct intake labels.
+- **M** is the glucose result between "change nothing" (0) and a scripted reference clinician (1), limited to that range.
+- An incomplete or invalid episode gets **no reward**, which is not a zero. Leave it out of averages.
 
 ## Pilot results
 
@@ -64,77 +176,45 @@ evaluation has no judge API cost. A full score and a deterministic score are dif
 
 [Rubric](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/verifier/sme_v2/rubric.py) · [Implementation](https://github.com/Axomatic-AI/diabetes-world/tree/main/ward/verifier/sme_v2) · [Historical results](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md#ai-sme-v2-historical-results)
 
-## Needs
+## AI SME V2 historical results
 
-- Linux, Python 3.11 to 3.14, Docker Engine 28 or later with Compose v2.
-- The images `diabetes-ward-main`, `diabetes-ward-hospital`, `diabetes-ward-verifier` at `1.0.0rc1`
-  (`ward/README-BUILD.md`). To get the published images under these names:
+AI SME V2 read the written records of the same 18 pilot runs in December 2026. The full score is `20 D + 50 M + 30 S`, where S is the
+AI SME result from 0 to 1. **It is a different quantity from the deterministic score: do not compare them.**
 
-```bash
-for i in main hospital verifier; do
-  docker pull ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1
-  docker tag ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1 diabetes-ward-$i:1.0.0rc1
-done
-```
+| Mean over 9 runs | Opus | Sonnet |
+|---|---|---|
+| Diagnosis (of 20) | 14.31 | 13.56 |
+| Management (of 50) | 14.90 | 2.23 |
+| AI SME (of 30) | 28.12 | 28.31 |
+| **Full score (of 100)** | **57.33** | **44.10** |
 
-## Build and install
+To request AI SME, set `WARD_GRADING_MODE=ai_sme`. This package supplies no judge, so a run then stops with `CONFIG_ERROR` and gets no
+score.
 
-From the repository root (the build needs `uv`):
-
-```bash
-python ward/adapters/prime/build.py --out dist                  # wheel and source archive
-python ward/adapters/prime/tests/test_package.py dist           # scans both for hidden truth and private paths
-python -m venv venv && ./venv/bin/pip install dist/diabetes_ward-1.0.0rc1-py3-none-any.whl
-```
-
-`requirements.lock` lists the versions the local check ran with.
-
-## Verified local command
-
-From the repository root, after the install. No model and no key: the example agent labels every record `no_diabetes`,
-changes nothing for 28 rounds and hands over, through the agent's shell tool.
-
-```bash
-./venv/bin/python ward/adapters/prime/examples/scripted_model.py --run --task diabetes-ward-001
-```
-
-It ends with `1/1 episodes ok, mean reward 0.057` (a low score is expected from this policy). The first run downloads
-the chat loop's Python packages from PyPI. `--mode stop` plays nothing and must end with no reward. Other arguments are
-passed to `vf-run`; results go to `outputs/`.
-
-## Use it with a model
-
-Your model and your OpenAI-compatible endpoint. This has not been run: no model was called.
-
-```bash
-./venv/bin/vf-run diabetes-ward -m MODEL --client.base-url URL --client.api-key-var YOUR_KEY_VAR \
-  --env.agent.runtime.type subprocess -c 1
-```
-
-Always pass `--client.base-url`: without it `vf-run` calls Prime Inference.
-
-## Settings
+## Settings and results
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--env.taskset.tasks` | all three | task names |
-| `--env.taskset.task.image-prefix` | empty (local images) | for example `registry.example/team/` |
+| `--env.taskset.task.image-prefix` | empty (local images) | where the images come from, for example `ghcr.io/axomatic-ai/` |
 | `--env.taskset.task.image-tag` | `1.0.0rc1` | tag of the three images |
 | `--env.taskset.task.project-prefix` | `diabetes-ward` | start of container and network names |
 
-## Results
+`rewards.reward.score` holds the reward. `metrics` holds `score`, `max_score`, `D` and `M`. `info.ward` holds the status and the grading mode.
+Results are saved in `outputs/`.
 
-`rewards.reward` is the verifier's `reward.json`. `metrics` holds `score`, `max_score`, `D`, `M`. `info.ward` holds
-`status`, `grading_mode`, `score_kind` and `score`. A rollout without a valid grade is an error with its status (for example `UNGRADED`), not a 0.
-Leave such rollouts out of averages. Never mix deterministic and `ai_sme` scores.
+## Limits
 
-## What a public listing would need (none of this was done)
+- **Public tasks, not held-out ones:** the answers are inside the hospital and verifier images. The agent in a run cannot see them.
+- **A score from your own machine is not independently authenticated.**
+- **Only the built-in tool-only chat loop is accepted.** Another harness could run code next to the hidden results, so it is refused.
+- **Release candidate:** package 1.0.0rc2 with Ward 1.0.0rc1, with a simulator identical to Diabetes World release 0.1.0rc3, tested with `verifiers==0.5.2`.
 
-1. A Prime account, the `prime` CLI, `prime login`, an owning team, then `prime env push`.
-2. The three images pushed to a public registry, and `--env.taskset.task.image-prefix` pointing there.
-3. An evaluator with a local Docker daemon. This package drives Docker on the evaluator. Whether a Prime hosted
-   evaluation can give it one is not verified; if not, a further adapter would have to run the three roles as Prime
-   service VMs (Prime Compose rejects `tmpfs`, `pids_limit`, `cap_drop`, `security_opt` and network options).
-4. A model endpoint and key for the policy. AI SME grading, if wanted, is a separate and unverified step.
+## Links
 
-No standalone Diabetes World listing is part of this package.
+[GitHub: code and playground](https://github.com/Axomatic-AI/diabetes-world) ·
+[Evaluation report](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md) ·
+[Hugging Face: Ward](https://huggingface.co/datasets/axomatic/diabetes-ward) ·
+[Diabetes World](https://huggingface.co/spaces/axomatic/diabetes-world) ·
+[Diabetes Data](https://huggingface.co/datasets/axomatic/diabetes-data) ·
+[Harbor](https://hub.harborframework.com/datasets/axomatic/diabetes-ward-v1)

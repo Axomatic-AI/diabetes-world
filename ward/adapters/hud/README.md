@@ -53,40 +53,96 @@ evaluation has no judge API cost. A full score and a deterministic score are dif
 
 [Rubric](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/verifier/sme_v2/rubric.py) · [Implementation](https://github.com/Axomatic-AI/diabetes-world/tree/main/ward/verifier/sme_v2) · [Historical results](https://github.com/Axomatic-AI/diabetes-world/blob/main/ward/EVALUATION.md#ai-sme-v2-historical-results)
 
-## Verified local command
+## Quickstart
 
-From the repository root, on a Linux Docker host with the three Ward images and `hud==0.6.27`:
+Three steps. No model, no HUD account, no API key and no Python setup needed. It works on **Windows** (inside WSL2) and **Linux**. Mac is
+not tested.
+
+### Step 1. Prepare your computer
+
+**On Windows 10 or 11.** The package needs Linux, and Windows can run Linux in a window of its own. This is called WSL2. Set it up once:
+
+1. Right-click the Start button and open **Terminal (Admin)** or **PowerShell (Admin)**. Type this, then restart the computer:
+
+   ```powershell
+   wsl --install
+   ```
+
+   If it only prints help text, WSL is already there. Then type `wsl --install -d Ubuntu`.
+
+2. Open **Ubuntu** from the Start menu. The first time, choose a user name and a password. Nothing appears while you type the password.
+   That is normal: type it and press Enter.
+3. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it.
+4. In Docker Desktop open **Settings > Resources > WSL Integration**, turn on **Ubuntu** and click **Apply**.
+
+From here on, type every command in the **Ubuntu** window, not in PowerShell.
+
+**On Linux.** Install Docker Engine 28 or later with Compose v2.
+
+**Check it.** This must print a version number of 28 or higher:
 
 ```bash
-python ward/adapters/hud/build.py --out <new folder> && python ward/adapters/hud/run.py --project <that folder> --task 001
+docker version --format '{{.Server.Version}}'
 ```
 
-It plays the example agent in `example/` (no model; it changes no setting) and prints
-`"reward": 0.057142857143, "score": 5.7142857143, "score_kind": "deterministic", "status": "DETERMINISTIC_GRADED"`.
-The score is out of 100: `100 * (20 D + 50 M) / 70`. The reward is that score / 100.
+### Step 2. Install HUD and get the tasks
 
-## Needs
-
-- A Linux Docker host with Compose 2.24 or newer.
-- Python 3.11 or 3.12 with `pip install hud==0.6.27`.
-- The Ward images `diabetes-ward-{main,hospital,verifier}:1.0.0rc1` (`ward/README-BUILD.md`). The three tasks are inside
-  the hospital and verifier images. To get the published images under these names:
+Copy and paste these lines. `uv` is a small installer that also brings the right Python. On a slow connection this takes several minutes:
 
 ```bash
+cd ~
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+git clone https://github.com/Axomatic-AI/diabetes-world
+cd diabetes-world
+uv venv --python 3.12 venv
+uv pip install --python venv hud==0.6.27
 for i in main hospital verifier; do
   docker pull ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1
   docker tag ghcr.io/axomatic-ai/diabetes-ward-$i:1.0.0rc1 diabetes-ward-$i:1.0.0rc1
 done
 ```
 
-No HUD account, API key or loose task file is needed for a local run.
+The last four lines download the three Docker images and give them the short names this route uses. HUD needs Docker Compose 2.24 or newer:
+`docker compose version` shows yours.
+
+### Step 3. Run your first ward
+
+A small example agent plays one full task, so you can see that everything works:
+
+```bash
+cd ~/diabetes-world
+./venv/bin/python ward/adapters/hud/build.py --out ~/ward-hud
+./venv/bin/python ward/adapters/hud/run.py --project ~/ward-hud --task 001
+```
+
+It worked if you see `"score": 5.7142857143` and `"status": "DETERMINISTIC_GRADED"`. The score is out of 100:
+`100 * (20 D + 50 M) / 70`. The reward is the score divided by 100. It is low on purpose: this agent changes nothing for 28 rounds.
+
+### If something goes wrong
+
+| You see | Do this |
+|---|---|
+| `The command 'docker' could not be found in this WSL 2 distro` | Turn on **Ubuntu** in Docker Desktop (Step 1, point 4), wait a few seconds and try again |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait until it says it is running |
+| `permission denied` and `docker.sock` | Windows: close every Ubuntu window and open a new one. Linux: add your user to the `docker` group and sign in again |
+| `parameter name 'LsSf'` | You are in PowerShell. Use the Ubuntu window |
+| `0x80370102` when Ubuntu starts | Turn on virtualization in the BIOS settings of your computer, then restart |
+| `uv: command not found` | Run `source ~/.local/bin/env` |
+| `./venv/bin/python: No such file or directory` | Run `cd ~/diabetes-world` first |
+| `No such image` or `pull access denied` | Run the last four lines of Step 2 again |
+| `FileExistsError` | The project is already built. Run only the last line of Step 3 |
 
 ## Other runs
 
+From the same folder. `RUN` stands for the long part of the command:
+
 ```bash
-python run.py --project <project> --task 003                    # also 001, 002
-python run.py --project <project> --task 001 --agent nothing    # no reward, status UNGRADED, exit 1
-python run.py --project <project> --task 001 --solution <dir>   # your own scripted player: <dir>/solve.sh
+cd ~/diabetes-world
+RUN="./venv/bin/python ward/adapters/hud/run.py --project $HOME/ward-hud"
+$RUN --task 003                      # also 001, 002
+$RUN --task 001 --agent nothing      # no reward, status UNGRADED, exit 1
+$RUN --task 001 --solution FOLDER    # your own scripted player: FOLDER/solve.sh
 ```
 
 `run.py` turns telemetry, CLI analytics and local trace files off and removes `HUD_API_KEY` from its environment. The
