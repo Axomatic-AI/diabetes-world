@@ -2,7 +2,7 @@
  "schema": "diabetes-world.public-tree.2",
  "with": [],
  "source": {
-  "commit": "816e3f2a60a25314e4a7e20d77609a47f4165a22",
+  "commit": "916da6d48e0f1a6c2a45a5aeae0e9040642371bb",
   "uncommitted_changes": false
  },
  "files": [
@@ -32,8 +32,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 10460,
-   "sha256": "fa88d2e8c52bcfa9b7f036308aa9294a0d30ae9eb0c51bfc91ef24304d53bc9d",
+   "bytes": 10396,
+   "sha256": "73469c02b00cafee097c406d061eacfebda78f8aef3fd027250f6362f087c597",
    "source_path": "publishing/github/README.md"
   },
   {

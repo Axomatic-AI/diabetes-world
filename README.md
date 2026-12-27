@@ -181,7 +181,6 @@ Related: [Hugging Face Space][hf-world],
 
 Changes: [CHANGELOG.md](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-<!-- One block for every outside link. Fill at publication. -->
 [world-release]: https://github.com/Axomatic-AI/diabetes-world/releases/tag/world-v0.1.0rc3
 [hf-world]: https://huggingface.co/spaces/axomatic/diabetes-world
 [hf-ward]: https://huggingface.co/datasets/axomatic/diabetes-ward
