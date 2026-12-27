@@ -3,17 +3,17 @@
 # Networks: the agent's workstation is on `agentnet` only, where it reaches the ward and nothing
 # that can grade or finalize. No privileged mode, no added capability, no host setting.
 services:
-  main:  # HUD control process; its channel is bound to the `default` network only
+  main:  # HUD control process, on the `default` network only: HUD reaches it there, the agent is not on it
     image: diabetes-ward-hud-control:1.0.0rc1
     build:
       context: .
       dockerfile: main.Dockerfile
-    command: ["hud", "serve", "/opt/hud/env.py", "--host", "control", "--port", "8765"]
-    networks:
-      default:
-        aliases: [control]
-      agentnet:
-      gradenet:
+    command: ["hud", "serve", "/opt/hud/env.py", "--host", "0.0.0.0", "--port", "8765"]
+    environment:
+      HOSPITAL_BRIDGE: http://gate-control:8090
+      VERIFIER_BRIDGE: http://gate-control:8091
+      AGENT_SSH: ssh://gate-control:2222
+    networks: [default]
     volumes: ["keys:/keys"]
     depends_on:
       ward:
@@ -22,9 +22,26 @@ services:
         condition: service_healthy
       agent:
         condition: service_started
+      gate:
+        condition: service_started
     cpus: 1
     mem_limit: 512m
     cap_drop: [NET_RAW]
+    security_opt: ["no-new-privileges:true"]
+  gate:  # relay from `main` to the two closed networks; it listens on `default` only
+    image: diabetes-ward-hud-relay:1.0.0rc1
+    build:
+      context: .
+      dockerfile: main.Dockerfile
+    command: ["python", "/opt/hud/relay.py"]
+    networks:
+      default:
+        aliases: [gate-control]
+      agentnet:
+      gradenet:
+    cpus: 1
+    mem_limit: 256m
+    cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
   agent:  # the agent's shell
     image: diabetes-ward-hud-agent:1.0.0rc1

@@ -5,7 +5,8 @@ grading is deterministic.
 
 HUD uses the reusable environment and linked taskset: one environment, `diabetes-world` (simulator identical to release 0.1.0rc3, template
 `ward`), and one taskset, `Diabetes Ward` (`diabetes-ward.json`), with three tasks: `diabetes-ward-001`, `diabetes-ward-002`,
-`diabetes-ward-003`. By Axomatic AI. Synthetic patients, research use, not medical advice.
+`diabetes-ward-003`. Both are public on HUD: [environment](https://www.hud.ai/environments/f3f67b4a-0541-4163-bcce-eb4f0eef061f), [taskset](https://www.hud.ai/tasksets/f08c7ff2-6494-48f7-b4fd-f1bef032b43c).
+By Axomatic AI. Synthetic patients, research use, not medical advice.
 
 All three Ward images are public. **These are public evaluation tasks, not held-out instances**: the images hold the
 tasks' patients and answers. **Local scores are not independently authenticated.**
@@ -169,6 +170,9 @@ an error state, never as 0. Hospital and verifier images must come from the same
 For other image names, add `MAIN_IMAGE=`, `HOSPITAL_IMAGE=` or `VERIFIER_IMAGE=` to a `.env` file in the project folder.
 The release images are never pulled (`pull_policy: never`); set `PULL_POLICY=missing` to pull from a registry.
 
-## Hosted use: not done
+## Hosted use on HUD
 
-Nothing was uploaded, deployed or built on HUD. Hosted HUD use is unverified.
+The environment is deployed on HUD. HUD built it, started it and found its task template, and the
+[taskset](https://www.hud.ai/tasksets/f08c7ff2-6494-48f7-b4fd-f1bef032b43c) lists the three tasks. **No task has been played on HUD's machines yet**, so
+a hosted score is unverified. A hosted run is billed to the HUD team that starts it. The local route above is free and is the
+one we tested end to end.

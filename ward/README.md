@@ -174,7 +174,7 @@ done
 ./venv/bin/python ward/adapters/hud/run.py --project ~/ward-hud --task 001
 ```
 
-It plays the public example agent. Hosted HUD runs are not verified.
+It plays the public example agent. The environment is also deployed on HUD ([taskset](https://www.hud.ai/tasksets/f08c7ff2-6494-48f7-b4fd-f1bef032b43c)); no task has been played there yet.
 
 ## Source and images
 
@@ -185,7 +185,7 @@ It plays the public example agent. Hosted HUD runs are not verified.
 | [images](images) | The three Dockerfiles ([how they are built](README-BUILD.md)). The hospital and verifier builds need task files that are not in this repository, so they cannot be rebuilt from it alone |
 | [adapters/hud](adapters/hud/README.md), [adapters/prime](adapters/prime/README.md) | HUD and Prime Intellect packaging. Hosted runs are not verified |
 
-Local image IDs of the release build (a registry reports its own digests): main `6d00e0d27c48`, hospital `c8d438b1fa5c`,
+Registry digests of the release images start with: main `6d00e0d27c48`, hospital `c8d438b1fa5c`,
 verifier `19e942000159`.
 
 ## The result

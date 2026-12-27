@@ -41,7 +41,7 @@ M of the fixed-target rule is 0.608, 0.602 and 0.518. The public example agent a
 
 ## Every pilot run
 
-Deterministic score out of 100, rescored from the stored records. No run was repeated.
+Deterministic score out of 100, rescored from the stored records. No run was repeated. Means are taken before rounding.
 
 | Task | Model | Run 1 | Run 2 | Run 3 | Mean |
 |---|---|---|---|---|---|

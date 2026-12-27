@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TASKS = ("001", "002", "003")
-FILES = ("env.py", "bridge.py", "compose.yaml", "main.Dockerfile", "agent.Dockerfile", "agent.sh")
+FILES = ("env.py", "relay.py", "bridge.py", "compose.yaml", "main.Dockerfile", "agent.Dockerfile", "agent.sh")
 INSTRUCTION = HERE.parents[1] / "tasks" / "instruction.md"
 
 

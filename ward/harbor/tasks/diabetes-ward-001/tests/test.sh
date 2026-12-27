@@ -1,6 +1,9 @@
 #!/bin/bash
 # Dedicated verifier. It grades evidence of this task only. reward.json exists only for a valid grade.
 # Deterministic grading unless WARD_GRADING_MODE says otherwise: no model call, no network.
+# Harbor dates every downloaded file 1970, and Docker's build cache then sees two files of equal size as the same file.
+# The next line has another length in every task, so that no task is graded with the test file of another one.
+# =
 set -uo pipefail
 # Harbor restores the trial secret readable by its owner only. Hand a copy to the unprivileged grading user, then drop root.
 if [ -f /var/lib/ward/secret/trial.secret ]; then

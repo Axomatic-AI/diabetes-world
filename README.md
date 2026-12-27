@@ -177,7 +177,7 @@ scripted reference solver.
 ## Links
 
 Related: [Hugging Face Space][hf-world],
-[Diabetes Ward on Hugging Face][hf-ward], [Diabetes Data][hf-data], [Harbor][harbor], [Prime Intellect][prime].
+[Diabetes Ward on Hugging Face][hf-ward], [Diabetes Data][hf-data], [Harbor][harbor], [HUD][hud], [Prime Intellect][prime].
 
 Changes: [CHANGELOG.md](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -187,4 +187,5 @@ Changes: [CHANGELOG.md](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Sec
 [hf-ward]: https://huggingface.co/datasets/axomatic/diabetes-ward
 [hf-data]: https://huggingface.co/datasets/axomatic/diabetes-data
 [harbor]: https://hub.harborframework.com/datasets/axomatic/diabetes-ward-v1
+[hud]: https://www.hud.ai/tasksets/f08c7ff2-6494-48f7-b4fd-f1bef032b43c
 [prime]: https://app.primeintellect.ai/dashboard/environments/axomatic/diabetes-ward

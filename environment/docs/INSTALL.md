@@ -30,7 +30,7 @@ The package is not on a package index: `pip install diabetesworld` does not work
 
 | System | Command |
 |---|---|
-| Linux, macOS, Git Bash | `sha256sum -c SHA256SUMS` (macOS: `shasum -a 256 -c SHA256SUMS`) |
+| Linux, macOS, Git Bash | `sha256sum -c --ignore-missing SHA256SUMS` (macOS: `shasum -a 256 -c --ignore-missing SHA256SUMS`) |
 | Windows PowerShell | `Get-FileHash .\diabetesworld-0.1.0rc3-py3-none-any.whl -Algorithm SHA256`, then compare the `Hash` value with the line for that file in `SHA256SUMS` (case does not matter). Repeat for each file |
 
 ## Python, release folder (all systems)

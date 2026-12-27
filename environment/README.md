@@ -32,7 +32,7 @@ The package is not on a package index. Install it from the files you received.
 
 ### Release folder, Python (Python 3.11 or newer)
 
-Check the files first. Linux, macOS or Git Bash: `sha256sum -c SHA256SUMS`. Windows PowerShell:
+Check the files first. Linux, macOS or Git Bash: `sha256sum -c --ignore-missing SHA256SUMS`. Windows PowerShell:
 `Get-FileHash .\diabetesworld-0.1.0rc3-py3-none-any.whl -Algorithm SHA256`, then compare the value with the line in `SHA256SUMS`.
 
     python -m venv .venv
